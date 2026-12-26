@@ -18,7 +18,7 @@ export default function Vaccinations() {
             species: 'Canine',
             parent: v.parent_name || 'Vasanth',
             vaccineName: v.vaccine_name || 'Rabies Immunization',
-            mfg: 'Zenve Biologicals Ltd',
+            mfg: 'Zenve ZIEologicals Ltd',
             batchNo: v.batch_number || 'BAT-1791818783733',
             administered: v.administered_date || '2026-10-06',
             nextDue: v.next_due_date || '2026-10-07',

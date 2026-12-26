@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Treatments Subcategory
+   Zenve ZIE — Treatments Subcategory
    Sidebar: Veterinary Services > Treatments
    ===================================================================== */
 (function () {

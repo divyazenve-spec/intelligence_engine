@@ -32,7 +32,7 @@ log = logging.getLogger("zenve")
 # App
 # ---------------------------------------------------------------------------
 app = FastAPI(
-    title="Zenve BI API",
+    title="Zenve ZIE API",
     description="Business Intelligence API for Zenve Pets Healthcare",
     version="1.0.0",
     docs_url="/api/docs",

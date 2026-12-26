@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — 60-Minute Delivery Subcategory
+   Zenve ZIE — 60-Minute Delivery Subcategory
    Sidebar: Logistics & Delivery > 60-Minute Delivery
    ===================================================================== */
 (function () {

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Website Analytics Subcategory
+   Zenve ZIE — Website Analytics Subcategory
    Sidebar: Marketing > Website Analytics
    ===================================================================== */
 (function () {

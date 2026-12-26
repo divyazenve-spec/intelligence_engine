@@ -1,4 +1,4 @@
-"""Hardened HS256 JWT Authentication for Zenve BI Executive Control Center.
+"""Hardened HS256 JWT Authentication for Zenve ZIE Executive Control Center.
 
 Security controls implemented:
 - HS256 JWT with explicit algorithm enforcement (prevents alg confusion).

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Advertising Subcategory
+   Zenve ZIE — Advertising Subcategory
    Sidebar: Marketing > Advertising
    ===================================================================== */
 (function () {

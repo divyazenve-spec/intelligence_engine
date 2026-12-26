@@ -18,7 +18,7 @@ const INITIAL_REQUISITIONS = [
     facility: 'Global Clinic & Specialty Center',
     category: 'Biologicals & Vaccines',
     items: 'Rabies Biological Vaccine, Paracetamol Oral Suspension',
-    vendor: 'Zenve Biologicals',
+    vendor: 'Zenve ZIEologicals',
     eta: 'Delivered',
     value: 6000,
     status: 'Delivered'
@@ -264,10 +264,10 @@ export default function ClinicOrders() {
                       fontWeight: 600,
                       background: req.status === 'Delivered' ? 'rgba(16,185,129,0.15)' :
                         req.status === 'Dispatched' ? 'rgba(59,130,246,0.15)' :
-                        req.status === 'Approved' ? 'rgba(168,85,247,0.15)' : 'rgba(245,158,11,0.15)',
+                          req.status === 'Approved' ? 'rgba(168,85,247,0.15)' : 'rgba(245,158,11,0.15)',
                       color: req.status === 'Delivered' ? '#34d399' :
                         req.status === 'Dispatched' ? '#60a5fa' :
-                        req.status === 'Approved' ? '#c084fc' : '#fbbf24'
+                          req.status === 'Approved' ? '#c084fc' : '#fbbf24'
                     }}>
                       {req.status}
                     </span>

@@ -72,17 +72,29 @@ export default function LoginPage({ onLoginSuccess }) {
     <div style={styles.page}>
       <main style={styles.card}>
         <div style={styles.brand}>
-          <div style={styles.brandIcon}>Z</div>
+          <img
+            src="/assets/zenve-logo.jpg"
+            alt="Zenve logo"
+            style={{
+              width: 48,
+              height: 48,
+              borderRadius: 12,
+              objectFit: 'contain',
+              background: '#ffffff',
+              padding: 3,
+              boxShadow: '0 8px 20px rgba(0, 0, 0, 0.35)',
+            }}
+          />
           <div>
-            <div style={styles.brandTitle}>Zenve BI</div>
+            <div style={styles.brandTitle}>Zenve ZIE</div>
             <div style={styles.brandSub}>Executive Control Center</div>
           </div>
         </div>
 
         <h1 style={styles.heading}>Welcome back</h1>
         <p style={styles.subtitle}>
-          Sign in to access live analytics connected to{' '}
-          <code style={styles.code}>zenve_main_db</code>.
+          Sign in to access live analytics{' '}
+          <code style={styles.code}></code>.
         </p>
 
         {error && (

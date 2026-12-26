@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Pet Profiles Subcategory
+   Zenve ZIE — Pet Profiles Subcategory
    Sidebar: Pets 360° > Pet Profiles
    ===================================================================== */
 (function () {

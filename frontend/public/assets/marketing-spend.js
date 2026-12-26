@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Marketing Spend Subcategory
+   Zenve ZIE — Marketing Spend Subcategory
    Sidebar: Marketing > Marketing Spend
    ===================================================================== */
 (function () {

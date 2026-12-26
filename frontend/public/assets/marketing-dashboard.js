@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Marketing & Growth Executive Control Center
+   Zenve ZIE — Marketing & Growth Executive Control Center
    Sidebar: Marketing Suite (14 Subcategories)
    Pure Light Executive Design System
    ===================================================================== */
@@ -84,7 +84,7 @@
       p.classList.remove('zsh-open');
     });
     if (window.ZenveSettingsDashboard && window.ZenveSettingsDashboard.close) {
-      try { window.ZenveSettingsDashboard.close(); } catch (err) {}
+      try { window.ZenveSettingsDashboard.close(); } catch (err) { }
     }
   }
 
@@ -287,7 +287,7 @@
     if (!FUNNEL_STEPS || FUNNEL_STEPS.length === 0) {
       return '<div style="text-align:center;padding:24px;color:#94a3b8;font-size:13px;">No conversion funnel velocity recorded</div>';
     }
-    return FUNNEL_STEPS.map(function(s, idx) {
+    return FUNNEL_STEPS.map(function (s, idx) {
       return [
         '<div style="margin-bottom:12px;">',
         '  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">',
@@ -331,7 +331,7 @@
 
     return [
       '<div class="zmkt-kpi-grid">',
-      '  <div class="zmkt-kpi-card"><div class="zmkt-kpi-top"><span class="zmkt-kpi-label">Active Flights</span><span class="zmkt-kpi-icon-wrap">🚀</span></div><div class="zmkt-kpi-val">' + CAMPAIGNS.filter(function(c){return c.status === 'Active';}).length + '</div><div class="zmkt-kpi-foot"><span class="zmkt-badge-neutral">0 Total Flights</span><span>Meta, Google & YouTube</span></div></div>',
+      '  <div class="zmkt-kpi-card"><div class="zmkt-kpi-top"><span class="zmkt-kpi-label">Active Flights</span><span class="zmkt-kpi-icon-wrap">🚀</span></div><div class="zmkt-kpi-val">' + CAMPAIGNS.filter(function (c) { return c.status === 'Active'; }).length + '</div><div class="zmkt-kpi-foot"><span class="zmkt-badge-neutral">0 Total Flights</span><span>Meta, Google & YouTube</span></div></div>',
       '  <div class="zmkt-kpi-card"><div class="zmkt-kpi-top"><span class="zmkt-kpi-label">Campaign Spend</span><span class="zmkt-kpi-icon-wrap">💳</span></div><div class="zmkt-kpi-val">₹0</div><div class="zmkt-kpi-foot"><span class="zmkt-badge-neutral">Budget Adherence</span><span>Under plan</span></div></div>',
       '  <div class="zmkt-kpi-card"><div class="zmkt-kpi-top"><span class="zmkt-kpi-label">Ad Impressions</span><span class="zmkt-kpi-icon-wrap">👁️</span></div><div class="zmkt-kpi-val">0</div><div class="zmkt-kpi-foot"><span class="zmkt-badge-neutral">0.0%</span><span>Avg CTR: 0.0%</span></div></div>',
       '  <div class="zmkt-kpi-card"><div class="zmkt-kpi-top"><span class="zmkt-kpi-label">Conversions</span><span class="zmkt-kpi-icon-wrap">🎯</span></div><div class="zmkt-kpi-val">0</div><div class="zmkt-kpi-foot"><span class="zmkt-badge-neutral">0.0%</span><span>Consults & orders</span></div></div>',
@@ -1035,7 +1035,7 @@
   function exportTabCSV() {
     var curMod = MODULES.find(function (m) { return m.id === S.tab; }) || MODULES[0];
     var csvContent = "data:text/csv;charset=utf-8,";
-    csvContent += "Zenve BI Marketing Intelligence Export - " + curMod.label + "\n";
+    csvContent += "Zenve ZIE Marketing Intelligence Export - " + curMod.label + "\n";
     csvContent += "Export Date: " + new Date().toISOString() + "\n\n";
 
     if (S.tab === 'campaigns') {
@@ -1100,7 +1100,7 @@
     S.open = true;
     render();
     root.classList.add('zpanel-open');
-    var targetHash = (MODULES.find(function(m){ return m.id === S.tab; }) || {}).hash || '#marketing-dashboard';
+    var targetHash = (MODULES.find(function (m) { return m.id === S.tab; }) || {}).hash || '#marketing-dashboard';
     if (window.location.hash !== targetHash) {
       try { history.pushState(null, '', targetHash); } catch (e) { window.location.hash = targetHash; }
     }
@@ -1111,14 +1111,14 @@
     S.open = false;
     var h = window.location.hash;
     if (h.startsWith('#marketing') || h.startsWith('#campaign') || h.startsWith('#lead') || h.startsWith('#web') || h.startsWith('#app-') || h.startsWith('#social') || h.startsWith('#ad') || h.startsWith('#cac') || h.startsWith('#roas') || h.startsWith('#conversion')) {
-      try { history.pushState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+      try { history.pushState(null, '', window.location.pathname + window.location.search); } catch (e) { }
     }
   }
 
   function switchTab(tab) {
     if (!tab) return;
     S.tab = tab;
-    var targetHash = (MODULES.find(function(m){ return m.id === tab; }) || {}).hash || '#marketing-dashboard';
+    var targetHash = (MODULES.find(function (m) { return m.id === tab; }) || {}).hash || '#marketing-dashboard';
     if (window.location.hash !== targetHash) {
       try { history.pushState(null, '', targetHash); } catch (e) { window.location.hash = targetHash; }
     }

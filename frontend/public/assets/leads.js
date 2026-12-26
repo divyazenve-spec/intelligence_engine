@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Leads Subcategory
+   Zenve ZIE — Leads Subcategory
    Sidebar: Marketing > Leads
    ===================================================================== */
 (function () {

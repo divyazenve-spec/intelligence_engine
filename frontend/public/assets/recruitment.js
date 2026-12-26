@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Recruitment Dashboard
+   Zenve ZIE — Recruitment Dashboard
    Sidebar Subcategory: Employees & HR > Recruitment
    ===================================================================== */
 (function () {

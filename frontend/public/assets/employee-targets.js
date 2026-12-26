@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Employee Targets Dashboard
+   Zenve ZIE — Employee Targets Dashboard
    Sidebar Subcategory: Employees & HR > Employee Targets
    ===================================================================== */
 (function () {

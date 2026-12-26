@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — App Analytics Subcategory
+   Zenve ZIE — App Analytics Subcategory
    Sidebar: Marketing > App Analytics
    ===================================================================== */
 (function () {

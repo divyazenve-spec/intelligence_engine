@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Sales Forecast Dashboard
+   Zenve ZIE — Sales Forecast Dashboard
    Sidebar: Revenue & Sales > Sales Forecast
    Self-contained. Projects 3-month revenue using weighted moving average
    with trend, seasonality, and confidence bands. No external libraries.
@@ -18,7 +18,7 @@
     return '₹' + (n / 1000).toFixed(1) + 'K';
   };
 
-  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   /* Seasonal index (pet healthcare demand cycles) */
   var SEASONAL = [0.78, 0.80, 0.95, 0.98, 1.05, 1.08, 1.12, 1.18, 1.15, 1.20, 1.28, 1.35];
@@ -47,9 +47,9 @@
     var actuals = [];
     for (var i = 11; i >= 0; i--) {
       var mIdx = ((curM - i) % 12 + 12) % 12;
-      var yr   = curY - (curM < i ? 1 : 0);
-      var mn   = MONTHS[mIdx];
-      var rev  = 0;
+      var yr = curY - (curM < i ? 1 : 0);
+      var mn = MONTHS[mIdx];
+      var rev = 0;
       sales.forEach(function (s) {
         var d = new Date(s.sold_at || '');
         if (d.getMonth() === mIdx && d.getFullYear() === yr) rev += num(s.amount);
@@ -59,7 +59,7 @@
     }
 
     var nonZero = actuals.filter(function (a) { return a.rev > 0; });
-    var avgRev  = nonZero.length > 0
+    var avgRev = nonZero.length > 0
       ? nonZero.reduce(function (s, a) { return s + a.rev; }, 0) / nonZero.length
       : 0;
 
@@ -83,8 +83,8 @@
 
     /* Weights — recent months matter more */
     var weights = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6];
-    var wTotal  = weights.reduce(function (a, w) { return a + w; }, 0);
-    var base    = actuals.reduce(function (s, a, i) { return s + a.rev * weights[i]; }, 0) / wTotal;
+    var wTotal = weights.reduce(function (a, w) { return a + w; }, 0);
+    var base = actuals.reduce(function (s, a, i) { return s + a.rev * weights[i]; }, 0) / wTotal;
 
     /* Trend: slope of last 6 months */
     var last6 = actuals.slice(-6);
@@ -104,7 +104,7 @@
     var points = [];
     for (var i = 1; i <= horizon; i++) {
       var mIdx = (curM + i) % 12;
-      var yr   = curY + Math.floor((curM + i) / 12);
+      var yr = curY + Math.floor((curM + i) / 12);
       var proj = (base + slope * (n + i - 1)) * SEASONAL[mIdx] * mult;
       proj = Math.max(proj, 0);
       /* Confidence interval widens with horizon */
@@ -112,8 +112,8 @@
       points.push({
         month: MONTHS[mIdx], idx: mIdx, yr: yr,
         proj: Math.round(proj),
-        lo:   Math.round(proj - ci),
-        hi:   Math.round(proj + ci),
+        lo: Math.round(proj - ci),
+        hi: Math.round(proj + ci),
       });
     }
     return points;
@@ -136,8 +136,8 @@
     var maxV = Math.max.apply(null, allVals) * 1.1 || 1;
     var minV = 0;
 
-    var totalPts  = actuals.length + projections.length;
-    var stepX     = iW / (totalPts - 1);
+    var totalPts = actuals.length + projections.length;
+    var stepX = iW / (totalPts - 1);
 
     function yPos(v) { return pad.t + iH - ((v - minV) / (maxV - minV)) * iH; }
     function xPos(i) { return pad.l + i * stepX; }
@@ -236,97 +236,97 @@
     if (!S.data) { root.innerHTML = '<div class="zp-body"><div class="zp-msg">Loading…</div></div>'; return; }
 
     var series = buildSeries(S.data);
-    var proj   = forecast(series, S.horizon, S.scenario);
+    var proj = forecast(series, S.horizon, S.scenario);
 
     var totalForecast = proj.reduce(function (a, p) { return a + p.proj; }, 0);
-    var last3actual   = series.actuals.slice(-3).reduce(function (a, m) { return a + m.rev; }, 0);
-    var growthPct     = last3actual > 0 ? ((totalForecast - last3actual) / last3actual * 100).toFixed(1) : '0.0';
-    var isGrowth      = num(growthPct) >= 0;
+    var last3actual = series.actuals.slice(-3).reduce(function (a, m) { return a + m.rev; }, 0);
+    var growthPct = last3actual > 0 ? ((totalForecast - last3actual) / last3actual * 100).toFixed(1) : '0.0';
+    var isGrowth = num(growthPct) >= 0;
 
     var SCEN_LABELS = { base: 'Base Case', bull: 'Optimistic', bear: 'Conservative' };
-    var SCEN_ICONS  = { base: '📊', bull: '🚀', bear: '🛡️' };
+    var SCEN_ICONS = { base: '📊', bull: '🚀', bear: '🛡️' };
 
     root.innerHTML = [
       '<div class="zp-head">',
-        '<div class="zp-head-left">',
-          '<h1 class="zp-title">🔮 Sales Forecast</h1>',
-          '<p class="zp-sub">Weighted moving-average with seasonal index · ' + SCEN_LABELS[S.scenario] + '</p>',
-        '</div>',
-        '<div class="zp-head-actions">',
+      '<div class="zp-head-left">',
+      '<h1 class="zp-title">🔮 Sales Forecast</h1>',
+      '<p class="zp-sub">Weighted moving-average with seasonal index · ' + SCEN_LABELS[S.scenario] + '</p>',
+      '</div>',
+      '<div class="zp-head-actions">',
 
-          /* horizon */
-          '<div class="zp-seg" id="zfc-horizon">',
-            '<button class="' + (S.horizon === 1 ? 'on' : '') + '" data-h="1">1M</button>',
-            '<button class="' + (S.horizon === 3 ? 'on' : '') + '" data-h="3">3M</button>',
-            '<button class="' + (S.horizon === 6 ? 'on' : '') + '" data-h="6">6M</button>',
-          '</div>',
+      /* horizon */
+      '<div class="zp-seg" id="zfc-horizon">',
+      '<button class="' + (S.horizon === 1 ? 'on' : '') + '" data-h="1">1M</button>',
+      '<button class="' + (S.horizon === 3 ? 'on' : '') + '" data-h="3">3M</button>',
+      '<button class="' + (S.horizon === 6 ? 'on' : '') + '" data-h="6">6M</button>',
+      '</div>',
 
-          /* scenario */
-          '<div class="zp-seg" id="zfc-scen">',
-            '<button class="' + (S.scenario === 'bear' ? 'on' : '') + '" data-s="bear">🛡 Bear</button>',
-            '<button class="' + (S.scenario === 'base' ? 'on' : '') + '" data-s="base">📊 Base</button>',
-            '<button class="' + (S.scenario === 'bull' ? 'on' : '') + '" data-s="bull">🚀 Bull</button>',
-          '</div>',
-        '</div>',
+      /* scenario */
+      '<div class="zp-seg" id="zfc-scen">',
+      '<button class="' + (S.scenario === 'bear' ? 'on' : '') + '" data-s="bear">🛡 Bear</button>',
+      '<button class="' + (S.scenario === 'base' ? 'on' : '') + '" data-s="base">📊 Base</button>',
+      '<button class="' + (S.scenario === 'bull' ? 'on' : '') + '" data-s="bull">🚀 Bull</button>',
+      '</div>',
+      '</div>',
       '</div>',
 
       '<div class="zp-body">',
 
-        /* KPIs */
-        '<div class="zp-kpis">',
-          kpi('Forecast (' + S.horizon + 'M Total)', totalForecast > 0 ? inrShort(totalForecast) : '₹0', totalForecast > 0 ? ((isGrowth ? '↑' : '↓') + ' ' + Math.abs(growthPct) + '% vs prior period') : '--', totalForecast > 0 ? (isGrowth ? 'up' : 'down') : 'neutral'),
-          kpi('Month 1 Projection', (proj[0] && proj[0].proj > 0) ? inrShort(proj[0].proj) : '₹0',
-            (proj[0] && proj[0].proj > 0) ? inrShort(proj[0].lo) + ' – ' + inrShort(proj[0].hi) + ' confidence' : '--', ''),
-          kpi('Scenario', SCEN_ICONS[S.scenario] + ' ' + SCEN_LABELS[S.scenario],
-            'Trend-based neutral', ''),
-          kpi('Seasonal Factor', totalForecast > 0 ? ((SEASONAL[(series.curM + 1) % 12] * 100).toFixed(0) + '%') : '0.0%', 'Next month index', ''),
-        '</div>',
+      /* KPIs */
+      '<div class="zp-kpis">',
+      kpi('Forecast (' + S.horizon + 'M Total)', totalForecast > 0 ? inrShort(totalForecast) : '₹0', totalForecast > 0 ? ((isGrowth ? '↑' : '↓') + ' ' + Math.abs(growthPct) + '% vs prior period') : '--', totalForecast > 0 ? (isGrowth ? 'up' : 'down') : 'neutral'),
+      kpi('Month 1 Projection', (proj[0] && proj[0].proj > 0) ? inrShort(proj[0].proj) : '₹0',
+        (proj[0] && proj[0].proj > 0) ? inrShort(proj[0].lo) + ' – ' + inrShort(proj[0].hi) + ' confidence' : '--', ''),
+      kpi('Scenario', SCEN_ICONS[S.scenario] + ' ' + SCEN_LABELS[S.scenario],
+        'Trend-based neutral', ''),
+      kpi('Seasonal Factor', totalForecast > 0 ? ((SEASONAL[(series.curM + 1) % 12] * 100).toFixed(0) + '%') : '0.0%', 'Next month index', ''),
+      '</div>',
 
-        /* chart */
-        '<div class="zp-card zp-panel" style="margin-top:12px;">',
-          '<div class="zp-ph">',
-            '<div>',
-              '<h3>Revenue Forecast Chart</h3>',
-              '<small>12 months actual + ' + S.horizon + ' months projected (with confidence band)</small>',
-            '</div>',
-            '<div class="zfc-legend">',
-              '<span><span class="zfc-dot" style="background:#0ea5e9"></span>Actual</span>',
-              '<span><span class="zfc-dot" style="background:#6366f1"></span>Forecast</span>',
-              '<span><span class="zfc-dot" style="background:rgba(99,102,241,0.2)"></span>CI Band</span>',
-            '</div>',
-          '</div>',
-          '<div class="zp-chartwrap">' + forecastChart(series.actuals, proj) + '</div>',
-        '</div>',
+      /* chart */
+      '<div class="zp-card zp-panel" style="margin-top:12px;">',
+      '<div class="zp-ph">',
+      '<div>',
+      '<h3>Revenue Forecast Chart</h3>',
+      '<small>12 months actual + ' + S.horizon + ' months projected (with confidence band)</small>',
+      '</div>',
+      '<div class="zfc-legend">',
+      '<span><span class="zfc-dot" style="background:#0ea5e9"></span>Actual</span>',
+      '<span><span class="zfc-dot" style="background:#6366f1"></span>Forecast</span>',
+      '<span><span class="zfc-dot" style="background:rgba(99,102,241,0.2)"></span>CI Band</span>',
+      '</div>',
+      '</div>',
+      '<div class="zp-chartwrap">' + forecastChart(series.actuals, proj) + '</div>',
+      '</div>',
 
-        /* detail table + insights */
-        '<div class="zp-grid zp-g2" style="margin-top:12px;">',
+      /* detail table + insights */
+      '<div class="zp-grid zp-g2" style="margin-top:12px;">',
 
-          '<div class="zp-card zp-panel">',
-            '<div class="zp-ph"><h3>Forecast Detail</h3></div>',
-            '<div class="zp-tbl-wrap"><table class="zp-tbl"><thead><tr>',
-              '<th>Month</th><th class="r">Low</th><th class="r">Forecast</th><th class="r">High</th><th class="r">Growth</th>',
-            '</tr></thead><tbody>',
-            (totalForecast === 0 ? '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--muted-foreground)">No forecast projections available</td></tr>' : proj.map(function (p, i) {
-              var prev = i === 0 ? series.actuals[series.actuals.length - 1].rev : proj[i - 1].proj;
-              var g = prev > 0 ? ((p.proj - prev) / prev * 100).toFixed(1) : '0.0';
-              var gColor = num(g) >= 0 ? 'var(--success)' : 'var(--destructive)';
-              return '<tr>' +
-                '<td style="font-weight:600">' + esc(p.month) + ' ' + p.yr + '</td>' +
-                '<td class="r" style="color:var(--muted-foreground);font-family:IBM Plex Mono,monospace">' + inrShort(p.lo) + '</td>' +
-                '<td class="r" style="font-weight:700;font-family:IBM Plex Mono,monospace">' + inrShort(p.proj) + '</td>' +
-                '<td class="r" style="color:var(--muted-foreground);font-family:IBM Plex Mono,monospace">' + inrShort(p.hi) + '</td>' +
-                '<td class="r" style="font-family:IBM Plex Mono,monospace;color:' + gColor + ';font-weight:700">' + (num(g) >= 0 ? '+' : '') + g + '%</td>' +
-                '</tr>';
-            }).join('')) +
-            '</tbody></table></div>',
-          '</div>',
+      '<div class="zp-card zp-panel">',
+      '<div class="zp-ph"><h3>Forecast Detail</h3></div>',
+      '<div class="zp-tbl-wrap"><table class="zp-tbl"><thead><tr>',
+      '<th>Month</th><th class="r">Low</th><th class="r">Forecast</th><th class="r">High</th><th class="r">Growth</th>',
+      '</tr></thead><tbody>',
+      (totalForecast === 0 ? '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--muted-foreground)">No forecast projections available</td></tr>' : proj.map(function (p, i) {
+        var prev = i === 0 ? series.actuals[series.actuals.length - 1].rev : proj[i - 1].proj;
+        var g = prev > 0 ? ((p.proj - prev) / prev * 100).toFixed(1) : '0.0';
+        var gColor = num(g) >= 0 ? 'var(--success)' : 'var(--destructive)';
+        return '<tr>' +
+          '<td style="font-weight:600">' + esc(p.month) + ' ' + p.yr + '</td>' +
+          '<td class="r" style="color:var(--muted-foreground);font-family:IBM Plex Mono,monospace">' + inrShort(p.lo) + '</td>' +
+          '<td class="r" style="font-weight:700;font-family:IBM Plex Mono,monospace">' + inrShort(p.proj) + '</td>' +
+          '<td class="r" style="color:var(--muted-foreground);font-family:IBM Plex Mono,monospace">' + inrShort(p.hi) + '</td>' +
+          '<td class="r" style="font-family:IBM Plex Mono,monospace;color:' + gColor + ';font-weight:700">' + (num(g) >= 0 ? '+' : '') + g + '%</td>' +
+          '</tr>';
+      }).join('')) +
+      '</tbody></table></div>',
+      '</div>',
 
-          '<div class="zp-card zp-panel">',
-            '<div class="zp-ph"><h3>Forecast Insights</h3></div>',
-            insightsPanel(series, proj, S.scenario),
-          '</div>',
+      '<div class="zp-card zp-panel">',
+      '<div class="zp-ph"><h3>Forecast Insights</h3></div>',
+      insightsPanel(series, proj, S.scenario),
+      '</div>',
 
-        '</div>',
+      '</div>',
       '</div>',
     ].join('');
 
@@ -357,7 +357,7 @@
       return '<div style="padding:24px;text-align:center;color:var(--muted-foreground);font-size:12px;">No historical or forward forecast insights available</div>';
     }
     var trend = series.actuals.slice(-3).reduce(function (a, m) { return a + m.rev; }, 0) /
-                series.actuals.slice(-6, -3).reduce(function (a, m) { return a + m.rev; }, 0);
+      series.actuals.slice(-6, -3).reduce(function (a, m) { return a + m.rev; }, 0);
     var trendDir = trend >= 1.05 ? 'bullish' : trend >= 0.95 ? 'stable' : 'declining';
     var nextSeasonal = SEASONAL[(series.curM + 1) % 12];
 
@@ -378,7 +378,7 @@
         icon: scenario === 'bull' ? '🚀' : scenario === 'bear' ? '🛡️' : '⚖️',
         title: 'Scenario: ' + (scenario === 'bull' ? 'Optimistic' : scenario === 'bear' ? 'Conservative' : 'Base Case'),
         text: scenario === 'bull' ? '+18% uplift applied — assumes strong marketing push, new city expansion.'
-            : scenario === 'bear' ? '-18% reduction — accounts for market headwinds, competition.'
+          : scenario === 'bear' ? '-18% reduction — accounts for market headwinds, competition.'
             : 'Neutral projection using weighted average of historical data with seasonal adjustment.',
         color: scenario === 'bull' ? 'var(--success)' : scenario === 'bear' ? 'var(--destructive)' : 'var(--muted-foreground)',
       },
@@ -396,10 +396,10 @@
       return '<div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">' +
         '<div style="font-size:20px;flex-shrink:0;margin-top:2px;">' + ins.icon + '</div>' +
         '<div>' +
-          '<div style="font-size:12px;font-weight:700;color:' + ins.color + ';margin-bottom:3px;">' + esc(ins.title) + '</div>' +
-          '<div style="font-size:11px;color:var(--muted-foreground);line-height:1.5;">' + esc(ins.text) + '</div>' +
+        '<div style="font-size:12px;font-weight:700;color:' + ins.color + ';margin-bottom:3px;">' + esc(ins.title) + '</div>' +
+        '<div style="font-size:11px;color:var(--muted-foreground);line-height:1.5;">' + esc(ins.text) + '</div>' +
         '</div>' +
-      '</div>';
+        '</div>';
     }).join('');
   }
 

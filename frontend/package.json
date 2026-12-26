@@ -2,7 +2,7 @@
   "name": "zenve-bi-frontend",
   "version": "1.0.0",
   "private": true,
-  "description": "Executive Control Center — Zenve BI for Zenve Pets Healthcare",
+  "description": "Executive Control Center — Zenve ZIE for Zenve Pets Healthcare",
   "type": "module",
   "scripts": {
     "dev": "vite",

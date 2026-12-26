@@ -1,4 +1,4 @@
-/* Zenve BI — AI Sales Drop Intelligence & Decision Brief.
+/* Zenve ZIE — AI Sales Drop Intelligence & Decision Brief.
    Replaces the "Zenve AI signal" card on the Executive home dashboard with the exact
    ice-blue frosted glass theme from the design specification.
    Follows the 7D / 14D / 30D buttons in the top-right header and in-card pill buttons.
@@ -22,10 +22,10 @@
   var DAY = 86400000;
 
   var BUCKETS = [
-    { id: 'Morning',   label: 'Morning (6 AM – 12 PM)',   test: function (h) { return h >= 6 && h < 12; } },
+    { id: 'Morning', label: 'Morning (6 AM – 12 PM)', test: function (h) { return h >= 6 && h < 12; } },
     { id: 'Afternoon', label: 'Afternoon (12 PM – 5 PM)', test: function (h) { return h >= 12 && h < 17; } },
-    { id: 'Evening',   label: 'Evening (5 PM – 10 PM)',   test: function (h) { return h >= 17 && h < 22; } },
-    { id: 'Night',     label: 'Night (10 PM – 6 AM)',     test: function (h) { return h >= 22 || h < 6; } }
+    { id: 'Evening', label: 'Evening (5 PM – 10 PM)', test: function (h) { return h >= 17 && h < 22; } },
+    { id: 'Night', label: 'Night (10 PM – 6 AM)', test: function (h) { return h >= 22 || h < 6; } }
   ];
 
   var S = {
@@ -375,194 +375,194 @@
       var isLocDrop = r.drop > 0;
       return '<tr>' +
         '<td class="zsda-cell-loc">' +
-          '<div class="zsda-loc-name">📍 ' + esc(r.city) + '</div>' +
-          '<div class="zsda-loc-sub">' + r.curN + ' orders (was ' + r.prevN + ') · ' + (r.curPending ? r.curPending + ' pending' : '0 pending') + '</div>' +
+        '<div class="zsda-loc-name">📍 ' + esc(r.city) + '</div>' +
+        '<div class="zsda-loc-sub">' + r.curN + ' orders (was ' + r.prevN + ') · ' + (r.curPending ? r.curPending + ' pending' : '0 pending') + '</div>' +
         '</td>' +
         '<td class="zsda-cell-time">' +
-          '<div class="zsda-time-bucket">🕒 ' + esc(r.worstBucket ? r.worstBucket.label : 'All Hours') + '</div>' +
-          '<div class="zsda-time-sub">Sharpest dip: ' + (r.worstDay ? fmtDay(new Date(r.worstDay.k + 'T00:00:00')) + ' (' + inr.format(r.worstDay.v) + ')' : '—') + '</div>' +
+        '<div class="zsda-time-bucket">🕒 ' + esc(r.worstBucket ? r.worstBucket.label : 'All Hours') + '</div>' +
+        '<div class="zsda-time-sub">Sharpest dip: ' + (r.worstDay ? fmtDay(new Date(r.worstDay.k + 'T00:00:00')) + ' (' + inr.format(r.worstDay.v) + ')' : '—') + '</div>' +
         '</td>' +
         '<td class="zsda-cell-details">' +
-          (isLocDrop
-            ? '<span class="zsda-drop-amt">▼ ' + inr.format(r.drop) + ' lost</span>'
-            : '<span class="zsda-gain-amt">▲ ' + inr.format(-r.drop) + ' gained</span>'
-          ) +
-          '<div class="zsda-details-flow">' + inr.format(r.prev) + ' → <b>' + inr.format(r.cur) + '</b></div>' +
-          (isLocDrop && r.worstCat && r.worstCat.loss > 0
-            ? '<div class="zsda-details-cat">Hit hardest: <u>' + esc(r.worstCat.name) + '</u> (-' + inr.format(r.worstCat.loss) + ')</div>'
-            : '<div class="zsda-details-cat">Top driver: ' + esc(r.topCat ? r.topCat.name : 'Clinical') + '</div>'
-          ) +
+        (isLocDrop
+          ? '<span class="zsda-drop-amt">▼ ' + inr.format(r.drop) + ' lost</span>'
+          : '<span class="zsda-gain-amt">▲ ' + inr.format(-r.drop) + ' gained</span>'
+        ) +
+        '<div class="zsda-details-flow">' + inr.format(r.prev) + ' → <b>' + inr.format(r.cur) + '</b></div>' +
+        (isLocDrop && r.worstCat && r.worstCat.loss > 0
+          ? '<div class="zsda-details-cat">Hit hardest: <u>' + esc(r.worstCat.name) + '</u> (-' + inr.format(r.worstCat.loss) + ')</div>'
+          : '<div class="zsda-details-cat">Top driver: ' + esc(r.topCat ? r.topCat.name : 'Clinical') + '</div>'
+        ) +
         '</td>' +
         '<td class="zsda-cell-pct zsda-r">' +
-          '<div class="' + (isLocDrop ? 'zsda-drop-badge' : 'zsda-gain-badge') + '">' +
-            (isLocDrop ? '▼ -' : '▲ +') + Math.abs(r.dropPct).toFixed(1) + '%' +
-          '</div>' +
-          '<div><span class="' + riskClass(r.risk) + '">' + r.risk + ' Risk</span></div>' +
+        '<div class="' + (isLocDrop ? 'zsda-drop-badge' : 'zsda-gain-badge') + '">' +
+        (isLocDrop ? '▼ -' : '▲ +') + Math.abs(r.dropPct).toFixed(1) + '%' +
+        '</div>' +
+        '<div><span class="' + riskClass(r.risk) + '">' + r.risk + ' Risk</span></div>' +
         '</td>' +
         '<td class="zsda-cell-reason">' +
-          '<div class="zsda-reason-box">' +
-            esc(r.reason) +
-          '</div>' +
+        '<div class="zsda-reason-box">' +
+        esc(r.reason) +
+        '</div>' +
         '</td>' +
         '<td class="zsda-cell-predict">' +
-          '<div class="zsda-predict-val">🔮 <b>' + inr.format(r.forecast) + '</b> ' +
-            '<span class="' + (r.forecastPct < 0 ? 'zsda-neg' : 'zsda-pos') + '">(' + (r.forecastPct >= 0 ? '+' : '') + r.forecastPct.toFixed(1) + '%)</span>' +
-          '</div>' +
-          '<div class="zsda-predict-remedy"><b>AI Action:</b> ' + esc(r.aiRemedy) + '</div>' +
+        '<div class="zsda-predict-val">🔮 <b>' + inr.format(r.forecast) + '</b> ' +
+        '<span class="' + (r.forecastPct < 0 ? 'zsda-neg' : 'zsda-pos') + '">(' + (r.forecastPct >= 0 ? '+' : '') + r.forecastPct.toFixed(1) + '%)</span>' +
+        '</div>' +
+        '<div class="zsda-predict-remedy"><b>AI Action:</b> ' + esc(r.aiRemedy) + '</div>' +
         '</td>' +
-      '</tr>';
+        '</tr>';
     }).join('') : '<tr><td colspan="6" style="text-align:center;padding:24px;color:#94a3b8;">No sales records or drop events found.</td></tr>';
 
     host.innerHTML = [
       '<div class="zsda-container">',
-        '<div class="zsda-ambient-glow"></div>',
+      '<div class="zsda-ambient-glow"></div>',
 
-        // Header Section (matches user photo theme)
-        '<div class="zsda-header-row">',
-          '<div class="zsda-header-left">',
-            '<div class="zsda-badge-ai">',
-              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="zsda-pulse-icon">',
-                '<path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>',
-                '<path d="M12 12 2.1 12.5"></path>',
-                '<path d="m4.5 15 7.5-3"></path>',
-                '<circle cx="12" cy="12" r="3"></circle>',
-              '</svg>',
-              'ZENVE AI SIGNAL · SALES DROP ANALYSIS',
-            '</div>',
-            '<h2 class="zsda-title">Your live decision brief</h2>',
-            '<p class="zsda-sub">Reads only your stored records in the selected period (Past ' + A.period + ' days: ' + fmtDay(A.curStart) + ' – ' + fmtDay(A.today) + ').</p>',
-          '</div>',
+      // Header Section (matches user photo theme)
+      '<div class="zsda-header-row">',
+      '<div class="zsda-header-left">',
+      '<div class="zsda-badge-ai">',
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="zsda-pulse-icon">',
+      '<path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>',
+      '<path d="M12 12 2.1 12.5"></path>',
+      '<path d="m4.5 15 7.5-3"></path>',
+      '<circle cx="12" cy="12" r="3"></circle>',
+      '</svg>',
+      'ZENVE AI SIGNAL · SALES DROP ANALYSIS',
+      '</div>',
+      '<h2 class="zsda-title">Your live decision brief</h2>',
+      '<p class="zsda-sub">Reads only your stored records in the selected period (Past ' + A.period + ' days: ' + fmtDay(A.curStart) + ' – ' + fmtDay(A.today) + ').</p>',
+      '</div>',
 
-          // 7D / 14D / 30D Interactive Pill Selector in header
-          '<div class="zsda-period-pills" role="tablist" aria-label="Select analysis period">',
-            '<button type="button" class="zsda-pill-btn ' + (A.period === 7 ? 'active' : '') + '" data-set-period="7">7D</button>',
-            '<button type="button" class="zsda-pill-btn ' + (A.period === 14 ? 'active' : '') + '" data-set-period="14">14D</button>',
-            '<button type="button" class="zsda-pill-btn ' + (A.period === 30 ? 'active' : '') + '" data-set-period="30">30D</button>',
-          '</div>',
-        '</div>',
+      // 7D / 14D / 30D Interactive Pill Selector in header
+      '<div class="zsda-period-pills" role="tablist" aria-label="Select analysis period">',
+      '<button type="button" class="zsda-pill-btn ' + (A.period === 7 ? 'active' : '') + '" data-set-period="7">7D</button>',
+      '<button type="button" class="zsda-pill-btn ' + (A.period === 14 ? 'active' : '') + '" data-set-period="14">14D</button>',
+      '<button type="button" class="zsda-pill-btn ' + (A.period === 30 ? 'active' : '') + '" data-set-period="30">30D</button>',
+      '</div>',
+      '</div>',
 
-        // Decision Brief Inner Card (exact visual recreation of user screenshot)
-        '<div class="zsda-decision-brief-card">',
-          '<div class="zsda-brief-row">',
-            '<div class="zsda-brief-label">',
-              '<span class="zsda-dot zsda-dot-orange"></span>',
-              '<span>Analysis Horizon</span>',
-            '</div>',
-            '<div class="zsda-brief-val">Past ' + A.period + ' Days (' + fmtDay(A.curStart) + ' to ' + fmtDay(A.today) + ')</div>',
-          '</div>',
+      // Decision Brief Inner Card (exact visual recreation of user screenshot)
+      '<div class="zsda-decision-brief-card">',
+      '<div class="zsda-brief-row">',
+      '<div class="zsda-brief-label">',
+      '<span class="zsda-dot zsda-dot-orange"></span>',
+      '<span>Analysis Horizon</span>',
+      '</div>',
+      '<div class="zsda-brief-val">Past ' + A.period + ' Days (' + fmtDay(A.curStart) + ' to ' + fmtDay(A.today) + ')</div>',
+      '</div>',
 
-          '<div class="zsda-brief-row">',
-            '<div class="zsda-brief-label">',
-              '<span class="zsda-dot ' + (isOverallDrop ? 'zsda-dot-red' : 'zsda-dot-green') + '"></span>',
-              '<span>' + (isOverallDrop ? 'Consolidated Sales Drop' : 'Consolidated Sales Velocity') + '</span>',
-            '</div>',
-            '<div class="zsda-brief-val ' + (isOverallDrop ? 'zsda-neg' : 'zsda-pos') + '">',
-              (isOverallDrop ? '▼ -' + inr.format(A.drop) + ' (-' + Math.abs(A.dropPct).toFixed(1) + '%)' : '▲ +' + inr.format(-A.drop) + ' (+' + Math.abs(A.dropPct).toFixed(1) + '%)'),
-            '</div>',
-          '</div>',
+      '<div class="zsda-brief-row">',
+      '<div class="zsda-brief-label">',
+      '<span class="zsda-dot ' + (isOverallDrop ? 'zsda-dot-red' : 'zsda-dot-green') + '"></span>',
+      '<span>' + (isOverallDrop ? 'Consolidated Sales Drop' : 'Consolidated Sales Velocity') + '</span>',
+      '</div>',
+      '<div class="zsda-brief-val ' + (isOverallDrop ? 'zsda-neg' : 'zsda-pos') + '">',
+      (isOverallDrop ? '▼ -' + inr.format(A.drop) + ' (-' + Math.abs(A.dropPct).toFixed(1) + '%)' : '▲ +' + inr.format(-A.drop) + ' (+' + Math.abs(A.dropPct).toFixed(1) + '%)'),
+      '</div>',
+      '</div>',
 
-          '<div class="zsda-brief-row">',
-            '<div class="zsda-brief-label">',
-              '<span class="zsda-dot zsda-dot-purple"></span>',
-              '<span>Primary Vulnerability Point</span>',
-            '</div>',
-            '<div class="zsda-brief-val">' + (worstLoc ? esc(worstLoc.city) + ' · ' + (worstLoc.worstBucket ? esc(worstLoc.worstBucket.id) : 'Peak Hours') + ' (-' + inr.format(worstLoc.drop) + ')' : 'Normal across hubs') + '</div>',
-          '</div>',
+      '<div class="zsda-brief-row">',
+      '<div class="zsda-brief-label">',
+      '<span class="zsda-dot zsda-dot-purple"></span>',
+      '<span>Primary Vulnerability Point</span>',
+      '</div>',
+      '<div class="zsda-brief-val">' + (worstLoc ? esc(worstLoc.city) + ' · ' + (worstLoc.worstBucket ? esc(worstLoc.worstBucket.id) : 'Peak Hours') + ' (-' + inr.format(worstLoc.drop) + ')' : 'Normal across hubs') + '</div>',
+      '</div>',
 
-          '<div class="zsda-brief-row">',
-            '<div class="zsda-brief-label">',
-              '<span class="zsda-dot zsda-dot-blue"></span>',
-              '<span>Primary Root Cause Detected</span>',
-            '</div>',
-            '<div class="zsda-brief-val" style="max-width: 580px; text-align: right;">' + (worstLoc ? esc(worstLoc.reason.replace(/^[🟢📦💳💊👨‍⚕️📉\s]+/, '')) : 'Healthy telemetry') + '</div>',
-          '</div>',
+      '<div class="zsda-brief-row">',
+      '<div class="zsda-brief-label">',
+      '<span class="zsda-dot zsda-dot-blue"></span>',
+      '<span>Primary Root Cause Detected</span>',
+      '</div>',
+      '<div class="zsda-brief-val" style="max-width: 580px; text-align: right;">' + (worstLoc ? esc(worstLoc.reason.replace(/^[🟢📦💳💊👨‍⚕️📉\s]+/, '')) : 'Healthy telemetry') + '</div>',
+      '</div>',
 
-          '<div class="zsda-brief-row">',
-            '<div class="zsda-brief-label">',
-              '<span class="zsda-dot zsda-dot-green"></span>',
-              '<span>AI Predicted Run-Rate (' + A.period + 'D Forecast)</span>',
-            '</div>',
-            '<div class="zsda-brief-val font-mono">' + inr.format(A.forecast) + ' (' + (A.forecastPct >= 0 ? '+' : '') + A.forecastPct.toFixed(1) + '% projected rebound)</div>',
-          '</div>',
-        '</div>',
+      '<div class="zsda-brief-row">',
+      '<div class="zsda-brief-label">',
+      '<span class="zsda-dot zsda-dot-green"></span>',
+      '<span>AI Predicted Run-Rate (' + A.period + 'D Forecast)</span>',
+      '</div>',
+      '<div class="zsda-brief-val font-mono">' + inr.format(A.forecast) + ' (' + (A.forecastPct >= 0 ? '+' : '') + A.forecastPct.toFixed(1) + '% projected rebound)</div>',
+      '</div>',
+      '</div>',
 
-        // Emerald Action Button (matches user photo)
-        '<button type="button" class="zsda-btn-analyze" id="zsda-btn-trigger">',
-          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">',
-            '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"></path>',
-          '</svg>',
-          'Analyze my records & AI predictions (' + A.period + 'D view)',
-        '</button>',
+      // Emerald Action Button (matches user photo)
+      '<button type="button" class="zsda-btn-analyze" id="zsda-btn-trigger">',
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">',
+      '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"></path>',
+      '</svg>',
+      'Analyze my records & AI predictions (' + A.period + 'D view)',
+      '</button>',
 
-        // KPI Summary Quad
-        '<div class="zsda-kpi-strip">',
-          '<div class="zsda-kpi-item">',
-            '<span>Current Period Revenue</span>',
-            '<b>' + inr.format(A.cur) + '</b>',
-            '<i>' + A.curN + ' validated transactions</i>',
-          '</div>',
-          '<div class="zsda-kpi-item">',
-            '<span>Prior Period Revenue</span>',
-            '<b>' + inr.format(A.prev) + '</b>',
-            '<i>' + A.prevN + ' benchmark transactions</i>',
-          '</div>',
-          '<div class="zsda-kpi-item ' + (isOverallDrop ? 'zsda-kpi-drop' : 'zsda-kpi-gain') + '">',
-            '<span>' + (isOverallDrop ? 'Net Period Drop' : 'Net Period Gain') + '</span>',
-            '<b class="' + (isOverallDrop ? 'zsda-neg' : 'zsda-pos') + '">' + (isOverallDrop ? '-' : '+') + Math.abs(A.dropPct).toFixed(1) + '%</b>',
-            '<i>' + inr.format(Math.abs(A.drop)) + (isOverallDrop ? ' total revenue deficit' : ' surplus generated') + '</i>',
-          '</div>',
-          '<div class="zsda-kpi-item">',
-            '<span>AI Forecast Projection</span>',
-            '<b>' + inr.format(A.forecast) + '</b>',
-            '<i class="' + (A.forecastPct < 0 ? 'zsda-neg' : 'zsda-pos') + '">' + (A.forecastPct >= 0 ? '+' : '') + A.forecastPct.toFixed(1) + '% vs current trajectory</i>',
-          '</div>',
-        '</div>',
+      // KPI Summary Quad
+      '<div class="zsda-kpi-strip">',
+      '<div class="zsda-kpi-item">',
+      '<span>Current Period Revenue</span>',
+      '<b>' + inr.format(A.cur) + '</b>',
+      '<i>' + A.curN + ' validated transactions</i>',
+      '</div>',
+      '<div class="zsda-kpi-item">',
+      '<span>Prior Period Revenue</span>',
+      '<b>' + inr.format(A.prev) + '</b>',
+      '<i>' + A.prevN + ' benchmark transactions</i>',
+      '</div>',
+      '<div class="zsda-kpi-item ' + (isOverallDrop ? 'zsda-kpi-drop' : 'zsda-kpi-gain') + '">',
+      '<span>' + (isOverallDrop ? 'Net Period Drop' : 'Net Period Gain') + '</span>',
+      '<b class="' + (isOverallDrop ? 'zsda-neg' : 'zsda-pos') + '">' + (isOverallDrop ? '-' : '+') + Math.abs(A.dropPct).toFixed(1) + '%</b>',
+      '<i>' + inr.format(Math.abs(A.drop)) + (isOverallDrop ? ' total revenue deficit' : ' surplus generated') + '</i>',
+      '</div>',
+      '<div class="zsda-kpi-item">',
+      '<span>AI Forecast Projection</span>',
+      '<b>' + inr.format(A.forecast) + '</b>',
+      '<i class="' + (A.forecastPct < 0 ? 'zsda-neg' : 'zsda-pos') + '">' + (A.forecastPct >= 0 ? '+' : '') + A.forecastPct.toFixed(1) + '% vs current trajectory</i>',
+      '</div>',
+      '</div>',
 
-        // Sparkline Chart & AI Key Insights Section
-        '<div class="zsda-visual-grid">',
-          '<div class="zsda-spark-panel">',
-            '<div class="zsda-panel-title">',
-              '<span>Daily Revenue Movement</span>',
-              '<span class="zsda-legend"><i class="zsda-leg-gray"></i> Benchmark ' + A.period + 'D &nbsp; <i class="zsda-leg-blue"></i> Current ' + A.period + 'D</span>',
-            '</div>',
-            spark(A),
-          '</div>',
-          '<div class="zsda-spark-panel">',
-            '<div class="zsda-panel-title"><span>AI Executive Diagnostics</span></div>',
-            '<ul class="zsda-diag-list">',
-              '<li><b>Location Vulnerability:</b> ' + (worstLoc ? esc(worstLoc.city) + ' experienced the highest drop of ' + inr.format(worstLoc.drop) + ' (-' + Math.abs(worstLoc.dropPct).toFixed(1) + '%).' : 'All territories stable.') + '</li>',
-              '<li><b>Root Cause Trigger:</b> ' + (worstLoc ? esc(worstLoc.reason) : 'No critical anomalies detected.') + '</li>',
-              '<li><b>Predictive Horizon:</b> Regression model estimates ' + inr.format(A.forecast) + ' gross volume for the ensuing ' + A.period + ' days.</li>',
-            '</ul>',
-          '</div>',
-        '</div>',
+      // Sparkline Chart & AI Key Insights Section
+      '<div class="zsda-visual-grid">',
+      '<div class="zsda-spark-panel">',
+      '<div class="zsda-panel-title">',
+      '<span>Daily Revenue Movement</span>',
+      '<span class="zsda-legend"><i class="zsda-leg-gray"></i> Benchmark ' + A.period + 'D &nbsp; <i class="zsda-leg-blue"></i> Current ' + A.period + 'D</span>',
+      '</div>',
+      spark(A),
+      '</div>',
+      '<div class="zsda-spark-panel">',
+      '<div class="zsda-panel-title"><span>AI Executive Diagnostics</span></div>',
+      '<ul class="zsda-diag-list">',
+      '<li><b>Location Vulnerability:</b> ' + (worstLoc ? esc(worstLoc.city) + ' experienced the highest drop of ' + inr.format(worstLoc.drop) + ' (-' + Math.abs(worstLoc.dropPct).toFixed(1) + '%).' : 'All territories stable.') + '</li>',
+      '<li><b>Root Cause Trigger:</b> ' + (worstLoc ? esc(worstLoc.reason) : 'No critical anomalies detected.') + '</li>',
+      '<li><b>Predictive Horizon:</b> Regression model estimates ' + inr.format(A.forecast) + ' gross volume for the ensuing ' + A.period + ' days.</li>',
+      '</ul>',
+      '</div>',
+      '</div>',
 
-        // Comprehensive Sales Drop Details Table with REASONS
-        '<div class="zsda-table-container">',
-          '<div class="zsda-table-head-bar">',
-            '<div>',
-              '<h3 class="zsda-table-title">Territory Sales Drop & AI Root Cause Audit</h3>',
-              '<p class="zsda-table-sub">Detailed breakdown of Location, Time Window, Drop Details, Percentage, Root Cause, and Predictive Outlook.</p>',
-            '</div>',
-          '</div>',
-          '<div class="zsda-table-scroll">',
-            '<table class="zsda-table">',
-              '<thead>',
-                '<tr>',
-                  '<th style="min-width: 140px;">Location</th>',
-                  '<th style="min-width: 170px;">Time Window</th>',
-                  '<th style="min-width: 180px;">Sales Drop Details</th>',
-                  '<th style="min-width: 110px;" class="zsda-r">Drop % & Risk</th>',
-                  '<th style="min-width: 280px;">Reason for Sales Drop (AI Root Cause)</th>',
-                  '<th style="min-width: 220px;">AI Study & Prediction</th>',
-                '</tr>',
-              '</thead>',
-              '<tbody>',
-                rowsHtml,
-              '</tbody>',
-            '</table>',
-          '</div>',
-        '</div>',
+      // Comprehensive Sales Drop Details Table with REASONS
+      '<div class="zsda-table-container">',
+      '<div class="zsda-table-head-bar">',
+      '<div>',
+      '<h3 class="zsda-table-title">Territory Sales Drop & AI Root Cause Audit</h3>',
+      '<p class="zsda-table-sub">Detailed breakdown of Location, Time Window, Drop Details, Percentage, Root Cause, and Predictive Outlook.</p>',
+      '</div>',
+      '</div>',
+      '<div class="zsda-table-scroll">',
+      '<table class="zsda-table">',
+      '<thead>',
+      '<tr>',
+      '<th style="min-width: 140px;">Location</th>',
+      '<th style="min-width: 170px;">Time Window</th>',
+      '<th style="min-width: 180px;">Sales Drop Details</th>',
+      '<th style="min-width: 110px;" class="zsda-r">Drop % & Risk</th>',
+      '<th style="min-width: 280px;">Reason for Sales Drop (AI Root Cause)</th>',
+      '<th style="min-width: 220px;">AI Study & Prediction</th>',
+      '</tr>',
+      '</thead>',
+      '<tbody>',
+      rowsHtml,
+      '</tbody>',
+      '</table>',
+      '</div>',
+      '</div>',
       '</div>'
     ].join('');
 

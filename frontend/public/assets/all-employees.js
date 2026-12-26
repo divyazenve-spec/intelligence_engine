@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — All Employees Dashboard
+   Zenve ZIE — All Employees Dashboard
    Sidebar Subcategory: Employees & HR > All Employees
    ===================================================================== */
 (function () {

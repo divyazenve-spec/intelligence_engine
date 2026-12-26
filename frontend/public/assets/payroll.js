@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Payroll Dashboard
+   Zenve ZIE — Payroll Dashboard
    Sidebar Subcategory: Employees & HR > Payroll
    ===================================================================== */
 (function () {

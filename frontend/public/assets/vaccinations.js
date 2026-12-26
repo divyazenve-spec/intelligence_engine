@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Vaccinations Subcategory
+   Zenve ZIE — Vaccinations Subcategory
    Sidebar: Veterinary Services > Vaccinations
    ===================================================================== */
 (function () {

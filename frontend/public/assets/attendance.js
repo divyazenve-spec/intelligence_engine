@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Attendance Dashboard
+   Zenve ZIE — Attendance Dashboard
    Sidebar Subcategory: Employees & HR > Attendance
    ===================================================================== */
 (function () {

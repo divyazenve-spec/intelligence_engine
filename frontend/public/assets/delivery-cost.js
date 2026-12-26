@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Delivery Cost Subcategory
+   Zenve ZIE — Delivery Cost Subcategory
    Sidebar: Logistics & Delivery > Delivery Cost
    ===================================================================== */
 (function () {

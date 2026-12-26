@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Leave Management Dashboard
+   Zenve ZIE — Leave Management Dashboard
    Sidebar Subcategory: Employees & HR > Leave Management
    ===================================================================== */
 (function () {

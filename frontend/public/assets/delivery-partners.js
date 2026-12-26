@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Delivery Partners Subcategory
+   Zenve ZIE — Delivery Partners Subcategory
    Sidebar: Logistics & Delivery > Delivery Partners
    ===================================================================== */
 (function () {

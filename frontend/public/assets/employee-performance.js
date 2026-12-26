@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Employee Performance Dashboard
+   Zenve ZIE — Employee Performance Dashboard
    Sidebar Subcategory: Employees & HR > Employee Performance
    ===================================================================== */
 (function () {

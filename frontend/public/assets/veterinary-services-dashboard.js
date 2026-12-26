@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Veterinary Services Executive Control Center
+   Zenve ZIE — Veterinary Services Executive Control Center
    Sidebar: Veterinary Services Suite (9 Subdomains)
    Pure Light Executive Design System
    ===================================================================== */
@@ -614,7 +614,7 @@
   function exportTabCSV() {
     var curMod = MODULES.find(function (m) { return m.id === S.tab; }) || MODULES[0];
     var csvContent = "data:text/csv;charset=utf-8,";
-    csvContent += "Zenve BI Veterinary Services Intelligence Export - " + curMod.label + "\n";
+    csvContent += "Zenve ZIE Veterinary Services Intelligence Export - " + curMod.label + "\n";
     csvContent += "Export Date: " + new Date().toISOString() + "\n\n";
 
     if (S.tab === 'consultations') {
@@ -661,7 +661,7 @@
     render();
     root.classList.add('zpanel-open');
     markSidebar(true, S.tab);
-    var targetHash = (MODULES.find(function(m){ return m.id === S.tab; }) || {}).hash || '#services-dashboard';
+    var targetHash = (MODULES.find(function (m) { return m.id === S.tab; }) || {}).hash || '#services-dashboard';
     if (window.location.hash !== targetHash) {
       try { history.pushState(null, '', targetHash); } catch (e) { window.location.hash = targetHash; }
     }
@@ -686,7 +686,7 @@
     markSidebar(false);
     var h = window.location.hash;
     if (h.startsWith('#services') || h.startsWith('#consult') || h.startsWith('#appoint') || h.startsWith('#treat') || h.startsWith('#vaccin') || h.startsWith('#diagnos') || h.startsWith('#procedure')) {
-      try { history.pushState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+      try { history.pushState(null, '', window.location.pathname + window.location.search); } catch (e) { }
     }
   }
 
@@ -694,7 +694,7 @@
     if (!tab) return;
     S.tab = tab;
     markSidebar(true, tab);
-    var targetHash = (MODULES.find(function(m){ return m.id === tab; }) || {}).hash || '#services-dashboard';
+    var targetHash = (MODULES.find(function (m) { return m.id === tab; }) || {}).hash || '#services-dashboard';
     if (window.location.hash !== targetHash) {
       try { history.pushState(null, '', targetHash); } catch (e) { window.location.hash = targetHash; }
     }
@@ -825,7 +825,7 @@
         }
         if (S.open) renderTab();
       })
-      .catch(function () {});
+      .catch(function () { });
   }
 
   /* ── Export Global API ────────────────────────────────────────────── */

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Prescription History Subcategory
+   Zenve ZIE — Prescription History Subcategory
    Sidebar: Pets 360° > Prescription History
    ===================================================================== */
 (function () {

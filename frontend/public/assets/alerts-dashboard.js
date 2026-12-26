@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Alerts & Notifications Executive Control Center
+   Zenve ZIE — Alerts & Notifications Executive Control Center
    Unified Multi-Domain Alert Intelligence Suite for All 11 Modules:
      1. Critical Alerts (Sev-1 Operational & Emergency Triggers)
      2. Revenue Alerts (GMV, Pacing, Returns & CAC Spikes)
@@ -19,17 +19,17 @@
 
   /* ── Modules Configuration ───────────────────────────────────────── */
   var MODULES = [
-    { id: 'critical',   label: 'Critical Alerts',    icon: '🚨', hash: '#critical-alerts',    badge: '', critical: true },
-    { id: 'revenue',    label: 'Revenue Alerts',     icon: '💼', hash: '#revenue-alerts',     badge: '' },
-    { id: 'inventory',  label: 'Inventory Alerts',   icon: '📦', hash: '#inventory-alerts',   badge: '' },
-    { id: 'payment',    label: 'Payment Alerts',     icon: '💳', hash: '#payment-alerts',     badge: '' },
-    { id: 'order',      label: 'Order Alerts',       icon: '🚚', hash: '#order-alerts',       badge: '' },
-    { id: 'delivery',   label: 'Delivery Alerts',    icon: '⚡', hash: '#delivery-alerts',    badge: '' },
-    { id: 'finance',    label: 'Finance Alerts',     icon: '💰', hash: '#finance-alerts',     badge: '' },
-    { id: 'hr',         label: 'HR Alerts',          icon: '🧑‍💼', hash: '#hr-alerts',          badge: '' },
-    { id: 'system',     label: 'System Alerts',      icon: '🖥️', hash: '#system-alerts',      badge: '' },
-    { id: 'rules',      label: 'Alert Rules',        icon: '⚙️', hash: '#alert-rules',        badge: '' },
-    { id: 'notifs',     label: 'Notification Center',icon: '🔔', hash: '#notification-center', badge: '' }
+    { id: 'critical', label: 'Critical Alerts', icon: '🚨', hash: '#critical-alerts', badge: '', critical: true },
+    { id: 'revenue', label: 'Revenue Alerts', icon: '💼', hash: '#revenue-alerts', badge: '' },
+    { id: 'inventory', label: 'Inventory Alerts', icon: '📦', hash: '#inventory-alerts', badge: '' },
+    { id: 'payment', label: 'Payment Alerts', icon: '💳', hash: '#payment-alerts', badge: '' },
+    { id: 'order', label: 'Order Alerts', icon: '🚚', hash: '#order-alerts', badge: '' },
+    { id: 'delivery', label: 'Delivery Alerts', icon: '⚡', hash: '#delivery-alerts', badge: '' },
+    { id: 'finance', label: 'Finance Alerts', icon: '💰', hash: '#finance-alerts', badge: '' },
+    { id: 'hr', label: 'HR Alerts', icon: '🧑‍💼', hash: '#hr-alerts', badge: '' },
+    { id: 'system', label: 'System Alerts', icon: '🖥️', hash: '#system-alerts', badge: '' },
+    { id: 'rules', label: 'Alert Rules', icon: '⚙️', hash: '#alert-rules', badge: '' },
+    { id: 'notifs', label: 'Notification Center', icon: '🔔', hash: '#notification-center', badge: '' }
   ];
 
   /* ── In-Memory Alert Intelligence State ──────────────────────────── */
@@ -173,46 +173,46 @@
     root.innerHTML = [
       '<!-- Top Executive Header -->',
       '<header class="zalt-header">',
-        '<div class="zalt-header-left">',
-          '<div class="zalt-brand-badge pulse">🔔</div>',
-          '<div class="zalt-title-group">',
-            '<div class="zalt-title-row">',
-              '<h2 class="zalt-main-title">Alerts & Notifications Command Center</h2>',
-              '<div class="zalt-status-pill">',
-                '<span class="zalt-status-pill-dot"></span>',
-                '<span>' + criticalCount + ' Sev-1 Active · Live Paging</span>',
-              '</div>',
-            '</div>',
-            '<div class="zalt-breadcrumbs">',
-              '<span>Zenve Intelligence</span>',
-              '<span>/</span>',
-              '<span>Alerts & Notifications</span>',
-              '<span>/</span>',
-              '<span class="active">' + esc(curMod.label) + '</span>',
-            '</div>',
-          '</div>',
-        '</div>',
-        '<div class="zalt-header-actions">',
-          '<button type="button" class="zalt-btn zalt-btn-danger" id="zalt-emergency-broadcast-btn">',
-            '<span>📢</span> Emergency Broadcast',
-          '</button>',
-          '<button type="button" class="zalt-btn zalt-btn-outline" id="zalt-ack-all-btn">',
-            '<span>✓</span> Acknowledge All',
-          '</button>',
-          '<button type="button" class="zalt-btn zalt-btn-outline" id="zalt-toggle-chime-btn" title="Toggle Audio Alert Chime">',
-            '<span>' + (S.chimesEnabled ? '🔊 Chime On' : '🔇 Chime Muted') + '</span>',
-          '</button>',
-        '</div>',
+      '<div class="zalt-header-left">',
+      '<div class="zalt-brand-badge pulse">🔔</div>',
+      '<div class="zalt-title-group">',
+      '<div class="zalt-title-row">',
+      '<h2 class="zalt-main-title">Alerts & Notifications Command Center</h2>',
+      '<div class="zalt-status-pill">',
+      '<span class="zalt-status-pill-dot"></span>',
+      '<span>' + criticalCount + ' Sev-1 Active · Live Paging</span>',
+      '</div>',
+      '</div>',
+      '<div class="zalt-breadcrumbs">',
+      '<span>Zenve Intelligence</span>',
+      '<span>/</span>',
+      '<span>Alerts & Notifications</span>',
+      '<span>/</span>',
+      '<span class="active">' + esc(curMod.label) + '</span>',
+      '</div>',
+      '</div>',
+      '</div>',
+      '<div class="zalt-header-actions">',
+      '<button type="button" class="zalt-btn zalt-btn-danger" id="zalt-emergency-broadcast-btn">',
+      '<span>📢</span> Emergency Broadcast',
+      '</button>',
+      '<button type="button" class="zalt-btn zalt-btn-outline" id="zalt-ack-all-btn">',
+      '<span>✓</span> Acknowledge All',
+      '</button>',
+      '<button type="button" class="zalt-btn zalt-btn-outline" id="zalt-toggle-chime-btn" title="Toggle Audio Alert Chime">',
+      '<span>' + (S.chimesEnabled ? '🔊 Chime On' : '🔇 Chime Muted') + '</span>',
+      '</button>',
+      '</div>',
       '</header>',
 
       '<!-- Sticky Horizontal Subnav Bar (11 Chips) -->',
       '<nav class="zalt-subnav-bar" id="zalt-subnav">',
-        subnavHtml,
+      subnavHtml,
       '</nav>',
 
       '<!-- Full-Width Content Canvas -->',
       '<div class="zalt-body" id="zalt-pane">',
-        renderTabContent(S.activeTab),
+      renderTabContent(S.activeTab),
       '</div>'
     ].join('');
 
@@ -222,18 +222,18 @@
   /* ── Tab Content Dispatcher ──────────────────────────────────────── */
   function renderTabContent(tab) {
     switch (tab) {
-      case 'critical':  return renderCritical();
-      case 'revenue':   return renderRevenue();
+      case 'critical': return renderCritical();
+      case 'revenue': return renderRevenue();
       case 'inventory': return renderInventory();
-      case 'payment':   return renderPayment();
-      case 'order':     return renderOrder();
-      case 'delivery':  return renderDelivery();
-      case 'finance':   return renderFinance();
-      case 'hr':        return renderHR();
-      case 'system':    return renderSystem();
-      case 'rules':     return renderRules();
-      case 'notifs':    return renderNotifs();
-      default:          return renderCritical();
+      case 'payment': return renderPayment();
+      case 'order': return renderOrder();
+      case 'delivery': return renderDelivery();
+      case 'finance': return renderFinance();
+      case 'hr': return renderHR();
+      case 'system': return renderSystem();
+      case 'rules': return renderRules();
+      case 'notifs': return renderNotifs();
+      default: return renderCritical();
     }
   }
 
@@ -248,70 +248,70 @@
 
       return '<div class="' + itemClass + '" id="crit-item-' + a.id + '">' +
         '<div class="zalt-alert-top">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-              '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
-              '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
-              badgeHtml +
-            '</div>' +
-            '<div class="zalt-alert-meta">' +
-              'Facility: <strong>' + esc(a.hub) + '</strong> · Lead: <strong>' + esc(a.lead) + '</strong>' +
-            '</div>' +
-          '</div>' +
-          '<div style="text-align:right;">' +
-            '<div style="font-size:12px;font-weight:700;color:#ef4444;">' + esc(a.slaCountdown) + '</div>' +
-            '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
-          '</div>' +
+        '<div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
+        '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
+        badgeHtml +
+        '</div>' +
+        '<div class="zalt-alert-meta">' +
+        'Facility: <strong>' + esc(a.hub) + '</strong> · Lead: <strong>' + esc(a.lead) + '</strong>' +
+        '</div>' +
+        '</div>' +
+        '<div style="text-align:right;">' +
+        '<div style="font-size:12px;font-weight:700;color:#ef4444;">' + esc(a.slaCountdown) + '</div>' +
+        '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
+        '</div>' +
         '</div>' +
         '<div class="zalt-alert-details">' +
-          '<div><span style="color:#64748b;">Sensor Telemetry:</span> <strong style="color:#b91c1c;">' + esc(a.metric) + '</strong></div>' +
-          '<div><span style="color:#64748b;">Clinical Impact:</span> <strong>' + esc(a.impact) + '</strong></div>' +
-          '<div style="grid-column:1/-1;"><span style="color:#64748b;">Current Action:</span> <span style="color:#0284c7;">' + esc(a.action) + '</span></div>' +
+        '<div><span style="color:#64748b;">Sensor Telemetry:</span> <strong style="color:#b91c1c;">' + esc(a.metric) + '</strong></div>' +
+        '<div><span style="color:#64748b;">Clinical Impact:</span> <strong>' + esc(a.impact) + '</strong></div>' +
+        '<div style="grid-column:1/-1;"><span style="color:#64748b;">Current Action:</span> <span style="color:#0284c7;">' + esc(a.action) + '</span></div>' +
         '</div>' +
         (!isResolved ? (
           '<div class="zalt-alert-actions">' +
-            '<button type="button" class="zalt-btn zalt-btn-danger" data-alt-action="page-lead" data-id="' + a.id + '">Page On-Call Specialist</button>' +
-            '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="resolve-critical" data-id="' + a.id + '">✓ Acknowledge & Mitigate</button>' +
+          '<button type="button" class="zalt-btn zalt-btn-danger" data-alt-action="page-lead" data-id="' + a.id + '">Page On-Call Specialist</button>' +
+          '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="resolve-critical" data-id="' + a.id + '">✓ Acknowledge & Mitigate</button>' +
           '</div>'
         ) : '') +
-      '</div>';
+        '</div>';
     }).join('');
 
     var streamContent = items || '<div style="text-align:center;padding:36px;color:#94a3b8;font-size:13px;">No active critical alerts. All operational parameters normal.</div>';
 
     return [
       '<div class="zalt-kpi-grid">',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Active Sev-1 Incidents</span><span class="zalt-kpi-icon">🚨</span></div>',
-          '<div class="zalt-kpi-value">' + S.critical.filter(function (a) { return a.status === 'Active'; }).length + ' Active</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Normal</span><span class="zalt-kpi-subtext">No active emergencies</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Financial Value at Risk</span><span class="zalt-kpi-icon">🛡️</span></div>',
-          '<div class="zalt-kpi-value">₹0</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Zero Risk</span><span class="zalt-kpi-subtext">No assets at risk</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Telemetry MTTD</span><span class="zalt-kpi-icon">⏱️</span></div>',
-          '<div class="zalt-kpi-value">0 Mins</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Optimal</span><span class="zalt-kpi-subtext">IoT sensor feed</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">On-Call ICU Specialists</span><span class="zalt-kpi-icon">👨‍⚕️</span></div>',
-          '<div class="zalt-kpi-value">0 Active</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">On Standby</span><span class="zalt-kpi-subtext">Metro Hospitals</span></div>',
-        '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Active Sev-1 Incidents</span><span class="zalt-kpi-icon">🚨</span></div>',
+      '<div class="zalt-kpi-value">' + S.critical.filter(function (a) { return a.status === 'Active'; }).length + ' Active</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Normal</span><span class="zalt-kpi-subtext">No active emergencies</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Financial Value at Risk</span><span class="zalt-kpi-icon">🛡️</span></div>',
+      '<div class="zalt-kpi-value">₹0</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Zero Risk</span><span class="zalt-kpi-subtext">No assets at risk</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Telemetry MTTD</span><span class="zalt-kpi-icon">⏱️</span></div>',
+      '<div class="zalt-kpi-value">0 Mins</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Optimal</span><span class="zalt-kpi-subtext">IoT sensor feed</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">On-Call ICU Specialists</span><span class="zalt-kpi-icon">👨‍⚕️</span></div>',
+      '<div class="zalt-kpi-value">0 Active</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">On Standby</span><span class="zalt-kpi-subtext">Metro Hospitals</span></div>',
+      '</div>',
       '</div>',
 
       '<div class="zalt-card">',
-        '<div class="zalt-card-header">',
-          '<div>',
-            '<h3 class="zalt-card-title"><span>🚨</span> Real-Time Sev-1 Emergency Escalation Stream</h3>',
-            '<p class="zalt-card-desc">Sev-1 triggers invoke automated multi-channel escalation every 5 minutes until acknowledged by incident owner.</p>',
-          '</div>',
-          '<span class="zalt-badge-sev1" style="font-size:11px;">P1 ESCALATION WINDOW: 15 MINS</span>',
-        '</div>',
-        '<div class="zalt-stream-list">' + streamContent + '</div>',
+      '<div class="zalt-card-header">',
+      '<div>',
+      '<h3 class="zalt-card-title"><span>🚨</span> Real-Time Sev-1 Emergency Escalation Stream</h3>',
+      '<p class="zalt-card-desc">Sev-1 triggers invoke automated multi-channel escalation every 5 minutes until acknowledged by incident owner.</p>',
+      '</div>',
+      '<span class="zalt-badge-sev1" style="font-size:11px;">P1 ESCALATION WINDOW: 15 MINS</span>',
+      '</div>',
+      '<div class="zalt-stream-list">' + streamContent + '</div>',
       '</div>'
     ].join('');
   }
@@ -325,66 +325,66 @@
 
       return '<div class="' + itemClass + '">' +
         '<div class="zalt-alert-top">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-              '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
-              '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
-              badgeHtml +
-            '</div>' +
-            '<div class="zalt-alert-meta">Channel: <strong>' + esc(a.channel) + '</strong> · Trigger: <span style="color:#b91c1c;">' + esc(a.trigger) + '</span></div>' +
-          '</div>' +
-          '<div style="text-align:right;">' +
-            '<div style="font-size:12px;font-weight:700;color:#d97706;">' + esc(a.impact) + '</div>' +
-            '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
-          '</div>' +
+        '<div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
+        '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
+        badgeHtml +
+        '</div>' +
+        '<div class="zalt-alert-meta">Channel: <strong>' + esc(a.channel) + '</strong> · Trigger: <span style="color:#b91c1c;">' + esc(a.trigger) + '</span></div>' +
+        '</div>' +
+        '<div style="text-align:right;">' +
+        '<div style="font-size:12px;font-weight:700;color:#d97706;">' + esc(a.impact) + '</div>' +
+        '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
+        '</div>' +
         '</div>' +
         '<div class="zalt-alert-details">' +
-          '<div style="grid-column:1/-1;"><span style="color:#64748b;">Root Cause Analysis:</span> <strong>' + esc(a.cause) + '</strong></div>' +
+        '<div style="grid-column:1/-1;"><span style="color:#64748b;">Root Cause Analysis:</span> <strong>' + esc(a.cause) + '</strong></div>' +
         '</div>' +
         (!isResolved ? (
           '<div class="zalt-alert-actions">' +
-            '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="resolve-revenue" data-id="' + a.id + '">Deploy Commercial Mitigation</button>' +
-            '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="ack-revenue" data-id="' + a.id + '">Acknowledge</button>' +
+          '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="resolve-revenue" data-id="' + a.id + '">Deploy Commercial Mitigation</button>' +
+          '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="ack-revenue" data-id="' + a.id + '">Acknowledge</button>' +
           '</div>'
         ) : '') +
-      '</div>';
+        '</div>';
     }).join('');
 
     var streamContent = items || '<div style="text-align:center;padding:36px;color:#94a3b8;font-size:13px;">No active revenue anomalies or pacing alerts.</div>';
 
     return [
       '<div class="zalt-kpi-grid">',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Revenue at Risk</span><span class="zalt-kpi-icon">📉</span></div>',
-          '<div class="zalt-kpi-value">₹0</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Warnings</span><span class="zalt-kpi-subtext">GMV + Returns</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Pacing Gap vs Target</span><span class="zalt-kpi-icon">🎯</span></div>',
-          '<div class="zalt-kpi-value">0.0% MTD</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">On Track</span><span class="zalt-kpi-subtext">Revenue tracking</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Bravecto Return Rate</span><span class="zalt-kpi-icon">🔄</span></div>',
-          '<div class="zalt-kpi-value">0.0%</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Within Limit</span><span class="zalt-kpi-subtext">Threshold: 2.5%</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">B2B High-Value Accounts</span><span class="zalt-kpi-icon">🏢</span></div>',
-          '<div class="zalt-kpi-value">0 Accounts</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Active</span><span class="zalt-kpi-subtext">No renewal issues</span></div>',
-        '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Revenue at Risk</span><span class="zalt-kpi-icon">📉</span></div>',
+      '<div class="zalt-kpi-value">₹0</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Warnings</span><span class="zalt-kpi-subtext">GMV + Returns</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Pacing Gap vs Target</span><span class="zalt-kpi-icon">🎯</span></div>',
+      '<div class="zalt-kpi-value">0.0% MTD</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">On Track</span><span class="zalt-kpi-subtext">Revenue tracking</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Bravecto Return Rate</span><span class="zalt-kpi-icon">🔄</span></div>',
+      '<div class="zalt-kpi-value">0.0%</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Within Limit</span><span class="zalt-kpi-subtext">Threshold: 2.5%</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">B2B High-Value Accounts</span><span class="zalt-kpi-icon">🏢</span></div>',
+      '<div class="zalt-kpi-value">0 Accounts</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Active</span><span class="zalt-kpi-subtext">No renewal issues</span></div>',
+      '</div>',
       '</div>',
 
       '<div class="zalt-card">',
-        '<div class="zalt-card-header">',
-          '<div>',
-            '<h3 class="zalt-card-title"><span>💼</span> Commercial Revenue Anomalies & Pacing Exceptions</h3>',
-            '<p class="zalt-card-desc">Monitors GMV pacing, refund/return velocity, CAC anomalies, and high-value corporate subscription contracts.</p>',
-          '</div>',
-          '<button type="button" class="zalt-btn zalt-btn-primary" id="zalt-tune-targets-btn">Auto-Tune Seasonality Targets</button>',
-        '</div>',
-        '<div class="zalt-stream-list">' + streamContent + '</div>',
+      '<div class="zalt-card-header">',
+      '<div>',
+      '<h3 class="zalt-card-title"><span>💼</span> Commercial Revenue Anomalies & Pacing Exceptions</h3>',
+      '<p class="zalt-card-desc">Monitors GMV pacing, refund/return velocity, CAC anomalies, and high-value corporate subscription contracts.</p>',
+      '</div>',
+      '<button type="button" class="zalt-btn zalt-btn-primary" id="zalt-tune-targets-btn">Auto-Tune Seasonality Targets</button>',
+      '</div>',
+      '<div class="zalt-stream-list">' + streamContent + '</div>',
       '</div>'
     ].join('');
   }
@@ -397,66 +397,66 @@
 
       return '<div class="' + itemClass + '">' +
         '<div class="zalt-alert-top">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-              '<span class="zalt-alert-id-tag">' + a.sku + '</span>' +
-              '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
-              (a.severity === 'Critical' ? '<span class="zalt-badge-sev1">Stockout Hazard</span>' : '<span class="zalt-badge-sev2">Reorder Alert</span>') +
-            '</div>' +
-            '<div class="zalt-alert-meta">Location: <strong>' + esc(a.hub) + '</strong> · Current Status: <strong>' + esc(a.stock) + '</strong></div>' +
-          '</div>' +
-          '<div style="text-align:right;">' +
-            '<div style="font-size:12px;font-weight:700;color:#ef4444;">' + esc(a.burn) + '</div>' +
-            '<div style="font-size:11px;color:#64748b;">Status: ' + esc(a.status) + '</div>' +
-          '</div>' +
+        '<div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<span class="zalt-alert-id-tag">' + a.sku + '</span>' +
+        '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
+        (a.severity === 'Critical' ? '<span class="zalt-badge-sev1">Stockout Hazard</span>' : '<span class="zalt-badge-sev2">Reorder Alert</span>') +
+        '</div>' +
+        '<div class="zalt-alert-meta">Location: <strong>' + esc(a.hub) + '</strong> · Current Status: <strong>' + esc(a.stock) + '</strong></div>' +
+        '</div>' +
+        '<div style="text-align:right;">' +
+        '<div style="font-size:12px;font-weight:700;color:#ef4444;">' + esc(a.burn) + '</div>' +
+        '<div style="font-size:11px;color:#64748b;">Status: ' + esc(a.status) + '</div>' +
+        '</div>' +
         '</div>' +
         '<div class="zalt-alert-details">' +
-          '<div style="grid-column:1/-1;"><span style="color:#64748b;">Recommended Supply Chain Action:</span> <strong style="color:#0284c7;">' + esc(a.action) + '</strong></div>' +
+        '<div style="grid-column:1/-1;"><span style="color:#64748b;">Recommended Supply Chain Action:</span> <strong style="color:#0284c7;">' + esc(a.action) + '</strong></div>' +
         '</div>' +
         (!isResolved ? (
           '<div class="zalt-alert-actions">' +
-            '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="resolve-inventory" data-id="' + a.id + '">Execute Stock Action</button>' +
-            '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="snooze-inventory" data-id="' + a.id + '">Snooze (4h)</button>' +
+          '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="resolve-inventory" data-id="' + a.id + '">Execute Stock Action</button>' +
+          '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="snooze-inventory" data-id="' + a.id + '">Snooze (4h)</button>' +
           '</div>'
         ) : '') +
-      '</div>';
+        '</div>';
     }).join('');
 
     var streamContent = items || '<div style="text-align:center;padding:36px;color:#94a3b8;font-size:13px;">No active inventory alerts or stockout hazards.</div>';
 
     return [
       '<div class="zalt-kpi-grid">',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">SKUs Below Safety Stock</span><span class="zalt-kpi-icon">📦</span></div>',
-          '<div class="zalt-kpi-value">0 SKUs</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Stockouts</span><span class="zalt-kpi-subtext">Buffers healthy</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Near-Expiry Capital (<30d)</span><span class="zalt-kpi-icon">⏳</span></div>',
-          '<div class="zalt-kpi-value">₹0</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Batches</span><span class="zalt-kpi-subtext">No expired stock</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Cold-Chain Compliance</span><span class="zalt-kpi-icon">❄️</span></div>',
-          '<div class="zalt-kpi-value">0.0%</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Telemetry Normal</span><span class="zalt-kpi-subtext">Transit telemetry</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Capital in Slow-Moving</span><span class="zalt-kpi-icon">🧊</span></div>',
-          '<div class="zalt-kpi-value">₹0</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Optimal</span><span class="zalt-kpi-subtext">Velocity normal</span></div>',
-        '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">SKUs Below Safety Stock</span><span class="zalt-kpi-icon">📦</span></div>',
+      '<div class="zalt-kpi-value">0 SKUs</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Stockouts</span><span class="zalt-kpi-subtext">Buffers healthy</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Near-Expiry Capital (<30d)</span><span class="zalt-kpi-icon">⏳</span></div>',
+      '<div class="zalt-kpi-value">₹0</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Batches</span><span class="zalt-kpi-subtext">No expired stock</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Cold-Chain Compliance</span><span class="zalt-kpi-icon">❄️</span></div>',
+      '<div class="zalt-kpi-value">0.0%</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Telemetry Normal</span><span class="zalt-kpi-subtext">Transit telemetry</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Capital in Slow-Moving</span><span class="zalt-kpi-icon">🧊</span></div>',
+      '<div class="zalt-kpi-value">₹0</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Optimal</span><span class="zalt-kpi-subtext">Velocity normal</span></div>',
+      '</div>',
       '</div>',
 
       '<div class="zalt-card">',
-        '<div class="zalt-card-header">',
-          '<div>',
-            '<h3 class="zalt-card-title"><span>📦</span> Live SKU Stock Triggers & Expiry Exceptions</h3>',
-            '<p class="zalt-card-desc">Early-warning alerts for depleted warehouse safety buffers, near-expiry pharmaceutical batches, and negative cycle count variances.</p>',
-          '</div>',
-          '<button type="button" class="zalt-btn zalt-btn-primary" id="zalt-generate-pos-btn">Auto-Generate Purchase Orders</button>',
-        '</div>',
-        '<div class="zalt-stream-list">' + streamContent + '</div>',
+      '<div class="zalt-card-header">',
+      '<div>',
+      '<h3 class="zalt-card-title"><span>📦</span> Live SKU Stock Triggers & Expiry Exceptions</h3>',
+      '<p class="zalt-card-desc">Early-warning alerts for depleted warehouse safety buffers, near-expiry pharmaceutical batches, and negative cycle count variances.</p>',
+      '</div>',
+      '<button type="button" class="zalt-btn zalt-btn-primary" id="zalt-generate-pos-btn">Auto-Generate Purchase Orders</button>',
+      '</div>',
+      '<div class="zalt-stream-list">' + streamContent + '</div>',
       '</div>'
     ].join('');
   }
@@ -469,68 +469,68 @@
 
       return '<div class="' + itemClass + '">' +
         '<div class="zalt-alert-top">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-              '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
-              '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
-              (a.severity === 'Critical' ? '<span class="zalt-badge-sev1">Gateway Critical</span>' : '<span class="zalt-badge-sev2">Payment Warning</span>') +
-            '</div>' +
-            '<div class="zalt-alert-meta">Gateway / Pipe: <strong>' + esc(a.gateway) + '</strong> · Impact: <strong style="color:#b91c1c;">' + esc(a.impact) + '</strong></div>' +
-          '</div>' +
-          '<div style="text-align:right;">' +
-            '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
-            '<div style="font-size:11px;font-weight:600;color:#0284c7;">' + esc(a.status) + '</div>' +
-          '</div>' +
+        '<div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
+        '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
+        (a.severity === 'Critical' ? '<span class="zalt-badge-sev1">Gateway Critical</span>' : '<span class="zalt-badge-sev2">Payment Warning</span>') +
+        '</div>' +
+        '<div class="zalt-alert-meta">Gateway / Pipe: <strong>' + esc(a.gateway) + '</strong> · Impact: <strong style="color:#b91c1c;">' + esc(a.impact) + '</strong></div>' +
+        '</div>' +
+        '<div style="text-align:right;">' +
+        '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
+        '<div style="font-size:11px;font-weight:600;color:#0284c7;">' + esc(a.status) + '</div>' +
+        '</div>' +
         '</div>' +
         '<div class="zalt-alert-details">' +
-          '<div style="grid-column:1/-1;"><span style="color:#64748b;">Technical Root Cause:</span> ' + esc(a.cause) + '</div>' +
+        '<div style="grid-column:1/-1;"><span style="color:#64748b;">Technical Root Cause:</span> ' + esc(a.cause) + '</div>' +
         '</div>' +
         (!isResolved ? (
           '<div class="zalt-alert-actions">' +
-            (a.id === 'PAY-401' ? '<button type="button" class="zalt-btn zalt-btn-danger" data-alt-action="failover-gateway" data-id="' + a.id + '">Instant Gateway Failover</button>' : '') +
-            (a.id === 'PAY-402' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="dunning-whatsapp" data-id="' + a.id + '">Trigger WhatsApp Dunning</button>' : '') +
-            (a.id === 'PAY-404' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="approve-vet-payout" data-id="' + a.id + '">Approve Vet Batch Payout</button>' : '') +
-            '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="resolve-payment" data-id="' + a.id + '">Acknowledge</button>' +
+          (a.id === 'PAY-401' ? '<button type="button" class="zalt-btn zalt-btn-danger" data-alt-action="failover-gateway" data-id="' + a.id + '">Instant Gateway Failover</button>' : '') +
+          (a.id === 'PAY-402' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="dunning-whatsapp" data-id="' + a.id + '">Trigger WhatsApp Dunning</button>' : '') +
+          (a.id === 'PAY-404' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="approve-vet-payout" data-id="' + a.id + '">Approve Vet Batch Payout</button>' : '') +
+          '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="resolve-payment" data-id="' + a.id + '">Acknowledge</button>' +
           '</div>'
         ) : '') +
-      '</div>';
+        '</div>';
     }).join('');
 
     var streamContent = items || '<div style="text-align:center;padding:36px;color:#94a3b8;font-size:13px;">No active payment gateway disruptions or collection aging alerts.</div>';
 
     return [
       '<div class="zalt-kpi-grid">',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Razorpay Gateway Uptime</span><span class="zalt-kpi-icon">⚡</span></div>',
-          '<div class="zalt-kpi-value">0.0%</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0.0% Failure Rate</span><span class="zalt-kpi-subtext">UPI intent stable</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Overdue B2B Receivables</span><span class="zalt-kpi-icon">📑</span></div>',
-          '<div class="zalt-kpi-value">₹0</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Settled</span><span class="zalt-kpi-subtext">No overdue invoices</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Instant Refund Float</span><span class="zalt-kpi-icon">🏦</span></div>',
-          '<div class="zalt-kpi-value">₹0</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Float Balanced</span><span class="zalt-kpi-subtext">Reconciliation current</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Pending Vet Commissions</span><span class="zalt-kpi-icon">👨‍⚕️</span></div>',
-          '<div class="zalt-kpi-value">₹0</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Pending</span><span class="zalt-kpi-subtext">All batches cleared</span></div>',
-        '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Razorpay Gateway Uptime</span><span class="zalt-kpi-icon">⚡</span></div>',
+      '<div class="zalt-kpi-value">0.0%</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0.0% Failure Rate</span><span class="zalt-kpi-subtext">UPI intent stable</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Overdue B2B Receivables</span><span class="zalt-kpi-icon">📑</span></div>',
+      '<div class="zalt-kpi-value">₹0</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Settled</span><span class="zalt-kpi-subtext">No overdue invoices</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Instant Refund Float</span><span class="zalt-kpi-icon">🏦</span></div>',
+      '<div class="zalt-kpi-value">₹0</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Float Balanced</span><span class="zalt-kpi-subtext">Reconciliation current</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Pending Vet Commissions</span><span class="zalt-kpi-icon">👨‍⚕️</span></div>',
+      '<div class="zalt-kpi-value">₹0</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Pending</span><span class="zalt-kpi-subtext">All batches cleared</span></div>',
+      '</div>',
       '</div>',
 
       '<div class="zalt-card">',
-        '<div class="zalt-card-header">',
-          '<div>',
-            '<h3 class="zalt-card-title"><span>💳</span> Payment Gateway Disruptions & Collection Aging Alerts</h3>',
-            '<p class="zalt-card-desc">Tracks checkout payment conversion, bank UPI intent failures, B2B clinical receivables aging, and doctor commission approvals.</p>',
-          '</div>',
-          '<button type="button" class="zalt-btn zalt-btn-danger" id="zalt-gateway-failover-btn">Failover Traffic to Cashfree</button>',
-        '</div>',
-        '<div class="zalt-stream-list">' + streamContent + '</div>',
+      '<div class="zalt-card-header">',
+      '<div>',
+      '<h3 class="zalt-card-title"><span>💳</span> Payment Gateway Disruptions & Collection Aging Alerts</h3>',
+      '<p class="zalt-card-desc">Tracks checkout payment conversion, bank UPI intent failures, B2B clinical receivables aging, and doctor commission approvals.</p>',
+      '</div>',
+      '<button type="button" class="zalt-btn zalt-btn-danger" id="zalt-gateway-failover-btn">Failover Traffic to Cashfree</button>',
+      '</div>',
+      '<div class="zalt-stream-list">' + streamContent + '</div>',
       '</div>'
     ].join('');
   }
@@ -543,67 +543,67 @@
 
       return '<div class="' + itemClass + '">' +
         '<div class="zalt-alert-top">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-              '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
-              '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
-              (a.severity === 'Critical' ? '<span class="zalt-badge-sev1">Order Bottleneck</span>' : '<span class="zalt-badge-sev2">Fulfillment Alert</span>') +
-            '</div>' +
-            '<div class="zalt-alert-meta">Category: <strong>' + esc(a.category) + '</strong> · Hub: <strong>' + esc(a.hub) + '</strong></div>' +
-          '</div>' +
-          '<div style="text-align:right;">' +
-            '<div style="font-size:12px;font-weight:700;color:#ef4444;">' + esc(a.metric) + '</div>' +
-            '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
-          '</div>' +
+        '<div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
+        '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
+        (a.severity === 'Critical' ? '<span class="zalt-badge-sev1">Order Bottleneck</span>' : '<span class="zalt-badge-sev2">Fulfillment Alert</span>') +
+        '</div>' +
+        '<div class="zalt-alert-meta">Category: <strong>' + esc(a.category) + '</strong> · Hub: <strong>' + esc(a.hub) + '</strong></div>' +
+        '</div>' +
+        '<div style="text-align:right;">' +
+        '<div style="font-size:12px;font-weight:700;color:#ef4444;">' + esc(a.metric) + '</div>' +
+        '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
+        '</div>' +
         '</div>' +
         '<div class="zalt-alert-details">' +
-          '<div style="grid-column:1/-1;"><span style="color:#64748b;">Operational Impact:</span> <strong>' + esc(a.impact) + '</strong></div>' +
+        '<div style="grid-column:1/-1;"><span style="color:#64748b;">Operational Impact:</span> <strong>' + esc(a.impact) + '</strong></div>' +
         '</div>' +
         (!isResolved ? (
           '<div class="zalt-alert-actions">' +
-            (a.id === 'ORD-501' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="assign-pharmacist" data-id="' + a.id + '">Assign Standby Pharmacist</button>' : '') +
-            (a.id === 'ORD-505' ? '<button type="button" class="zalt-btn zalt-btn-danger" data-alt-action="expedite-vip" data-id="' + a.id + '">Expedite VIP Priority Courier</button>' : '') +
-            '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="resolve-order" data-id="' + a.id + '">Acknowledge</button>' +
+          (a.id === 'ORD-501' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="assign-pharmacist" data-id="' + a.id + '">Assign Standby Pharmacist</button>' : '') +
+          (a.id === 'ORD-505' ? '<button type="button" class="zalt-btn zalt-btn-danger" data-alt-action="expedite-vip" data-id="' + a.id + '">Expedite VIP Priority Courier</button>' : '') +
+          '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="resolve-order" data-id="' + a.id + '">Acknowledge</button>' +
           '</div>'
         ) : '') +
-      '</div>';
+        '</div>';
     }).join('');
 
     var streamContent = items || '<div style="text-align:center;padding:36px;color:#94a3b8;font-size:13px;">No active order processing bottlenecks or anomalies.</div>';
 
     return [
       '<div class="zalt-kpi-grid">',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Pending Rx Sign-Offs</span><span class="zalt-kpi-icon">💊</span></div>',
-          '<div class="zalt-kpi-value">0 Orders</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Queue Clear</span><span class="zalt-kpi-subtext">Pharmacy SLA met</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Packing Station SLA</span><span class="zalt-kpi-icon">📦</span></div>',
-          '<div class="zalt-kpi-value">0.0%</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Backlogged</span><span class="zalt-kpi-subtext">Fulfillment active</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Order Cancellation Rate</span><span class="zalt-kpi-icon">🚫</span></div>',
-          '<div class="zalt-kpi-value">0.0%</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Normal</span><span class="zalt-kpi-subtext">Baseline standard</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">VIP Concierge Escalations</span><span class="zalt-kpi-icon">⭐</span></div>',
-          '<div class="zalt-kpi-value">0 Accounts</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Active</span><span class="zalt-kpi-subtext">Priority queue clear</span></div>',
-        '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Pending Rx Sign-Offs</span><span class="zalt-kpi-icon">💊</span></div>',
+      '<div class="zalt-kpi-value">0 Orders</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Queue Clear</span><span class="zalt-kpi-subtext">Pharmacy SLA met</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Packing Station SLA</span><span class="zalt-kpi-icon">📦</span></div>',
+      '<div class="zalt-kpi-value">0.0%</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Backlogged</span><span class="zalt-kpi-subtext">Fulfillment active</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Order Cancellation Rate</span><span class="zalt-kpi-icon">🚫</span></div>',
+      '<div class="zalt-kpi-value">0.0%</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Normal</span><span class="zalt-kpi-subtext">Baseline standard</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">VIP Concierge Escalations</span><span class="zalt-kpi-icon">⭐</span></div>',
+      '<div class="zalt-kpi-value">0 Accounts</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Active</span><span class="zalt-kpi-subtext">Priority queue clear</span></div>',
+      '</div>',
       '</div>',
 
       '<div class="zalt-card">',
-        '<div class="zalt-card-header">',
-          '<div>',
-            '<h3 class="zalt-card-title"><span>🚚</span> Live Order Processing Bottlenecks & Anomaly Feed</h3>',
-            '<p class="zalt-card-desc">Identifies pharmacy prescription backlogs, packing station delays, cancellation spikes, and VIP customer order escalations.</p>',
-          '</div>',
-          '<button type="button" class="zalt-btn zalt-btn-danger" id="zalt-page-pharmacist-btn">Page Emergency Duty Pharmacist</button>',
-        '</div>',
-        '<div class="zalt-stream-list">' + streamContent + '</div>',
+      '<div class="zalt-card-header">',
+      '<div>',
+      '<h3 class="zalt-card-title"><span>🚚</span> Live Order Processing Bottlenecks & Anomaly Feed</h3>',
+      '<p class="zalt-card-desc">Identifies pharmacy prescription backlogs, packing station delays, cancellation spikes, and VIP customer order escalations.</p>',
+      '</div>',
+      '<button type="button" class="zalt-btn zalt-btn-danger" id="zalt-page-pharmacist-btn">Page Emergency Duty Pharmacist</button>',
+      '</div>',
+      '<div class="zalt-stream-list">' + streamContent + '</div>',
       '</div>'
     ].join('');
   }
@@ -616,67 +616,67 @@
 
       return '<div class="' + itemClass + '">' +
         '<div class="zalt-alert-top">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-              '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
-              '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
-              (a.severity === 'Critical' ? '<span class="zalt-badge-sev1">SLA Hazard</span>' : '<span class="zalt-badge-sev2">Fleet Alert</span>') +
-            '</div>' +
-            '<div class="zalt-alert-meta">Assigned: <strong>' + esc(a.rider) + '</strong> · Zone: <strong>' + esc(a.zone) + '</strong></div>' +
-          '</div>' +
-          '<div style="text-align:right;">' +
-            '<div style="font-size:12px;font-weight:700;color:#ef4444;">' + esc(a.elapsed) + '</div>' +
-            '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
-          '</div>' +
+        '<div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
+        '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
+        (a.severity === 'Critical' ? '<span class="zalt-badge-sev1">SLA Hazard</span>' : '<span class="zalt-badge-sev2">Fleet Alert</span>') +
+        '</div>' +
+        '<div class="zalt-alert-meta">Assigned: <strong>' + esc(a.rider) + '</strong> · Zone: <strong>' + esc(a.zone) + '</strong></div>' +
+        '</div>' +
+        '<div style="text-align:right;">' +
+        '<div style="font-size:12px;font-weight:700;color:#ef4444;">' + esc(a.elapsed) + '</div>' +
+        '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
+        '</div>' +
         '</div>' +
         '<div class="zalt-alert-details">' +
-          '<div style="grid-column:1/-1;"><span style="color:#64748b;">Root Cause:</span> ' + esc(a.cause) + '</div>' +
+        '<div style="grid-column:1/-1;"><span style="color:#64748b;">Root Cause:</span> ' + esc(a.cause) + '</div>' +
         '</div>' +
         (!isResolved ? (
           '<div class="zalt-alert-actions">' +
-            (a.id === 'DEL-601' ? '<button type="button" class="zalt-btn zalt-btn-danger" data-alt-action="call-rider" data-id="' + a.id + '">Call Rider & SMS Customer GPS</button>' : '') +
-            (a.id === 'DEL-602' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="dispatch-intercept" data-id="' + a.id + '">Dispatch Intercept Rider</button>' : '') +
-            '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="resolve-delivery" data-id="' + a.id + '">Acknowledge</button>' +
+          (a.id === 'DEL-601' ? '<button type="button" class="zalt-btn zalt-btn-danger" data-alt-action="call-rider" data-id="' + a.id + '">Call Rider & SMS Customer GPS</button>' : '') +
+          (a.id === 'DEL-602' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="dispatch-intercept" data-id="' + a.id + '">Dispatch Intercept Rider</button>' : '') +
+          '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="resolve-delivery" data-id="' + a.id + '">Acknowledge</button>' +
           '</div>'
         ) : '') +
-      '</div>';
+        '</div>';
     }).join('');
 
     var streamContent = items || '<div style="text-align:center;padding:36px;color:#94a3b8;font-size:13px;">No active delivery or fleet alerts.</div>';
 
     return [
       '<div class="zalt-kpi-grid">',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">60-Min On-Time SLA</span><span class="zalt-kpi-icon">⚡</span></div>',
-          '<div class="zalt-kpi-value">0.0%</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Target Met</span><span class="zalt-kpi-subtext">Fleet standard</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">At-Risk Deliveries (<10m)</span><span class="zalt-kpi-icon">⏱️</span></div>',
-          '<div class="zalt-kpi-value">0 Orders</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 At Risk</span><span class="zalt-kpi-subtext">Routes optimal</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Active Fleet on Field</span><span class="zalt-kpi-icon">🛵</span></div>',
-          '<div class="zalt-kpi-value">0 Riders</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Breakdowns</span><span class="zalt-kpi-subtext">Telemetry tracking</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Avg Dark-Store Dwell</span><span class="zalt-kpi-icon">🏬</span></div>',
-          '<div class="zalt-kpi-value">0.0 Mins</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Within SLA</span><span class="zalt-kpi-subtext">Staging buffer clear</span></div>',
-        '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">60-Min On-Time SLA</span><span class="zalt-kpi-icon">⚡</span></div>',
+      '<div class="zalt-kpi-value">0.0%</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Target Met</span><span class="zalt-kpi-subtext">Fleet standard</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">At-Risk Deliveries (<10m)</span><span class="zalt-kpi-icon">⏱️</span></div>',
+      '<div class="zalt-kpi-value">0 Orders</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 At Risk</span><span class="zalt-kpi-subtext">Routes optimal</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Active Fleet on Field</span><span class="zalt-kpi-icon">🛵</span></div>',
+      '<div class="zalt-kpi-value">0 Riders</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Breakdowns</span><span class="zalt-kpi-subtext">Telemetry tracking</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Avg Dark-Store Dwell</span><span class="zalt-kpi-icon">🏬</span></div>',
+      '<div class="zalt-kpi-value">0.0 Mins</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Within SLA</span><span class="zalt-kpi-subtext">Staging buffer clear</span></div>',
+      '</div>',
       '</div>',
 
       '<div class="zalt-card">',
-        '<div class="zalt-card-header">',
-          '<div>',
-            '<h3 class="zalt-card-title"><span>⚡</span> Live Fleet Logistics & 60-Minute SLA Watchlist</h3>',
-            '<p class="zalt-card-desc">Tracks real-time rider countdowns, breakdown rescue dispatches, dark-store staging congestion, and cold-chain geofencing.</p>',
-          '</div>',
-          '<button type="button" class="zalt-btn zalt-btn-primary" id="zalt-opt-routes-btn">🧭 Optimize All Rider Routes</button>',
-        '</div>',
-        '<div class="zalt-stream-list">' + streamContent + '</div>',
+      '<div class="zalt-card-header">',
+      '<div>',
+      '<h3 class="zalt-card-title"><span>⚡</span> Live Fleet Logistics & 60-Minute SLA Watchlist</h3>',
+      '<p class="zalt-card-desc">Tracks real-time rider countdowns, breakdown rescue dispatches, dark-store staging congestion, and cold-chain geofencing.</p>',
+      '</div>',
+      '<button type="button" class="zalt-btn zalt-btn-primary" id="zalt-opt-routes-btn">🧭 Optimize All Rider Routes</button>',
+      '</div>',
+      '<div class="zalt-stream-list">' + streamContent + '</div>',
       '</div>'
     ].join('');
   }
@@ -689,68 +689,68 @@
 
       return '<div class="' + itemClass + '">' +
         '<div class="zalt-alert-top">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-              '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
-              '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
-              (a.severity === 'Critical' ? '<span class="zalt-badge-sev1">Finance Critical</span>' : '<span class="zalt-badge-sev2">Compliance Warning</span>') +
-            '</div>' +
-            '<div class="zalt-alert-meta">Category: <strong>' + esc(a.category) + '</strong> · Metric: <strong style="color:#b91c1c;">' + esc(a.metric) + '</strong></div>' +
-          '</div>' +
-          '<div style="text-align:right;">' +
-            '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
-            '<div style="font-size:11px;font-weight:600;color:#0284c7;">' + esc(a.status) + '</div>' +
-          '</div>' +
+        '<div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
+        '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
+        (a.severity === 'Critical' ? '<span class="zalt-badge-sev1">Finance Critical</span>' : '<span class="zalt-badge-sev2">Compliance Warning</span>') +
+        '</div>' +
+        '<div class="zalt-alert-meta">Category: <strong>' + esc(a.category) + '</strong> · Metric: <strong style="color:#b91c1c;">' + esc(a.metric) + '</strong></div>' +
+        '</div>' +
+        '<div style="text-align:right;">' +
+        '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
+        '<div style="font-size:11px;font-weight:600;color:#0284c7;">' + esc(a.status) + '</div>' +
+        '</div>' +
         '</div>' +
         '<div class="zalt-alert-details">' +
-          '<div><span style="color:#64748b;">Financial Exposure:</span> <strong>' + esc(a.impact) + '</strong></div>' +
-          '<div><span style="color:#64748b;">Root Cause:</span> ' + esc(a.cause) + '</div>' +
+        '<div><span style="color:#64748b;">Financial Exposure:</span> <strong>' + esc(a.impact) + '</strong></div>' +
+        '<div><span style="color:#64748b;">Root Cause:</span> ' + esc(a.cause) + '</div>' +
         '</div>' +
         (!isResolved ? (
           '<div class="zalt-alert-actions">' +
-            (a.id === 'FIN-702' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="match-bank" data-id="' + a.id + '">Map Deposit to Invoice</button>' : '') +
-            (a.id === 'FIN-703' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="approve-vendor-neft" data-id="' + a.id + '">Approve GRN & Release NEFT</button>' : '') +
-            '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="resolve-finance" data-id="' + a.id + '">Acknowledge</button>' +
+          (a.id === 'FIN-702' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="match-bank" data-id="' + a.id + '">Map Deposit to Invoice</button>' : '') +
+          (a.id === 'FIN-703' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="approve-vendor-neft" data-id="' + a.id + '">Approve GRN & Release NEFT</button>' : '') +
+          '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="resolve-finance" data-id="' + a.id + '">Acknowledge</button>' +
           '</div>'
         ) : '') +
-      '</div>';
+        '</div>';
     }).join('');
 
     var streamContent = items || '<div style="text-align:center;padding:36px;color:#94a3b8;font-size:13px;">No active financial alerts or tax compliance exceptions.</div>';
 
     return [
       '<div class="zalt-kpi-grid">',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">October EBITDA Margin</span><span class="zalt-kpi-icon">📉</span></div>',
-          '<div class="zalt-kpi-value">0.0%</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Baseline</span><span class="zalt-kpi-subtext">Target: 0.0%</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Unallocated Bank Inflow</span><span class="zalt-kpi-icon">🏦</span></div>',
-          '<div class="zalt-kpi-value">₹0</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Reconciled</span><span class="zalt-kpi-subtext">No unmapped deposits</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Vendor Payables (<24h)</span><span class="zalt-kpi-icon">🧾</span></div>',
-          '<div class="zalt-kpi-value">₹0</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Cleared</span><span class="zalt-kpi-subtext">No urgent dues</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Days to GST GSTR-3B</span><span class="zalt-kpi-icon">📅</span></div>',
-          '<div class="zalt-kpi-value">0 Days</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Reconciled</span><span class="zalt-kpi-subtext">ITC Matched</span></div>',
-        '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">October EBITDA Margin</span><span class="zalt-kpi-icon">📉</span></div>',
+      '<div class="zalt-kpi-value">0.0%</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Baseline</span><span class="zalt-kpi-subtext">Target: 0.0%</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Unallocated Bank Inflow</span><span class="zalt-kpi-icon">🏦</span></div>',
+      '<div class="zalt-kpi-value">₹0</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Reconciled</span><span class="zalt-kpi-subtext">No unmapped deposits</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Vendor Payables (<24h)</span><span class="zalt-kpi-icon">🧾</span></div>',
+      '<div class="zalt-kpi-value">₹0</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Cleared</span><span class="zalt-kpi-subtext">No urgent dues</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Days to GST GSTR-3B</span><span class="zalt-kpi-icon">📅</span></div>',
+      '<div class="zalt-kpi-value">0 Days</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Reconciled</span><span class="zalt-kpi-subtext">ITC Matched</span></div>',
+      '</div>',
       '</div>',
 
       '<div class="zalt-card">',
-        '<div class="zalt-card-header">',
-          '<div>',
-            '<h3 class="zalt-card-title"><span>💰</span> Corporate Financial Alerts & Tax Compliance Deadlines</h3>',
-            '<p class="zalt-card-desc">Tracks EBITDA margin compression, unallocated bank deposits, vendor payables aging, and statutory tax deadlines.</p>',
-          '</div>',
-          '<button type="button" class="zalt-btn zalt-btn-primary" id="zalt-ai-recon-btn">🔄 Run AI Bank Reconciliation</button>',
-        '</div>',
-        '<div class="zalt-stream-list">' + streamContent + '</div>',
+      '<div class="zalt-card-header">',
+      '<div>',
+      '<h3 class="zalt-card-title"><span>💰</span> Corporate Financial Alerts & Tax Compliance Deadlines</h3>',
+      '<p class="zalt-card-desc">Tracks EBITDA margin compression, unallocated bank deposits, vendor payables aging, and statutory tax deadlines.</p>',
+      '</div>',
+      '<button type="button" class="zalt-btn zalt-btn-primary" id="zalt-ai-recon-btn">🔄 Run AI Bank Reconciliation</button>',
+      '</div>',
+      '<div class="zalt-stream-list">' + streamContent + '</div>',
       '</div>'
     ].join('');
   }
@@ -763,67 +763,67 @@
 
       return '<div class="' + itemClass + '">' +
         '<div class="zalt-alert-top">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-              '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
-              '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
-              (a.severity === 'Critical' ? '<span class="zalt-badge-sev1">Staffing Deficit</span>' : '<span class="zalt-badge-sev2">HR Alert</span>') +
-            '</div>' +
-            '<div class="zalt-alert-meta">Department: <strong>' + esc(a.department) + '</strong> · Facility: <strong>' + esc(a.facility) + '</strong></div>' +
-          '</div>' +
-          '<div style="text-align:right;">' +
-            '<div style="font-size:12px;font-weight:700;color:#ef4444;">' + esc(a.metric) + '</div>' +
-            '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
-          '</div>' +
+        '<div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
+        '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
+        (a.severity === 'Critical' ? '<span class="zalt-badge-sev1">Staffing Deficit</span>' : '<span class="zalt-badge-sev2">HR Alert</span>') +
+        '</div>' +
+        '<div class="zalt-alert-meta">Department: <strong>' + esc(a.department) + '</strong> · Facility: <strong>' + esc(a.facility) + '</strong></div>' +
+        '</div>' +
+        '<div style="text-align:right;">' +
+        '<div style="font-size:12px;font-weight:700;color:#ef4444;">' + esc(a.metric) + '</div>' +
+        '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
+        '</div>' +
         '</div>' +
         '<div class="zalt-alert-details">' +
-          '<div style="grid-column:1/-1;"><span style="color:#64748b;">Clinical / Operational Risk:</span> <strong>' + esc(a.impact) + '</strong></div>' +
+        '<div style="grid-column:1/-1;"><span style="color:#64748b;">Clinical / Operational Risk:</span> <strong>' + esc(a.impact) + '</strong></div>' +
         '</div>' +
         (!isResolved ? (
           '<div class="zalt-alert-actions">' +
-            (a.id === 'HR-801' ? '<button type="button" class="zalt-btn zalt-btn-danger" data-alt-action="call-nurse-pool" data-id="' + a.id + '">Broadcast Shift Call (+1.5x Pay)</button>' : '') +
-            (a.id === 'HR-802' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="assign-standby-surgeon" data-id="' + a.id + '">Assign Standby Surgeon</button>' : '') +
-            '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="resolve-hr" data-id="' + a.id + '">Acknowledge</button>' +
+          (a.id === 'HR-801' ? '<button type="button" class="zalt-btn zalt-btn-danger" data-alt-action="call-nurse-pool" data-id="' + a.id + '">Broadcast Shift Call (+1.5x Pay)</button>' : '') +
+          (a.id === 'HR-802' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="assign-standby-surgeon" data-id="' + a.id + '">Assign Standby Surgeon</button>' : '') +
+          '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="resolve-hr" data-id="' + a.id + '">Acknowledge</button>' +
           '</div>'
         ) : '') +
-      '</div>';
+        '</div>';
     }).join('');
 
     var streamContent = items || '<div style="text-align:center;padding:36px;color:#94a3b8;font-size:13px;">No active workforce exceptions or clinical staffing alerts.</div>';
 
     return [
       '<div class="zalt-kpi-grid">',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Shift Coverage Rate</span><span class="zalt-kpi-icon">🏥</span></div>',
-          '<div class="zalt-kpi-value">0.0%</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Fully Staffed</span><span class="zalt-kpi-subtext">No shift shortages</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">On-Call Specialist Roster</span><span class="zalt-kpi-icon">👨‍⚕️</span></div>',
-          '<div class="zalt-kpi-value">0 Active</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Absences</span><span class="zalt-kpi-subtext">Roster complete</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Quota Lagging Personnel</span><span class="zalt-kpi-icon">🎯</span></div>',
-          '<div class="zalt-kpi-value">0 Personnel</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Normal</span><span class="zalt-kpi-subtext">Pacing on target</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Credentialing Expirations</span><span class="zalt-kpi-icon">📜</span></div>',
-          '<div class="zalt-kpi-value">0 Licenses</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Up to date</span><span class="zalt-kpi-subtext">All verified</span></div>',
-        '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Shift Coverage Rate</span><span class="zalt-kpi-icon">🏥</span></div>',
+      '<div class="zalt-kpi-value">0.0%</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Fully Staffed</span><span class="zalt-kpi-subtext">No shift shortages</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">On-Call Specialist Roster</span><span class="zalt-kpi-icon">👨‍⚕️</span></div>',
+      '<div class="zalt-kpi-value">0 Active</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Absences</span><span class="zalt-kpi-subtext">Roster complete</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Quota Lagging Personnel</span><span class="zalt-kpi-icon">🎯</span></div>',
+      '<div class="zalt-kpi-value">0 Personnel</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Normal</span><span class="zalt-kpi-subtext">Pacing on target</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Credentialing Expirations</span><span class="zalt-kpi-icon">📜</span></div>',
+      '<div class="zalt-kpi-value">0 Licenses</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Up to date</span><span class="zalt-kpi-subtext">All verified</span></div>',
+      '</div>',
       '</div>',
 
       '<div class="zalt-card">',
-        '<div class="zalt-card-header">',
-          '<div>',
-            '<h3 class="zalt-card-title"><span>🧑‍💼</span> Live Workforce Exceptions & Clinical Governance Alerts</h3>',
-            '<p class="zalt-card-desc">Monitors hospital ICU nurse staffing ratios, emergency on-call vet absences, quota pacing, and veterinary license renewals.</p>',
-          '</div>',
-          '<button type="button" class="zalt-btn zalt-btn-danger" id="zalt-locum-surgeon-btn">🚨 Page Standby Locum Surgeon</button>',
-        '</div>',
-        '<div class="zalt-stream-list">' + streamContent + '</div>',
+      '<div class="zalt-card-header">',
+      '<div>',
+      '<h3 class="zalt-card-title"><span>🧑‍💼</span> Live Workforce Exceptions & Clinical Governance Alerts</h3>',
+      '<p class="zalt-card-desc">Monitors hospital ICU nurse staffing ratios, emergency on-call vet absences, quota pacing, and veterinary license renewals.</p>',
+      '</div>',
+      '<button type="button" class="zalt-btn zalt-btn-danger" id="zalt-locum-surgeon-btn">🚨 Page Standby Locum Surgeon</button>',
+      '</div>',
+      '<div class="zalt-stream-list">' + streamContent + '</div>',
       '</div>'
     ].join('');
   }
@@ -836,67 +836,67 @@
 
       return '<div class="' + itemClass + '">' +
         '<div class="zalt-alert-top">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-              '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
-              '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
-              (a.severity === 'Critical' ? '<span class="zalt-badge-sev1">DevOps Critical</span>' : '<span class="zalt-badge-sev2">System Warning</span>') +
-            '</div>' +
-            '<div class="zalt-alert-meta">Service: <strong>' + esc(a.service) + '</strong> · Metric: <strong style="color:#b91c1c;">' + esc(a.metric) + '</strong></div>' +
-          '</div>' +
-          '<div style="text-align:right;">' +
-            '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
-            '<div style="font-size:11px;font-weight:600;color:#0284c7;">' + esc(a.status) + '</div>' +
-          '</div>' +
+        '<div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<span class="zalt-alert-id-tag">' + a.id + '</span>' +
+        '<span class="zalt-alert-title">' + esc(a.title) + '</span>' +
+        (a.severity === 'Critical' ? '<span class="zalt-badge-sev1">DevOps Critical</span>' : '<span class="zalt-badge-sev2">System Warning</span>') +
+        '</div>' +
+        '<div class="zalt-alert-meta">Service: <strong>' + esc(a.service) + '</strong> · Metric: <strong style="color:#b91c1c;">' + esc(a.metric) + '</strong></div>' +
+        '</div>' +
+        '<div style="text-align:right;">' +
+        '<div style="font-size:11px;color:#64748b;">Triggered ' + esc(a.time) + '</div>' +
+        '<div style="font-size:11px;font-weight:600;color:#0284c7;">' + esc(a.status) + '</div>' +
+        '</div>' +
         '</div>' +
         '<div class="zalt-alert-details">' +
-          '<div style="grid-column:1/-1;"><span style="color:#64748b;">User / Business Impact:</span> ' + esc(a.impact) + '</div>' +
+        '<div style="grid-column:1/-1;"><span style="color:#64748b;">User / Business Impact:</span> ' + esc(a.impact) + '</div>' +
         '</div>' +
         (!isResolved ? (
           '<div class="zalt-alert-actions">' +
-            (a.id === 'SYS-901' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="scale-workers" data-id="' + a.id + '">Scale Uvicorn Workers</button>' : '') +
-            (a.id === 'SYS-902' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="wal-checkpoint" data-id="' + a.id + '">Truncate SQLite WAL</button>' : '') +
-            '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="resolve-system" data-id="' + a.id + '">Acknowledge</button>' +
+          (a.id === 'SYS-901' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="scale-workers" data-id="' + a.id + '">Scale Uvicorn Workers</button>' : '') +
+          (a.id === 'SYS-902' ? '<button type="button" class="zalt-btn zalt-btn-primary" data-alt-action="wal-checkpoint" data-id="' + a.id + '">Truncate SQLite WAL</button>' : '') +
+          '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="resolve-system" data-id="' + a.id + '">Acknowledge</button>' +
           '</div>'
         ) : '') +
-      '</div>';
+        '</div>';
     }).join('');
 
     var streamContent = items || '<div style="text-align:center;padding:36px;color:#94a3b8;font-size:13px;">No active infrastructure telemetry or API exception alerts.</div>';
 
     return [
       '<div class="zalt-kpi-grid">',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">API Gateway P99 Latency</span><span class="zalt-kpi-icon">⚡</span></div>',
-          '<div class="zalt-kpi-value">0 ms</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Nominal</span><span class="zalt-kpi-subtext">Baseline: 0ms</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">SQLite Write Contention</span><span class="zalt-kpi-icon">🗄️</span></div>',
-          '<div class="zalt-kpi-value">0 Queued</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Normal</span><span class="zalt-kpi-subtext">Locks clear</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Gemini AI Token Quota</span><span class="zalt-kpi-icon">🤖</span></div>',
-          '<div class="zalt-kpi-value">0% Free</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Quota Ready</span><span class="zalt-kpi-subtext">Usage nominal</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">ERP Connector Status</span><span class="zalt-kpi-icon">🔌</span></div>',
-          '<div class="zalt-kpi-value">0m Lag</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Synced</span><span class="zalt-kpi-subtext">Pipeline live</span></div>',
-        '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">API Gateway P99 Latency</span><span class="zalt-kpi-icon">⚡</span></div>',
+      '<div class="zalt-kpi-value">0 ms</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Nominal</span><span class="zalt-kpi-subtext">Baseline: 0ms</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">SQLite Write Contention</span><span class="zalt-kpi-icon">🗄️</span></div>',
+      '<div class="zalt-kpi-value">0 Queued</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Normal</span><span class="zalt-kpi-subtext">Locks clear</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Gemini AI Token Quota</span><span class="zalt-kpi-icon">🤖</span></div>',
+      '<div class="zalt-kpi-value">0% Free</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Quota Ready</span><span class="zalt-kpi-subtext">Usage nominal</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">ERP Connector Status</span><span class="zalt-kpi-icon">🔌</span></div>',
+      '<div class="zalt-kpi-value">0m Lag</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Synced</span><span class="zalt-kpi-subtext">Pipeline live</span></div>',
+      '</div>',
       '</div>',
 
       '<div class="zalt-card">',
-        '<div class="zalt-card-header">',
-          '<div>',
-            '<h3 class="zalt-card-title"><span>🖥️</span> Infrastructure Telemetry, Database & API Exception Watch</h3>',
-            '<p class="zalt-card-desc">Observability dashboard for FastAPI latency spikes, SQLite database locks, Gemini AI token ceilings, and ERP sync status.</p>',
-          '</div>',
-          '<button type="button" class="zalt-btn zalt-btn-primary" id="zalt-restart-workers-btn">⚡ Graceful Worker Pool Flush</button>',
-        '</div>',
-        '<div class="zalt-stream-list">' + streamContent + '</div>',
+      '<div class="zalt-card-header">',
+      '<div>',
+      '<h3 class="zalt-card-title"><span>🖥️</span> Infrastructure Telemetry, Database & API Exception Watch</h3>',
+      '<p class="zalt-card-desc">Observability dashboard for FastAPI latency spikes, SQLite database locks, Gemini AI token ceilings, and ERP sync status.</p>',
+      '</div>',
+      '<button type="button" class="zalt-btn zalt-btn-primary" id="zalt-restart-workers-btn">⚡ Graceful Worker Pool Flush</button>',
+      '</div>',
+      '<div class="zalt-stream-list">' + streamContent + '</div>',
       '</div>'
     ].join('');
   }
@@ -908,68 +908,68 @@
 
       return '<div class="' + itemClass + '" id="rule-item-' + r.id + '">' +
         '<div class="zalt-rule-top">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-              '<span class="zalt-alert-id-tag">' + r.id + '</span>' +
-              '<span class="zalt-alert-title">' + esc(r.name) + '</span>' +
-              (r.severity.indexOf('Sev-1') >= 0 ? '<span class="zalt-badge-sev1">' + esc(r.severity) + '</span>' : '<span class="zalt-badge-sev2">' + esc(r.severity) + '</span>') +
-              '<span style="font-size:11px;padding:2px 8px;border-radius:99px;background:#eff6ff;color:#2563eb;font-weight:600;">' + esc(r.category) + '</span>' +
-            '</div>' +
-            '<div class="zalt-rule-condition" style="margin-top:6px;">' +
-              'Trigger Condition: <strong>' + esc(r.condition) + '</strong>' +
-            '</div>' +
-          '</div>' +
-          '<div style="display:flex;align-items:center;gap:12px;">' +
-            '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="test-rule" data-id="' + r.id + '">⚡ Test Event</button>' +
-            '<label class="zalt-switch" title="Toggle Alert Rule">' +
-              '<input type="checkbox" ' + (r.enabled ? 'checked' : '') + ' data-rule-toggle="' + r.id + '">' +
-              '<span class="zalt-slider"></span>' +
-            '</label>' +
-          '</div>' +
+        '<div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<span class="zalt-alert-id-tag">' + r.id + '</span>' +
+        '<span class="zalt-alert-title">' + esc(r.name) + '</span>' +
+        (r.severity.indexOf('Sev-1') >= 0 ? '<span class="zalt-badge-sev1">' + esc(r.severity) + '</span>' : '<span class="zalt-badge-sev2">' + esc(r.severity) + '</span>') +
+        '<span style="font-size:11px;padding:2px 8px;border-radius:99px;background:#eff6ff;color:#2563eb;font-weight:600;">' + esc(r.category) + '</span>' +
+        '</div>' +
+        '<div class="zalt-rule-condition" style="margin-top:6px;">' +
+        'Trigger Condition: <strong>' + esc(r.condition) + '</strong>' +
+        '</div>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:12px;">' +
+        '<button type="button" class="zalt-btn zalt-btn-outline" data-alt-action="test-rule" data-id="' + r.id + '">⚡ Test Event</button>' +
+        '<label class="zalt-switch" title="Toggle Alert Rule">' +
+        '<input type="checkbox" ' + (r.enabled ? 'checked' : '') + ' data-rule-toggle="' + r.id + '">' +
+        '<span class="zalt-slider"></span>' +
+        '</label>' +
+        '</div>' +
         '</div>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;padding:8px 12px;background:#f8fafc;border-radius:8px;font-size:11px;">' +
-          '<div><span style="color:#64748b;">Channels:</span> <strong style="color:#0284c7;">' + esc(r.channels.join(' · ')) + '</strong></div>' +
-          '<div><span style="color:#64748b;">Escalation SLA:</span> <strong>' + esc(r.escalation) + '</strong></div>' +
-          '<div><span style="color:#64748b;">Cooldown Window:</span> <strong>' + esc(r.cooldown) + '</strong></div>' +
+        '<div><span style="color:#64748b;">Channels:</span> <strong style="color:#0284c7;">' + esc(r.channels.join(' · ')) + '</strong></div>' +
+        '<div><span style="color:#64748b;">Escalation SLA:</span> <strong>' + esc(r.escalation) + '</strong></div>' +
+        '<div><span style="color:#64748b;">Cooldown Window:</span> <strong>' + esc(r.cooldown) + '</strong></div>' +
         '</div>' +
-      '</div>';
+        '</div>';
     }).join('');
 
     var streamContent = items || '<div style="text-align:center;padding:36px;color:#94a3b8;font-size:13px;">No alert rules configured. Click Create New Alert Rule to add one.</div>';
 
     return [
       '<div class="zalt-kpi-grid">',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Configured Rules</span><span class="zalt-kpi-icon">🛡️</span></div>',
-          '<div class="zalt-kpi-value">0 Rules</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Active</span><span class="zalt-kpi-subtext">Continuous eval</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Critical (Sev-1) Rules</span><span class="zalt-kpi-icon">🚨</span></div>',
-          '<div class="zalt-kpi-value">0 Rules</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Standby</span><span class="zalt-kpi-subtext">Cold-chain, Life, P1</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Multi-Channel Routing</span><span class="zalt-kpi-icon">📱</span></div>',
-          '<div class="zalt-kpi-value">0 Channels</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill info">Channels Ready</span><span class="zalt-kpi-subtext">Zero drop SLA</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Mean Resolution SLA</span><span class="zalt-kpi-icon">⏱️</span></div>',
-          '<div class="zalt-kpi-value">0.0 Mins</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">SLA Target</span><span class="zalt-kpi-subtext">All metro hubs</span></div>',
-        '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Configured Rules</span><span class="zalt-kpi-icon">🛡️</span></div>',
+      '<div class="zalt-kpi-value">0 Rules</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0 Active</span><span class="zalt-kpi-subtext">Continuous eval</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Critical (Sev-1) Rules</span><span class="zalt-kpi-icon">🚨</span></div>',
+      '<div class="zalt-kpi-value">0 Rules</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Standby</span><span class="zalt-kpi-subtext">Cold-chain, Life, P1</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Multi-Channel Routing</span><span class="zalt-kpi-icon">📱</span></div>',
+      '<div class="zalt-kpi-value">0 Channels</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill info">Channels Ready</span><span class="zalt-kpi-subtext">Zero drop SLA</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Mean Resolution SLA</span><span class="zalt-kpi-icon">⏱️</span></div>',
+      '<div class="zalt-kpi-value">0.0 Mins</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">SLA Target</span><span class="zalt-kpi-subtext">All metro hubs</span></div>',
+      '</div>',
       '</div>',
 
       '<div class="zalt-card">',
-        '<div class="zalt-card-header">',
-          '<div>',
-            '<h3 class="zalt-card-title"><span>⚙️</span> Alert Rules Engine & Escalation Matrices</h3>',
-            '<p class="zalt-card-desc">Configure metric triggers, threshold conditions, multi-channel routing (WhatsApp, SMS, Slack, Voice), and cooldown policies.</p>',
-          '</div>',
-          '<button type="button" class="zalt-btn zalt-btn-primary" id="zalt-add-rule-btn">➕ Create New Alert Rule</button>',
-        '</div>',
-        '<div class="zalt-stream-list">' + streamContent + '</div>',
+      '<div class="zalt-card-header">',
+      '<div>',
+      '<h3 class="zalt-card-title"><span>⚙️</span> Alert Rules Engine & Escalation Matrices</h3>',
+      '<p class="zalt-card-desc">Configure metric triggers, threshold conditions, multi-channel routing (WhatsApp, SMS, Slack, Voice), and cooldown policies.</p>',
+      '</div>',
+      '<button type="button" class="zalt-btn zalt-btn-primary" id="zalt-add-rule-btn">➕ Create New Alert Rule</button>',
+      '</div>',
+      '<div class="zalt-stream-list">' + streamContent + '</div>',
       '</div>'
     ].join('');
   }
@@ -993,64 +993,64 @@
 
       return '<div class="zalt-notif-card' + unreadCls + '" data-alt-action="toggle-notif-read" data-id="' + n.id + '">' +
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;gap:8px;">' +
-              (!n.read ? '<span style="width:8px;height:8px;border-radius:50%;background:#2563eb;display:inline-block;"></span>' : '') +
-              '<span style="font-size:14px;font-weight:' + (n.read ? '600' : '700') + ';color:#0f172a;">' + esc(n.title) + '</span>' +
-              badgeHtml +
-            '</div>' +
-            '<div style="font-size:12px;color:#64748b;margin-top:3px;">' +
-              'Channel: <strong style="color:#0284c7;">' + esc(n.channel) + '</strong> · Recipient: <strong>' + esc(n.recipient) + '</strong>' +
-            '</div>' +
-          '</div>' +
-          '<div style="text-align:right;">' +
-            '<div style="font-size:11px;color:#64748b;">' + esc(n.time) + '</div>' +
-            '<div style="font-size:10px;font-weight:700;color:#16a34a;margin-top:2px;">' + esc(n.status) + '</div>' +
-          '</div>' +
+        '<div>' +
+        '<div style="display:flex;align-items:center;gap:8px;">' +
+        (!n.read ? '<span style="width:8px;height:8px;border-radius:50%;background:#2563eb;display:inline-block;"></span>' : '') +
+        '<span style="font-size:14px;font-weight:' + (n.read ? '600' : '700') + ';color:#0f172a;">' + esc(n.title) + '</span>' +
+        badgeHtml +
+        '</div>' +
+        '<div style="font-size:12px;color:#64748b;margin-top:3px;">' +
+        'Channel: <strong style="color:#0284c7;">' + esc(n.channel) + '</strong> · Recipient: <strong>' + esc(n.recipient) + '</strong>' +
+        '</div>' +
+        '</div>' +
+        '<div style="text-align:right;">' +
+        '<div style="font-size:11px;color:#64748b;">' + esc(n.time) + '</div>' +
+        '<div style="font-size:10px;font-weight:700;color:#16a34a;margin-top:2px;">' + esc(n.status) + '</div>' +
+        '</div>' +
         '</div>' +
         '<div style="font-size:13px;color:#334155;line-height:1.5;margin-top:4px;">' + esc(n.body) + '</div>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#64748b;margin-top:4px;">' +
-          '<span>ID: ' + n.id + '</span>' +
-          '<span style="color:#2563eb;font-weight:600;">' + (n.read ? 'Mark as Unread' : 'Mark as Read') + '</span>' +
+        '<span>ID: ' + n.id + '</span>' +
+        '<span style="color:#2563eb;font-weight:600;">' + (n.read ? 'Mark as Unread' : 'Mark as Read') + '</span>' +
         '</div>' +
-      '</div>';
+        '</div>';
     }).join('')) : '<div style="text-align:center;padding:36px;color:#94a3b8;">No notifications found</div>';
 
     return [
       '<div class="zalt-kpi-grid">',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Unread Notifications</span><span class="zalt-kpi-icon">📬</span></div>',
-          '<div class="zalt-kpi-value">' + S.notifs.filter(function (n) { return !n.read; }).length + ' Unread</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">All Read</span><span class="zalt-kpi-subtext">Inbox clear</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Dispatched Today</span><span class="zalt-kpi-icon">🚀</span></div>',
-          '<div class="zalt-kpi-value">0 Alerts</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0.0% Delivered</span><span class="zalt-kpi-subtext">All 5 channels</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">WhatsApp Business</span><span class="zalt-kpi-icon">💬</span></div>',
-          '<div class="zalt-kpi-value">0.0%</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Meta Green Tier</span><span class="zalt-kpi-subtext">Gupshup Cloud API</span></div>',
-        '</div>',
-        '<div class="zalt-kpi-card">',
-          '<div class="zalt-kpi-header"><span class="zalt-kpi-label">SMS Gateway Latency</span><span class="zalt-kpi-icon">📱</span></div>',
-          '<div class="zalt-kpi-value">0 ms</div>',
-          '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">DLT Registered</span><span class="zalt-kpi-subtext">Transactional route</span></div>',
-        '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Unread Notifications</span><span class="zalt-kpi-icon">📬</span></div>',
+      '<div class="zalt-kpi-value">' + S.notifs.filter(function (n) { return !n.read; }).length + ' Unread</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">All Read</span><span class="zalt-kpi-subtext">Inbox clear</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">Dispatched Today</span><span class="zalt-kpi-icon">🚀</span></div>',
+      '<div class="zalt-kpi-value">0 Alerts</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">0.0% Delivered</span><span class="zalt-kpi-subtext">All 5 channels</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">WhatsApp Business</span><span class="zalt-kpi-icon">💬</span></div>',
+      '<div class="zalt-kpi-value">0.0%</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">Meta Green Tier</span><span class="zalt-kpi-subtext">Gupshup Cloud API</span></div>',
+      '</div>',
+      '<div class="zalt-kpi-card">',
+      '<div class="zalt-kpi-header"><span class="zalt-kpi-label">SMS Gateway Latency</span><span class="zalt-kpi-icon">📱</span></div>',
+      '<div class="zalt-kpi-value">0 ms</div>',
+      '<div class="zalt-kpi-footer"><span class="zalt-kpi-pill success">DLT Registered</span><span class="zalt-kpi-subtext">Transactional route</span></div>',
+      '</div>',
       '</div>',
 
       '<div class="zalt-card">',
-        '<div class="zalt-notif-filters">',
-          '<div class="zalt-filter-chips">',
-            '<button type="button" class="zalt-fchip' + (S.severityFilter === 'all' ? ' active' : '') + '" data-nfilter="all">All Notifications</button>',
-            '<button type="button" class="zalt-fchip' + (S.severityFilter === 'unread' ? ' active' : '') + '" data-nfilter="unread">Unread Only</button>',
-            '<button type="button" class="zalt-fchip' + (S.severityFilter === 'critical' ? ' active' : '') + '" data-nfilter="critical">Sev-1 Critical</button>',
-            '<button type="button" class="zalt-fchip' + (S.severityFilter === 'warning' ? ' active' : '') + '" data-nfilter="warning">Warnings</button>',
-          '</div>',
-          '<input type="text" class="zalt-search-box" id="zalt-notif-search" placeholder="Search by title, recipient, body..." value="' + esc(S.searchQuery) + '">',
-        '</div>',
-        '<div class="zalt-stream-list">' + (items || '<div style="padding:32px;text-align:center;color:#64748b;">No notifications match your current filter.</div>') + '</div>',
+      '<div class="zalt-notif-filters">',
+      '<div class="zalt-filter-chips">',
+      '<button type="button" class="zalt-fchip' + (S.severityFilter === 'all' ? ' active' : '') + '" data-nfilter="all">All Notifications</button>',
+      '<button type="button" class="zalt-fchip' + (S.severityFilter === 'unread' ? ' active' : '') + '" data-nfilter="unread">Unread Only</button>',
+      '<button type="button" class="zalt-fchip' + (S.severityFilter === 'critical' ? ' active' : '') + '" data-nfilter="critical">Sev-1 Critical</button>',
+      '<button type="button" class="zalt-fchip' + (S.severityFilter === 'warning' ? ' active' : '') + '" data-nfilter="warning">Warnings</button>',
+      '</div>',
+      '<input type="text" class="zalt-search-box" id="zalt-notif-search" placeholder="Search by title, recipient, body..." value="' + esc(S.searchQuery) + '">',
+      '</div>',
+      '<div class="zalt-stream-list">' + (items || '<div style="padding:32px;text-align:center;color:#64748b;">No notifications match your current filter.</div>') + '</div>',
       '</div>'
     ].join('');
   }
@@ -1271,45 +1271,45 @@
     modal.id = 'zalt-rule-modal';
     modal.innerHTML = [
       '<div class="zalt-modal">',
-        '<div class="zalt-modal-header">',
-          '<h3 class="zalt-modal-title">Create New Alert Rule</h3>',
-          '<button type="button" class="zalt-close-btn" id="zalt-modal-close">✕</button>',
-        '</div>',
-        '<form id="zalt-new-rule-form" style="display:flex;flex-direction:column;gap:12px;">',
-          '<div>',
-            '<label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#334155;">Rule Name</label>',
-            '<input type="text" id="zalt-rname" required placeholder="e.g. ICU Oxygen Pressure Alert" style="width:100%;padding:8px 12px;border-radius:6px;border:1px solid #cbd5e1;font-size:13px;">',
-          '</div>',
-          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">',
-            '<div>',
-              '<label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#334155;">Category</label>',
-              '<select id="zalt-rcat" style="width:100%;padding:8px 10px;border-radius:6px;border:1px solid #cbd5e1;font-size:13px;background:#fff;">',
-                '<option value="Critical Emergency">Critical Emergency</option>',
-                '<option value="Inventory & Stock">Inventory & Stock</option>',
-                '<option value="Revenue & Sales">Revenue & Sales</option>',
-                '<option value="Payment Gateways">Payment Gateways</option>',
-                '<option value="Logistics & Fleet">Logistics & Fleet</option>',
-                '<option value="Clinical & HR">Clinical & HR</option>',
-              '</select>',
-            '</div>',
-            '<div>',
-              '<label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#334155;">Severity</label>',
-              '<select id="zalt-rsev" style="width:100%;padding:8px 10px;border-radius:6px;border:1px solid #cbd5e1;font-size:13px;background:#fff;">',
-                '<option value="Critical (Sev-1)">Critical (Sev-1)</option>',
-                '<option value="Warning (Sev-2)">Warning (Sev-2)</option>',
-                '<option value="Info (Sev-3)">Info (Sev-3)</option>',
-              '</select>',
-            '</div>',
-          '</div>',
-          '<div>',
-            '<label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#334155;">Trigger Condition</label>',
-            '<input type="text" id="zalt-rcond" required placeholder="e.g. Tank Pressure < 25 PSI for > 1 min" style="width:100%;padding:8px 12px;border-radius:6px;border:1px solid #cbd5e1;font-size:13px;">',
-          '</div>',
-          '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">',
-            '<button type="button" class="zalt-btn zalt-btn-outline" id="zalt-modal-cancel">Cancel</button>',
-            '<button type="submit" class="zalt-btn zalt-btn-primary">Save & Deploy Rule</button>',
-          '</div>',
-        '</form>',
+      '<div class="zalt-modal-header">',
+      '<h3 class="zalt-modal-title">Create New Alert Rule</h3>',
+      '<button type="button" class="zalt-close-btn" id="zalt-modal-close">✕</button>',
+      '</div>',
+      '<form id="zalt-new-rule-form" style="display:flex;flex-direction:column;gap:12px;">',
+      '<div>',
+      '<label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#334155;">Rule Name</label>',
+      '<input type="text" id="zalt-rname" required placeholder="e.g. ICU Oxygen Pressure Alert" style="width:100%;padding:8px 12px;border-radius:6px;border:1px solid #cbd5e1;font-size:13px;">',
+      '</div>',
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">',
+      '<div>',
+      '<label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#334155;">Category</label>',
+      '<select id="zalt-rcat" style="width:100%;padding:8px 10px;border-radius:6px;border:1px solid #cbd5e1;font-size:13px;background:#fff;">',
+      '<option value="Critical Emergency">Critical Emergency</option>',
+      '<option value="Inventory & Stock">Inventory & Stock</option>',
+      '<option value="Revenue & Sales">Revenue & Sales</option>',
+      '<option value="Payment Gateways">Payment Gateways</option>',
+      '<option value="Logistics & Fleet">Logistics & Fleet</option>',
+      '<option value="Clinical & HR">Clinical & HR</option>',
+      '</select>',
+      '</div>',
+      '<div>',
+      '<label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#334155;">Severity</label>',
+      '<select id="zalt-rsev" style="width:100%;padding:8px 10px;border-radius:6px;border:1px solid #cbd5e1;font-size:13px;background:#fff;">',
+      '<option value="Critical (Sev-1)">Critical (Sev-1)</option>',
+      '<option value="Warning (Sev-2)">Warning (Sev-2)</option>',
+      '<option value="Info (Sev-3)">Info (Sev-3)</option>',
+      '</select>',
+      '</div>',
+      '</div>',
+      '<div>',
+      '<label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#334155;">Trigger Condition</label>',
+      '<input type="text" id="zalt-rcond" required placeholder="e.g. Tank Pressure < 25 PSI for > 1 min" style="width:100%;padding:8px 12px;border-radius:6px;border:1px solid #cbd5e1;font-size:13px;">',
+      '</div>',
+      '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">',
+      '<button type="button" class="zalt-btn zalt-btn-outline" id="zalt-modal-cancel">Cancel</button>',
+      '<button type="submit" class="zalt-btn zalt-btn-primary">Save & Deploy Rule</button>',
+      '</div>',
+      '</form>',
       '</div>'
     ].join('');
 
@@ -1365,10 +1365,10 @@
 
     // Close any other open control centers
     if (window.ZenvePharmacyDashboard && typeof window.ZenvePharmacyDashboard.close === 'function') {
-      try { window.ZenvePharmacyDashboard.close(); } catch (e) {}
+      try { window.ZenvePharmacyDashboard.close(); } catch (e) { }
     }
     if (window.ZenveClinicsDashboard && typeof window.ZenveClinicsDashboard.close === 'function') {
-      try { window.ZenveClinicsDashboard.close(); } catch (e) {}
+      try { window.ZenveClinicsDashboard.close(); } catch (e) { }
     }
     document.querySelectorAll('.zpanel-root, #zod-root, #zsd-root, #zset-root, #zph-root, #zch-root, #zrep-root').forEach(function (el) {
       if (el !== root) {
@@ -1405,12 +1405,12 @@
         if (d.closest('#zalt-root')) return;
         var btn = d.querySelector('button[aria-label*="close" i], button:last-child');
         if (btn) {
-          try { btn.click(); } catch (err) {}
+          try { btn.click(); } catch (err) { }
         }
-        try { d.remove(); } catch (err) {}
+        try { d.remove(); } catch (err) { }
       });
       document.querySelectorAll('[data-radix-focus-guard], [data-radix-popper-content-wrapper], [data-radix-portal]').forEach(function (g) {
-        try { g.remove(); } catch (err) {}
+        try { g.remove(); } catch (err) { }
       });
     } catch (e) { }
 

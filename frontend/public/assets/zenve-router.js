@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Universal Dashboard Router & Navigation Controller
+   Zenve ZIE — Universal Dashboard Router & Navigation Controller
    Ensures every sidebar item, card, subcategory chip, and view-all button
    opens its appropriate interactive dashboard and subcategory view dynamically.
    ===================================================================== */
@@ -543,7 +543,7 @@
             c.close();
           }
         }
-      } catch (e) {}
+      } catch (e) { }
     });
 
     ROOT_IDS.forEach(function (id) {
@@ -554,21 +554,21 @@
           OPEN_CLASSES.forEach(function (cls) { el.classList.remove(cls); });
           el.style.display = 'none';
         }
-      } catch (e) {}
+      } catch (e) { }
     });
 
     try {
       document.querySelectorAll('[role="dialog"]').forEach(function (d) {
-        try { d.remove(); } catch (e) {}
+        try { d.remove(); } catch (e) { }
       });
       document.querySelectorAll('[data-radix-focus-guard], [data-radix-popper-content-wrapper], [data-radix-portal]').forEach(function (g) {
-        try { g.remove(); } catch (e) {}
+        try { g.remove(); } catch (e) { }
       });
       document.body.style.pointerEvents = '';
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
       document.body.removeAttribute('data-scroll-locked');
-    } catch (e) {}
+    } catch (e) { }
 
     var btn = ensureReturnButton();
     if (btn && !exceptRootId) btn.style.display = 'none';
@@ -577,7 +577,7 @@
       if (!exceptRootId && window.location.hash && window.location.hash !== '#' && window.location.hash !== '#overview') {
         history.replaceState(null, document.title, window.location.pathname + window.location.search);
       }
-    } catch (e) {}
+    } catch (e) { }
 
     // When returning to Executive Dashboard overview, ensure ZENVE AI SIGNAL · SALES DROP ANALYSIS is visible
     if (!exceptRootId) {
@@ -594,7 +594,7 @@
         if (window.ZenveSalesDropAnalysis && typeof window.ZenveSalesDropAnalysis.mount === 'function') {
           window.ZenveSalesDropAnalysis.mount();
         }
-      } catch (e) {}
+      } catch (e) { }
     }
   }
 
@@ -738,7 +738,7 @@
     // Check if the target dashboard is ALREADY OPEN
     var existingRoot = rootId ? document.getElementById(rootId) : null;
     var isOpen = existingRoot && (existingRoot.style.display !== 'none') &&
-                 (existingRoot.classList.contains('zpanel-open') || (CONTROLLER_OPEN_CLASS_MAP[ctrlName] && existingRoot.classList.contains(CONTROLLER_OPEN_CLASS_MAP[ctrlName])));
+      (existingRoot.classList.contains('zpanel-open') || (CONTROLLER_OPEN_CLASS_MAP[ctrlName] && existingRoot.classList.contains(CONTROLLER_OPEN_CLASS_MAP[ctrlName])));
 
     var ctrl = window[ctrlName];
 
@@ -757,7 +757,7 @@
           window.ZenveDragonLoader.hide();
         }
         return true;
-      } catch (err) {}
+      } catch (err) { }
     }
 
     // ACTIVATE DRAGON REVOLVING "Z" LOADER CLIP TO MASK DOM UNTIL DASHBOARD ARRIVES
@@ -798,7 +798,7 @@
 
           // If switchTab is available and tab was specified, also ensure switchTab ran
           if (typeof activeCtrl.switchTab === 'function' && route.tab) {
-            try { activeCtrl.switchTab(route.tab); } catch (e) {}
+            try { activeCtrl.switchTab(route.tab); } catch (e) { }
           }
 
           // Update URL hash
@@ -816,7 +816,7 @@
           // Close mobile sidebar if open
           var mobileClose = document.querySelector('button[aria-label="Close menu"]');
           if (mobileClose && window.innerWidth < 1024) {
-            try { mobileClose.click(); } catch (e) {}
+            try { mobileClose.click(); } catch (e) { }
           }
 
           // Smoothly hide Dragon loader once dashboard has arrived to view

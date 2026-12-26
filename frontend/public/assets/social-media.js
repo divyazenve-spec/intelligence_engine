@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Social Media Subcategory
+   Zenve ZIE — Social Media Subcategory
    Sidebar: Marketing > Social Media
    ===================================================================== */
 (function () {

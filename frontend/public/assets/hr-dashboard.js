@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Human Resources Executive Control Center
+   Zenve ZIE — Human Resources Executive Control Center
    Sidebar: Employees & HR > HR Dashboard
    Pure Light Executive Design System
    ===================================================================== */
@@ -72,7 +72,7 @@
       p.classList.remove('zsh-open');
     });
     if (window.ZenveSettingsDashboard && window.ZenveSettingsDashboard.close) {
-      try { window.ZenveSettingsDashboard.close(); } catch (err) {}
+      try { window.ZenveSettingsDashboard.close(); } catch (err) { }
     }
   }
 
@@ -214,7 +214,7 @@
     var leaveRows = LEAVE_REQUESTS.map(function (l) {
       var actions = l.status === 'Pending'
         ? '<button type="button" class="zhr-btn zhr-btn-primary" style="height:26px;font-size:11px;padding:0 10px;" onclick="ZenveHRDashboard.approveLeave(\'' + l.id + '\');">Approve</button> ' +
-          '<button type="button" class="zhr-btn zhr-btn-secondary" style="height:26px;font-size:11px;padding:0 10px;color:#dc2626;" onclick="ZenveHRDashboard.rejectLeave(\'' + l.id + '\');">Reject</button>'
+        '<button type="button" class="zhr-btn zhr-btn-secondary" style="height:26px;font-size:11px;padding:0 10px;color:#dc2626;" onclick="ZenveHRDashboard.rejectLeave(\'' + l.id + '\');">Reject</button>'
         : '<span class="zhr-pill ' + (l.status === 'Approved' ? 'zhr-pill-success' : 'zhr-pill-danger') + '">' + l.status + '</span>';
 
       return [
@@ -421,7 +421,7 @@
     var leaveRows = LEAVE_REQUESTS.map(function (l) {
       var actions = l.status === 'Pending'
         ? '<button type="button" class="zhr-btn zhr-btn-primary" style="height:26px;font-size:11px;padding:0 10px;" onclick="ZenveHRDashboard.approveLeave(\'' + l.id + '\');">Approve</button> ' +
-          '<button type="button" class="zhr-btn zhr-btn-secondary" style="height:26px;font-size:11px;padding:0 10px;color:#dc2626;" onclick="ZenveHRDashboard.rejectLeave(\'' + l.id + '\');">Reject</button>'
+        '<button type="button" class="zhr-btn zhr-btn-secondary" style="height:26px;font-size:11px;padding:0 10px;color:#dc2626;" onclick="ZenveHRDashboard.rejectLeave(\'' + l.id + '\');">Reject</button>'
         : '<span class="zhr-pill ' + (l.status === 'Approved' ? 'zhr-pill-success' : 'zhr-pill-danger') + '">' + l.status + '</span>';
 
       return [
@@ -748,7 +748,7 @@
     S.open = true;
     render();
     root.classList.add('zpanel-open');
-    var targetHash = (MODULES.find(function(m){ return m.id === S.tab; }) || {}).hash || '#hr-dashboard';
+    var targetHash = (MODULES.find(function (m) { return m.id === S.tab; }) || {}).hash || '#hr-dashboard';
     if (window.location.hash !== targetHash) {
       try { history.pushState(null, '', targetHash); } catch (e) { window.location.hash = targetHash; }
     }
@@ -758,14 +758,14 @@
     if (root) root.classList.remove('zpanel-open');
     S.open = false;
     if (window.location.hash.startsWith('#hr-') || window.location.hash.startsWith('#employee-') || window.location.hash === '#attendance' || window.location.hash === '#departments' || window.location.hash === '#payroll' || window.location.hash === '#recruitment' || window.location.hash === '#onboarding' || window.location.hash === '#all-employees') {
-      try { history.pushState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+      try { history.pushState(null, '', window.location.pathname + window.location.search); } catch (e) { }
     }
   }
 
   function switchTab(tab) {
     if (!tab) return;
     S.tab = tab;
-    var targetHash = (MODULES.find(function(m){ return m.id === tab; }) || {}).hash || '#hr-dashboard';
+    var targetHash = (MODULES.find(function (m) { return m.id === tab; }) || {}).hash || '#hr-dashboard';
     if (window.location.hash !== targetHash) {
       try { history.pushState(null, '', targetHash); } catch (e) { window.location.hash = targetHash; }
     }

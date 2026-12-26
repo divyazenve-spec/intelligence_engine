@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Diagnostics Subcategory
+   Zenve ZIE — Diagnostics Subcategory
    Sidebar: Veterinary Services > Diagnostics
    ===================================================================== */
 (function () {

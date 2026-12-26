@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Products & Inventory Control Center
+   Zenve ZIE — Products & Inventory Control Center
    Subcategory Dashboards:
      - Product Catalog        (#product-catalog)
      - SKU Management         (#sku-management)
@@ -40,17 +40,17 @@
 
   /* ── Tabs Definition ──────────────────────────────────────────── */
   var TABS = [
-    { id: 'catalog',    label: 'Product Catalog',    icon: '🛍️', hash: '#product-catalog',     badge: '' },
-    { id: 'sku',        label: 'SKU Management',     icon: '🏷️', hash: '#sku-management',       badge: '' },
-    { id: 'inventory',  label: 'Inventory Dashboard',icon: '📦', hash: '#inventory-dashboard',   badge: '' },
-    { id: 'stock',      label: 'Stock Management',   icon: '🏗️', hash: '#stock-management',     badge: '' },
-    { id: 'lowstock',   label: 'Low Stock',          icon: '⚠️', hash: '#low-stock',            badge: '' },
-    { id: 'outofstock', label: 'Out of Stock',       icon: '🚫', hash: '#out-of-stock',         badge: '' },
-    { id: 'expiry',     label: 'Expiry Management',  icon: '⏳', hash: '#expiry-management',    badge: '' },
-    { id: 'warehouse',  label: 'Warehouse Management',icon: '🏭', hash: '#warehouse-management', badge: '' },
-    { id: 'transfers',  label: 'Stock Transfers',    icon: '🔁', hash: '#stock-transfers',      badge: '' },
-    { id: 'valuation',  label: 'Inventory Valuation',icon: '💎', hash: '#inventory-valuation',  badge: '' },
-    { id: 'movement',   label: 'Inventory Movement', icon: '📈', hash: '#inventory-movement',   badge: '' }
+    { id: 'catalog', label: 'Product Catalog', icon: '🛍️', hash: '#product-catalog', badge: '' },
+    { id: 'sku', label: 'SKU Management', icon: '🏷️', hash: '#sku-management', badge: '' },
+    { id: 'inventory', label: 'Inventory Dashboard', icon: '📦', hash: '#inventory-dashboard', badge: '' },
+    { id: 'stock', label: 'Stock Management', icon: '🏗️', hash: '#stock-management', badge: '' },
+    { id: 'lowstock', label: 'Low Stock', icon: '⚠️', hash: '#low-stock', badge: '' },
+    { id: 'outofstock', label: 'Out of Stock', icon: '🚫', hash: '#out-of-stock', badge: '' },
+    { id: 'expiry', label: 'Expiry Management', icon: '⏳', hash: '#expiry-management', badge: '' },
+    { id: 'warehouse', label: 'Warehouse Management', icon: '🏭', hash: '#warehouse-management', badge: '' },
+    { id: 'transfers', label: 'Stock Transfers', icon: '🔁', hash: '#stock-transfers', badge: '' },
+    { id: 'valuation', label: 'Inventory Valuation', icon: '💎', hash: '#inventory-valuation', badge: '' },
+    { id: 'movement', label: 'Inventory Movement', icon: '📈', hash: '#inventory-movement', badge: '' }
   ];
 
   /* ── Master Product Dataset ───────────────────────────────────── */
@@ -230,12 +230,12 @@
   function kpi(label, value, delta, trend, icon) {
     return [
       '<div class="zpid-kpi">',
-        '<div class="zpid-kpi-top">',
-          '<span class="zpid-kpi-label">' + esc(label) + '</span>',
-          icon ? '<span class="zpid-kpi-icon">' + icon + '</span>' : '',
-        '</div>',
-        '<div class="zpid-kpi-value">' + esc(String(value)) + '</div>',
-        '<div class="zpid-kpi-delta ' + esc(trend) + '">' + esc(delta) + '</div>',
+      '<div class="zpid-kpi-top">',
+      '<span class="zpid-kpi-label">' + esc(label) + '</span>',
+      icon ? '<span class="zpid-kpi-icon">' + icon + '</span>' : '',
+      '</div>',
+      '<div class="zpid-kpi-value">' + esc(String(value)) + '</div>',
+      '<div class="zpid-kpi-delta ' + esc(trend) + '">' + esc(delta) + '</div>',
       '</div>'
     ].join('');
   }
@@ -254,7 +254,7 @@
     var targetHash = hashFromTab(newTab);
     try {
       if (location.hash !== targetHash) history.pushState(null, '', targetHash);
-    } catch (e) {}
+    } catch (e) { }
     markSidebar(true, newTab);
     renderAll();
   }
@@ -272,16 +272,16 @@
   function open(tab) {
     /* Close any other open panels */
     if (window.ZenveSalesDashboard && typeof window.ZenveSalesDashboard.close === 'function') {
-      try { window.ZenveSalesDashboard.close(); } catch (e) {}
+      try { window.ZenveSalesDashboard.close(); } catch (e) { }
     }
     if (window.ZenveOperationsDashboard && typeof window.ZenveOperationsDashboard.close === 'function') {
-      try { window.ZenveOperationsDashboard.close(); } catch (e) {}
+      try { window.ZenveOperationsDashboard.close(); } catch (e) { }
     }
     if (window.ZenvePharmacyDashboard && typeof window.ZenvePharmacyDashboard.close === 'function') {
-      try { window.ZenvePharmacyDashboard.close(); } catch (e) {}
+      try { window.ZenvePharmacyDashboard.close(); } catch (e) { }
     }
     if (window.ZenveClinicsDashboard && typeof window.ZenveClinicsDashboard.close === 'function') {
-      try { window.ZenveClinicsDashboard.close(); } catch (e) {}
+      try { window.ZenveClinicsDashboard.close(); } catch (e) { }
     }
     document.querySelectorAll('.zpanel-root, [id$="-root"]').forEach(function (el) {
       if (el.id !== 'zpid-root') {
@@ -292,12 +292,12 @@
     try {
       document.querySelectorAll('[role="dialog"]').forEach(function (d) {
         if (d.closest('#zpid-root')) return;
-        try { d.remove(); } catch (err) {}
+        try { d.remove(); } catch (err) { }
       });
       document.body.style.pointerEvents = '';
       document.body.style.overflow = '';
       document.body.removeAttribute('data-scroll-locked');
-    } catch (e) {}
+    } catch (e) { }
 
     if (tab && TABS.some(function (t) { return t.id === tab; })) {
       S.tab = tab;
@@ -312,14 +312,14 @@
     try {
       root.style.removeProperty('display');
       root.style.display = 'block';
-    } catch (e) {}
+    } catch (e) { }
     root.classList.add('zpid-open');
     root.scrollTop = 0;
 
     var targetHash = hashFromTab(S.tab);
     try {
       if (location.hash !== targetHash) history.pushState(null, '', targetHash);
-    } catch (e) {}
+    } catch (e) { }
 
     setTimeout(function () { markSidebar(true, S.tab); }, 0);
     renderAll();
@@ -331,14 +331,14 @@
     root.classList.remove('zpid-open');
     try {
       root.style.display = 'none';
-    } catch (e) {}
+    } catch (e) { }
     markSidebar(false);
     try {
       var h = location.hash;
       if (h.indexOf('product') >= 0 || h.indexOf('sku') >= 0 || h.indexOf('inventory') >= 0 || h.indexOf('stock') >= 0 || h.indexOf('expiry') >= 0 || h.indexOf('warehouse') >= 0 || h.indexOf('transfers') >= 0 || h.indexOf('valuation') >= 0 || h.indexOf('movement') >= 0) {
         history.pushState(null, '', location.pathname + location.search);
       }
-    } catch (e) {}
+    } catch (e) { }
   }
 
   /* ── Build DOM Shell ──────────────────────────────────────────── */
@@ -351,24 +351,24 @@
 
     root.innerHTML = [
       '<div class="zpid-head">',
-        '<div class="zpid-head-left">',
-          '<div class="zpid-title-row">',
-            '<h2 class="zpid-title" id="zpid-title">Products &amp; Inventory</h2>',
-            '<span class="zpid-live-badge"><span class="zpid-pulse-dot"></span>Stock Live</span>',
-          '</div>',
-          '<div class="zpid-sub" id="zpid-sub">Full-suite catalog, SKU, stock, expiry &amp; warehouse management</div>',
-        '</div>',
-        '<div class="zpid-head-actions">',
-          '<div class="zpid-seg" id="zpid-presets">',
-            '<button data-p="today" class="on" type="button">Today</button>',
-            '<button data-p="7d" type="button">7D</button>',
-            '<button data-p="30d" type="button">30D</button>',
-            '<button data-p="all" type="button">All</button>',
-          '</div>',
-          '<button class="zpid-btn" id="zpid-refresh" type="button">↻ Refresh</button>',
-          '<button class="zpid-btn" id="zpid-export" type="button">⭳ Export CSV</button>',
-          '<button class="zpid-btn primary" id="zpid-back" type="button">← Executive Dashboard</button>',
-        '</div>',
+      '<div class="zpid-head-left">',
+      '<div class="zpid-title-row">',
+      '<h2 class="zpid-title" id="zpid-title">Products &amp; Inventory</h2>',
+      '<span class="zpid-live-badge"><span class="zpid-pulse-dot"></span>Stock Live</span>',
+      '</div>',
+      '<div class="zpid-sub" id="zpid-sub">Full-suite catalog, SKU, stock, expiry &amp; warehouse management</div>',
+      '</div>',
+      '<div class="zpid-head-actions">',
+      '<div class="zpid-seg" id="zpid-presets">',
+      '<button data-p="today" class="on" type="button">Today</button>',
+      '<button data-p="7d" type="button">7D</button>',
+      '<button data-p="30d" type="button">30D</button>',
+      '<button data-p="all" type="button">All</button>',
+      '</div>',
+      '<button class="zpid-btn" id="zpid-refresh" type="button">↻ Refresh</button>',
+      '<button class="zpid-btn" id="zpid-export" type="button">⭳ Export CSV</button>',
+      '<button class="zpid-btn primary" id="zpid-back" type="button">← Executive Dashboard</button>',
+      '</div>',
       '</div>',
       '<div class="zpid-tabs-bar" id="zpid-tabs-bar"></div>',
       '<div class="zpid-body" id="zpid-content"></div>'
@@ -402,9 +402,9 @@
       var badgeCls = t.dangerBadge ? ' danger' : (t.warnBadge ? ' warn' : '');
       return [
         '<button type="button" class="zpid-tab' + (isOn ? ' on' : '') + '" data-tab="' + t.id + '">',
-          '<span>' + t.icon + '</span>',
-          '<span>' + t.label + '</span>',
-          '<span class="zpid-tab-badge' + badgeCls + '">' + t.badge + '</span>',
+        '<span>' + t.icon + '</span>',
+        '<span>' + t.label + '</span>',
+        '<span class="zpid-tab-badge' + badgeCls + '">' + t.badge + '</span>',
         '</button>'
       ].join('');
     }).join('');
@@ -427,8 +427,8 @@
     var container = root.querySelector('#zpid-content');
     if (!container) return;
 
-    if (S.tab === 'catalog')    container.innerHTML = renderCatalogView();
-    else if (S.tab === 'sku')   container.innerHTML = renderSkuView();
+    if (S.tab === 'catalog') container.innerHTML = renderCatalogView();
+    else if (S.tab === 'sku') container.innerHTML = renderSkuView();
     else if (S.tab === 'inventory') container.innerHTML = renderInventoryView();
     else if (S.tab === 'stock') container.innerHTML = renderStockView();
     else if (S.tab === 'lowstock') container.innerHTML = renderLowStockView();
@@ -437,7 +437,7 @@
     else if (S.tab === 'warehouse') container.innerHTML = renderWarehouseView();
     else if (S.tab === 'valuation') container.innerHTML = renderValuationView();
     else if (S.tab === 'transfers') container.innerHTML = renderTransfersView();
-    else if (S.tab === 'movement')  container.innerHTML = renderMovementView();
+    else if (S.tab === 'movement') container.innerHTML = renderMovementView();
 
     wireEvents(container);
   }
@@ -505,7 +505,7 @@
 
   /* ── CATEGORIES for filter ─────────────────────────────────────── */
   var CATS = ['All', 'Pharmacy & Meds', 'Clinical Nutrition', 'Vaccines', 'Accessories', 'Pet Nutrition', 'Dermatology', 'Supplements', 'Pet Tech', 'Fashion & Apparel'];
-  var WHS  = ['All', 'Bengaluru', 'Mumbai', 'Delhi', 'Hyderabad', 'Pune'];
+  var WHS = ['All', 'Bengaluru', 'Mumbai', 'Delhi', 'Hyderabad', 'Pune'];
 
   function catOptions() {
     return CATS.map(function (c) { return '<option value="' + esc(c) + '"' + (S.catFilter === c ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('');
@@ -540,20 +540,20 @@
     var yLabels = [min, Math.round((min + max) / 2), max].map(function (v) {
       var y = py(v);
       return '<text x="' + (pad.l - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748b">' + v + '</text>' +
-             '<line x1="' + pad.l + '" y1="' + y + '" x2="' + (pad.l + iW) + '" y2="' + y + '" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3,3"/>';
+        '<line x1="' + pad.l + '" y1="' + y + '" x2="' + (pad.l + iW) + '" y2="' + y + '" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3,3"/>';
     }).join('');
 
     return [
       '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">',
-        '<defs><linearGradient id="zpid-grad1" x1="0" y1="0" x2="0" y2="1">',
-          '<stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.3"/>',
-          '<stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>',
-        '</linearGradient></defs>',
-        yLabels,
-        '<path d="' + areaPath + '" fill="url(#zpid-grad1)"/>',
-        '<polyline points="' + pts + '" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linejoin="round"/>',
-        circles,
-        xLabels,
+      '<defs><linearGradient id="zpid-grad1" x1="0" y1="0" x2="0" y2="1">',
+      '<stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.3"/>',
+      '<stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>',
+      '</linearGradient></defs>',
+      yLabels,
+      '<path d="' + areaPath + '" fill="url(#zpid-grad1)"/>',
+      '<polyline points="' + pts + '" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linejoin="round"/>',
+      circles,
+      xLabels,
       '</svg>'
     ].join('');
   }
@@ -562,12 +562,12 @@
   function renderDonutSvg() {
     return [
       '<div class="zpid-donut-wrap" style="justify-content:center;padding:24px 0">',
-        '<svg viewBox="0 0 160 160" width="160" height="160" style="flex-shrink:0">',
-          '<circle cx="80" cy="80" r="49" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="22"/>',
-          '<text x="80" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">0</text>',
-          '<text x="80" y="91" text-anchor="middle" font-size="9" fill="#64748b">TOTAL SKUs</text>',
-        '</svg>',
-        '<div class="zpid-donut-legend" style="display:flex;align-items:center;color:#94a3b8;font-size:12px">No category SKU records found</div>',
+      '<svg viewBox="0 0 160 160" width="160" height="160" style="flex-shrink:0">',
+      '<circle cx="80" cy="80" r="49" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="22"/>',
+      '<text x="80" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">0</text>',
+      '<text x="80" y="91" text-anchor="middle" font-size="9" fill="#64748b">TOTAL SKUs</text>',
+      '</svg>',
+      '<div class="zpid-donut-legend" style="display:flex;align-items:center;color:#94a3b8;font-size:12px">No category SKU records found</div>',
       '</div>'
     ].join('');
   }
@@ -596,7 +596,7 @@
 
     return [
       '<svg viewBox="0 0 ' + W + ' ' + (padT + whs.length * (barH + gapY)) + '" xmlns="http://www.w3.org/2000/svg">',
-        bars,
+      bars,
       '</svg>'
     ].join('');
   }
@@ -611,68 +611,68 @@
 
     return [
       '<div class="zpid-kpis">',
-        kpi('Total Active SKUs', '0', '0 this month', 'neutral', '🛍️'),
-        kpi('Total SKU Value', '₹0', '0.0%', 'neutral', '💰'),
-        kpi('Categories', '0', '0 groups', 'neutral', '📂'),
-        kpi('Avg. Gross Margin', '0.0%', '--', 'neutral', '📊'),
-        kpi('New Listings (MTD)', '0', '0 added', 'neutral', '✨'),
-        kpi('Discontinued', '0', '0 archived', 'neutral', '🗃️'),
+      kpi('Total Active SKUs', '0', '0 this month', 'neutral', '🛍️'),
+      kpi('Total SKU Value', '₹0', '0.0%', 'neutral', '💰'),
+      kpi('Categories', '0', '0 groups', 'neutral', '📂'),
+      kpi('Avg. Gross Margin', '0.0%', '--', 'neutral', '📊'),
+      kpi('New Listings (MTD)', '0', '0 added', 'neutral', '✨'),
+      kpi('Discontinued', '0', '0 archived', 'neutral', '🗃️'),
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph">',
-          '<div><h3>📋 Product Catalog</h3><small>Full SKU registry — search, filter, and manage all active listings</small></div>',
-          '<span class="zpid-badge purple">' + products.length + ' products shown</span>',
-        '</div>',
-        '<div class="zpid-search-wrap">',
-          '<input type="text" id="zpid-search-input" class="zpid-search" placeholder="Search by SKU, name, brand, category…" value="' + esc(S.searchQuery) + '"/>',
-          '<select id="zpid-cat-filter" class="zpid-filter-select">' + catOptions() + '</select>',
-          '<select id="zpid-wh-filter" class="zpid-filter-select">' + whOptions() + '</select>',
-        '</div>',
-        '<div class="zpid-table-wrap" style="margin-top:8px">',
-          '<table class="zpid-table">',
-            '<thead><tr>',
-              '<th>SKU</th><th>Product Name</th><th>Category</th><th>Brand</th>',
-              '<th style="text-align:right">Price</th><th style="text-align:right">MRP</th>',
-              '<th>Stock Level</th><th style="text-align:right">Margin</th>',
-              '<th>Warehouse</th><th>Flags</th><th style="text-align:right">Status</th>',
-            '</tr></thead>',
-            '<tbody>',
-              products.length === 0 ? '<tr><td colspan="11" style="padding:24px;text-align:center;color:#94a3b8">No products found</td></tr>' : products.map(function (p) {
-                var margin = Math.round(((p.price - p.cost) / p.price) * 100);
-                var flags = '';
-                if (p.cold) flags += '<span class="zpid-badge blue" style="margin-right:4px">❄ Cold</span>';
-                if (p.rx)   flags += '<span class="zpid-badge amber">Rx</span>';
-                return [
-                  '<tr>',
-                    '<td class="zpid-mono">' + esc(p.sku) + '</td>',
-                    '<td class="zpid-bold" style="max-width:220px">' + esc(p.name) + '</td>',
-                    '<td class="zpid-muted">' + esc(p.cat) + '</td>',
-                    '<td class="zpid-muted">' + esc(p.brand) + '</td>',
-                    '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace">₹' + p.price.toLocaleString('en-IN') + '</td>',
-                    '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;color:#64748b">₹' + p.mrp.toLocaleString('en-IN') + '</td>',
-                    '<td>' + stockBar(p) + '</td>',
-                    '<td style="text-align:right"><span class="zpid-kpi-delta ' + (margin >= 40 ? 'up' : margin >= 25 ? 'warn' : 'down') + '">' + margin + '%</span></td>',
-                    '<td class="zpid-muted">' + esc(p.warehouse.replace(' Hub', '')) + '</td>',
-                    '<td>' + (flags || '—') + '</td>',
-                    '<td style="text-align:right"><span class="zpid-pill ' + statusClass(p) + '">' + esc(stockStatus(p)) + '</span></td>',
-                  '</tr>'
-                ].join('');
-              }).join(''),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zpid-ph">',
+      '<div><h3>📋 Product Catalog</h3><small>Full SKU registry — search, filter, and manage all active listings</small></div>',
+      '<span class="zpid-badge purple">' + products.length + ' products shown</span>',
+      '</div>',
+      '<div class="zpid-search-wrap">',
+      '<input type="text" id="zpid-search-input" class="zpid-search" placeholder="Search by SKU, name, brand, category…" value="' + esc(S.searchQuery) + '"/>',
+      '<select id="zpid-cat-filter" class="zpid-filter-select">' + catOptions() + '</select>',
+      '<select id="zpid-wh-filter" class="zpid-filter-select">' + whOptions() + '</select>',
+      '</div>',
+      '<div class="zpid-table-wrap" style="margin-top:8px">',
+      '<table class="zpid-table">',
+      '<thead><tr>',
+      '<th>SKU</th><th>Product Name</th><th>Category</th><th>Brand</th>',
+      '<th style="text-align:right">Price</th><th style="text-align:right">MRP</th>',
+      '<th>Stock Level</th><th style="text-align:right">Margin</th>',
+      '<th>Warehouse</th><th>Flags</th><th style="text-align:right">Status</th>',
+      '</tr></thead>',
+      '<tbody>',
+      products.length === 0 ? '<tr><td colspan="11" style="padding:24px;text-align:center;color:#94a3b8">No products found</td></tr>' : products.map(function (p) {
+        var margin = Math.round(((p.price - p.cost) / p.price) * 100);
+        var flags = '';
+        if (p.cold) flags += '<span class="zpid-badge blue" style="margin-right:4px">❄ Cold</span>';
+        if (p.rx) flags += '<span class="zpid-badge amber">Rx</span>';
+        return [
+          '<tr>',
+          '<td class="zpid-mono">' + esc(p.sku) + '</td>',
+          '<td class="zpid-bold" style="max-width:220px">' + esc(p.name) + '</td>',
+          '<td class="zpid-muted">' + esc(p.cat) + '</td>',
+          '<td class="zpid-muted">' + esc(p.brand) + '</td>',
+          '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace">₹' + p.price.toLocaleString('en-IN') + '</td>',
+          '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;color:#64748b">₹' + p.mrp.toLocaleString('en-IN') + '</td>',
+          '<td>' + stockBar(p) + '</td>',
+          '<td style="text-align:right"><span class="zpid-kpi-delta ' + (margin >= 40 ? 'up' : margin >= 25 ? 'warn' : 'down') + '">' + margin + '%</span></td>',
+          '<td class="zpid-muted">' + esc(p.warehouse.replace(' Hub', '')) + '</td>',
+          '<td>' + (flags || '—') + '</td>',
+          '<td style="text-align:right"><span class="zpid-pill ' + statusClass(p) + '">' + esc(stockStatus(p)) + '</span></td>',
+          '</tr>'
+        ].join('');
+      }).join(''),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>',
 
       '<div class="zpid-grid-2">',
-        '<div class="zpid-card">',
-          '<div class="zpid-ph"><div><h3>📊 SKUs by Category</h3><small>Distribution of active product listings</small></div></div>',
-          renderDonutSvg(),
-        '</div>',
-        '<div class="zpid-card">',
-          '<div class="zpid-ph"><div><h3>📈 Active SKU Count Trend</h3><small>Monthly catalog growth over past 7 months</small></div></div>',
-          '<div class="zpid-chart-wrap">' + renderStockTrendSvg() + '</div>',
-        '</div>',
+      '<div class="zpid-card">',
+      '<div class="zpid-ph"><div><h3>📊 SKUs by Category</h3><small>Distribution of active product listings</small></div></div>',
+      renderDonutSvg(),
+      '</div>',
+      '<div class="zpid-card">',
+      '<div class="zpid-ph"><div><h3>📈 Active SKU Count Trend</h3><small>Monthly catalog growth over past 7 months</small></div></div>',
+      '<div class="zpid-chart-wrap">' + renderStockTrendSvg() + '</div>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -684,66 +684,66 @@
     var products = getFilteredProducts();
     var totalSkus = PRODUCTS.length;
     var activeSkus = PRODUCTS.filter(function (p) { return p.active; }).length;
-    var coldSkus   = PRODUCTS.filter(function (p) { return p.cold; }).length;
-    var rxSkus     = PRODUCTS.filter(function (p) { return p.rx; }).length;
+    var coldSkus = PRODUCTS.filter(function (p) { return p.cold; }).length;
+    var rxSkus = PRODUCTS.filter(function (p) { return p.rx; }).length;
 
     return [
       '<div class="zpid-kpis">',
-        kpi('Total SKUs', '0', '0 active', 'neutral', '🏷️'),
-        kpi('Cold Chain SKUs', '0', 'No cold chain storage', 'neutral', '❄️'),
-        kpi('Rx (Prescription) SKUs', '0', 'No Rx records', 'neutral', '📋'),
-        kpi('Avg. Batches/SKU', '0.0', '--', 'neutral', '📦'),
-        kpi('Multi-Vendor SKUs', '0', 'No vendor records', 'neutral', '🤝'),
-        kpi('Inactive SKUs', '0', 'No inactive SKUs', 'neutral', '🗃️'),
+      kpi('Total SKUs', '0', '0 active', 'neutral', '🏷️'),
+      kpi('Cold Chain SKUs', '0', 'No cold chain storage', 'neutral', '❄️'),
+      kpi('Rx (Prescription) SKUs', '0', 'No Rx records', 'neutral', '📋'),
+      kpi('Avg. Batches/SKU', '0.0', '--', 'neutral', '📦'),
+      kpi('Multi-Vendor SKUs', '0', 'No vendor records', 'neutral', '🤝'),
+      kpi('Inactive SKUs', '0', 'No inactive SKUs', 'neutral', '🗃️'),
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph">',
-          '<div><h3>🏷️ SKU Master Registry</h3><small>Detailed specification sheet for every product unit in the catalog</small></div>',
-          '<span class="zpid-badge purple">Live</span>',
-        '</div>',
-        '<div class="zpid-search-wrap">',
-          '<input type="text" id="zpid-search-input" class="zpid-search" placeholder="Search SKU, product, vendor…" value="' + esc(S.searchQuery) + '"/>',
-          '<select id="zpid-cat-filter" class="zpid-filter-select">' + catOptions() + '</select>',
-        '</div>',
-        '<div class="zpid-table-wrap" style="margin-top:8px">',
-          '<table class="zpid-table">',
-            '<thead><tr>',
-              '<th>SKU Code</th><th>Product Name</th><th>Subcategory</th>',
-              '<th style="text-align:right">Unit Cost</th><th style="text-align:right">Sell Price</th>',
-              '<th>MOQ</th><th>Batches</th><th>Vendor</th><th>Weight</th><th>Flags</th><th>Status</th>',
-            '</tr></thead>',
-            '<tbody>',
-              products.length === 0 ? '<tr><td colspan="11" style="padding:24px;text-align:center;color:#94a3b8">No SKUs found</td></tr>' : products.map(function (p) {
-                var flags = [];
-                if (p.cold) flags.push('❄ Cold Chain');
-                if (p.rx)   flags.push('📋 Rx Required');
-                return [
-                  '<tr>',
-                    '<td class="zpid-mono">' + esc(p.sku) + '</td>',
-                    '<td class="zpid-bold">' + esc(p.name) + '</td>',
-                    '<td class="zpid-muted">' + esc(p.subcat) + '</td>',
-                    '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace">₹' + p.cost.toLocaleString('en-IN') + '</td>',
-                    '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace">₹' + p.price.toLocaleString('en-IN') + '</td>',
-                    '<td class="zpid-mono">' + p.moq + '</td>',
-                    '<td class="zpid-mono">' + p.batches + '</td>',
-                    '<td class="zpid-muted" style="max-width:160px;font-size:11px">' + esc(p.vendor) + '</td>',
-                    '<td class="zpid-muted">' + esc(p.weight) + '</td>',
-                    '<td>' + (flags.length ? flags.map(function (f) { return '<div style="font-size:10px;color:#94a3b8">' + esc(f) + '</div>'; }).join('') : '—') + '</td>',
-                    '<td><span class="zpid-pill ' + (p.active ? 'healthy' : 'out') + '">' + (p.active ? 'Active' : 'Inactive') + '</span></td>',
-                  '</tr>'
-                ].join('');
-              }).join(''),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zpid-ph">',
+      '<div><h3>🏷️ SKU Master Registry</h3><small>Detailed specification sheet for every product unit in the catalog</small></div>',
+      '<span class="zpid-badge purple">Live</span>',
+      '</div>',
+      '<div class="zpid-search-wrap">',
+      '<input type="text" id="zpid-search-input" class="zpid-search" placeholder="Search SKU, product, vendor…" value="' + esc(S.searchQuery) + '"/>',
+      '<select id="zpid-cat-filter" class="zpid-filter-select">' + catOptions() + '</select>',
+      '</div>',
+      '<div class="zpid-table-wrap" style="margin-top:8px">',
+      '<table class="zpid-table">',
+      '<thead><tr>',
+      '<th>SKU Code</th><th>Product Name</th><th>Subcategory</th>',
+      '<th style="text-align:right">Unit Cost</th><th style="text-align:right">Sell Price</th>',
+      '<th>MOQ</th><th>Batches</th><th>Vendor</th><th>Weight</th><th>Flags</th><th>Status</th>',
+      '</tr></thead>',
+      '<tbody>',
+      products.length === 0 ? '<tr><td colspan="11" style="padding:24px;text-align:center;color:#94a3b8">No SKUs found</td></tr>' : products.map(function (p) {
+        var flags = [];
+        if (p.cold) flags.push('❄ Cold Chain');
+        if (p.rx) flags.push('📋 Rx Required');
+        return [
+          '<tr>',
+          '<td class="zpid-mono">' + esc(p.sku) + '</td>',
+          '<td class="zpid-bold">' + esc(p.name) + '</td>',
+          '<td class="zpid-muted">' + esc(p.subcat) + '</td>',
+          '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace">₹' + p.cost.toLocaleString('en-IN') + '</td>',
+          '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace">₹' + p.price.toLocaleString('en-IN') + '</td>',
+          '<td class="zpid-mono">' + p.moq + '</td>',
+          '<td class="zpid-mono">' + p.batches + '</td>',
+          '<td class="zpid-muted" style="max-width:160px;font-size:11px">' + esc(p.vendor) + '</td>',
+          '<td class="zpid-muted">' + esc(p.weight) + '</td>',
+          '<td>' + (flags.length ? flags.map(function (f) { return '<div style="font-size:10px;color:#94a3b8">' + esc(f) + '</div>'; }).join('') : '—') + '</td>',
+          '<td><span class="zpid-pill ' + (p.active ? 'healthy' : 'out') + '">' + (p.active ? 'Active' : 'Inactive') + '</span></td>',
+          '</tr>'
+        ].join('');
+      }).join(''),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph"><div><h3>📦 Vendor-to-SKU Distribution</h3><small>Top vendors by number of active SKUs supplied</small></div></div>',
-        '<div class="zpid-progress-row">',
-          '<div style="padding:24px;text-align:center;color:#94a3b8;font-size:12px;">No vendor SKU records found</div>',
-        '</div>',
+      '<div class="zpid-ph"><div><h3>📦 Vendor-to-SKU Distribution</h3><small>Top vendors by number of active SKUs supplied</small></div></div>',
+      '<div class="zpid-progress-row">',
+      '<div style="padding:24px;text-align:center;color:#94a3b8;font-size:12px;">No vendor SKU records found</div>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -760,47 +760,47 @@
 
     return [
       '<div class="zpid-kpis">',
-        kpi('Total Stock Value', '₹0', '0.0%', 'neutral', '💰'),
-        kpi('Active SKUs', '0', '0 live catalog', 'neutral', '🏷️'),
-        kpi('Low Stock Items', '0', '0 below reorder', 'neutral', '⚠️'),
-        kpi('Out of Stock', '0', 'Zero inventory SKUs', 'neutral', '🚫'),
-        kpi('Expiring in 30 Days', '0 batches', '0 expiring', 'neutral', '⏳'),
-        kpi('Inventory Turnover', '0.0x', '--', 'neutral', '🔄'),
+      kpi('Total Stock Value', '₹0', '0.0%', 'neutral', '💰'),
+      kpi('Active SKUs', '0', '0 live catalog', 'neutral', '🏷️'),
+      kpi('Low Stock Items', '0', '0 below reorder', 'neutral', '⚠️'),
+      kpi('Out of Stock', '0', 'Zero inventory SKUs', 'neutral', '🚫'),
+      kpi('Expiring in 30 Days', '0 batches', '0 expiring', 'neutral', '⏳'),
+      kpi('Inventory Turnover', '0.0x', '--', 'neutral', '🔄'),
       '</div>',
 
       '<div class="zpid-grid-2">',
-        '<div class="zpid-card">',
-          '<div class="zpid-ph"><div><h3>📈 SKU Count Trend</h3><small>Active SKUs by month — catalog growth trajectory</small></div></div>',
-          '<div class="zpid-chart-wrap">' + renderStockTrendSvg() + '</div>',
-        '</div>',
-        '<div class="zpid-card">',
-          '<div class="zpid-ph"><div><h3>🏢 Warehouse Capacity Utilisation</h3><small>Current fill rate across all 5 regional hubs</small></div></div>',
-          '<div class="zpid-chart-wrap">' + renderCapacitySvg() + '</div>',
-        '</div>',
+      '<div class="zpid-card">',
+      '<div class="zpid-ph"><div><h3>📈 SKU Count Trend</h3><small>Active SKUs by month — catalog growth trajectory</small></div></div>',
+      '<div class="zpid-chart-wrap">' + renderStockTrendSvg() + '</div>',
+      '</div>',
+      '<div class="zpid-card">',
+      '<div class="zpid-ph"><div><h3>🏢 Warehouse Capacity Utilisation</h3><small>Current fill rate across all 5 regional hubs</small></div></div>',
+      '<div class="zpid-chart-wrap">' + renderCapacitySvg() + '</div>',
+      '</div>',
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph">',
-          '<div><h3>⚡ Inventory Quick Actions</h3><small>Navigate to specific inventory management views</small></div>',
-        '</div>',
-        '<div style="display:flex;flex-wrap:wrap;gap:10px;padding:16px 18px">',
-          actionCard('⚠️ Low Stock Alert', '0 SKUs need reorder', 'lowstock', 'amber'),
-          actionCard('🚫 Out of Stock', '0 SKUs — zero units', 'outofstock', 'red'),
-          actionCard('⏳ Expiry Management', '0 batches near expiry', 'expiry', 'orange'),
-          actionCard('🏭 Warehouse View', '0 hubs online', 'warehouse', 'purple'),
-          actionCard('🛍️ Product Catalog', 'Full SKU registry', 'catalog', 'blue'),
-          actionCard('🏷️ SKU Management', 'Specs & vendor data', 'sku', 'green'),
-        '</div>',
+      '<div class="zpid-ph">',
+      '<div><h3>⚡ Inventory Quick Actions</h3><small>Navigate to specific inventory management views</small></div>',
+      '</div>',
+      '<div style="display:flex;flex-wrap:wrap;gap:10px;padding:16px 18px">',
+      actionCard('⚠️ Low Stock Alert', '0 SKUs need reorder', 'lowstock', 'amber'),
+      actionCard('🚫 Out of Stock', '0 SKUs — zero units', 'outofstock', 'red'),
+      actionCard('⏳ Expiry Management', '0 batches near expiry', 'expiry', 'orange'),
+      actionCard('🏭 Warehouse View', '0 hubs online', 'warehouse', 'purple'),
+      actionCard('🛍️ Product Catalog', 'Full SKU registry', 'catalog', 'blue'),
+      actionCard('🏷️ SKU Management', 'Specs & vendor data', 'sku', 'green'),
+      '</div>',
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph">',
-          '<div><h3>📦 Category-wise Stock Value</h3><small>Inventory value distribution by product category</small></div>',
-          '<span class="zpid-badge purple">Total: ₹0</span>',
-        '</div>',
-        '<div class="zpid-progress-row">',
-          '<div style="padding:24px;text-align:center;color:#94a3b8;font-size:12px;">No category stock value records found</div>',
-        '</div>',
+      '<div class="zpid-ph">',
+      '<div><h3>📦 Category-wise Stock Value</h3><small>Inventory value distribution by product category</small></div>',
+      '<span class="zpid-badge purple">Total: ₹0</span>',
+      '</div>',
+      '<div class="zpid-progress-row">',
+      '<div style="padding:24px;text-align:center;color:#94a3b8;font-size:12px;">No category stock value records found</div>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -810,14 +810,14 @@
     var col = colors[color] || '#a78bfa';
     return [
       '<button data-tab-jump="' + tab + '" style="',
-        'display:flex;flex-direction:column;gap:6px;padding:14px 16px;',
-        'background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);',
-        'border-radius:10px;cursor:pointer;text-align:left;min-width:150px;flex:1;',
-        'transition:border-color 0.15s;color:inherit;',
-        '" onmouseover="this.style.borderColor=\'' + col + '40\'" onmouseout="this.style.borderColor=\'rgba(255,255,255,0.08)\'">',
-        '<span style="font-size:20px">' + icon_label.split(' ')[0] + '</span>',
-        '<span style="font-size:13px;font-weight:700">' + esc(icon_label.split(' ').slice(1).join(' ')) + '</span>',
-        '<span style="font-size:11px;color:#94a3b8">' + esc(sub) + '</span>',
+      'display:flex;flex-direction:column;gap:6px;padding:14px 16px;',
+      'background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);',
+      'border-radius:10px;cursor:pointer;text-align:left;min-width:150px;flex:1;',
+      'transition:border-color 0.15s;color:inherit;',
+      '" onmouseover="this.style.borderColor=\'' + col + '40\'" onmouseout="this.style.borderColor=\'rgba(255,255,255,0.08)\'">',
+      '<span style="font-size:20px">' + icon_label.split(' ')[0] + '</span>',
+      '<span style="font-size:13px;font-weight:700">' + esc(icon_label.split(' ').slice(1).join(' ')) + '</span>',
+      '<span style="font-size:11px;color:#94a3b8">' + esc(sub) + '</span>',
       '</button>'
     ].join('');
   }
@@ -829,55 +829,55 @@
     var products = getFilteredProducts();
     return [
       '<div class="zpid-kpis">',
-        kpi('Total Units On-Hand', '0', '0 units on-hand', 'neutral', '🏗️'),
-        kpi('Reorder Required', '0', '0 reorder required', 'neutral', '🔔'),
-        kpi('Reorder Value (Est.)', '₹0', '0.0%', 'neutral', '💸'),
-        kpi('Avg. Days of Cover', '0.0 days', '--', 'neutral', '📅'),
-        kpi('Over-Stocked SKUs', '0', '0 above cover', 'neutral', '📦'),
-        kpi('Pending POs', '0', '0 purchase orders', 'neutral', '📋'),
+      kpi('Total Units On-Hand', '0', '0 units on-hand', 'neutral', '🏗️'),
+      kpi('Reorder Required', '0', '0 reorder required', 'neutral', '🔔'),
+      kpi('Reorder Value (Est.)', '₹0', '0.0%', 'neutral', '💸'),
+      kpi('Avg. Days of Cover', '0.0 days', '--', 'neutral', '📅'),
+      kpi('Over-Stocked SKUs', '0', '0 above cover', 'neutral', '📦'),
+      kpi('Pending POs', '0', '0 purchase orders', 'neutral', '📋'),
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph">',
-          '<div><h3>🏗️ Stock Level Management</h3><small>Real-time stock against reorder and safety levels — sortable and searchable</small></div>',
-          '<span class="zpid-badge amber">0 Action Items</span>',
-        '</div>',
-        '<div class="zpid-search-wrap">',
-          '<input type="text" id="zpid-search-input" class="zpid-search" placeholder="Filter products…" value="' + esc(S.searchQuery) + '"/>',
-          '<select id="zpid-cat-filter" class="zpid-filter-select">' + catOptions() + '</select>',
-          '<select id="zpid-wh-filter" class="zpid-filter-select">' + whOptions() + '</select>',
-        '</div>',
-        '<div class="zpid-table-wrap" style="margin-top:8px">',
-          '<table class="zpid-table">',
-            '<thead><tr>',
-              '<th>SKU</th><th>Product</th><th>Category</th>',
-              '<th style="text-align:right">On-Hand</th><th style="text-align:right">Reorder At</th>',
-              '<th>Stock Level</th><th style="text-align:right">Days Cover</th>',
-              '<th style="text-align:right">Est. Reorder Value</th><th>Warehouse</th><th>Action</th>',
-            '</tr></thead>',
-            '<tbody>',
-              products.length === 0 ? '<tr><td colspan="10" style="padding:24px;text-align:center;color:#94a3b8">No stock records found</td></tr>' : products.map(function (p) {
-                var daysOfCover = p.stock > 0 ? Math.round(p.stock / Math.max(1, p.reorder / 14)) : 0;
-                var reorderVal = Math.max(0, (p.reorder * 2 - p.stock)) * p.cost;
-                var needsAction = p.stock <= p.reorder;
-                return [
-                  '<tr>',
-                    '<td class="zpid-mono">' + esc(p.sku) + '</td>',
-                    '<td class="zpid-bold">' + esc(p.name) + '</td>',
-                    '<td class="zpid-muted">' + esc(p.cat) + '</td>',
-                    '<td style="text-align:right;font-weight:700;font-family:\'IBM Plex Mono\',monospace;color:' + stockColor(p) + '">' + p.stock + '</td>',
-                    '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;color:#64748b">' + p.reorder + '</td>',
-                    '<td>' + stockBar(p) + '</td>',
-                    '<td style="text-align:right"><span class="zpid-kpi-delta ' + (daysOfCover > 20 ? 'up' : daysOfCover > 7 ? 'warn' : 'down') + '">' + daysOfCover + 'd</span></td>',
-                    '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;color:' + (reorderVal > 0 ? '#f59e0b' : '#10b981') + '">' + (reorderVal > 0 ? inrShort(reorderVal) : '—') + '</td>',
-                    '<td class="zpid-muted">' + esc(p.warehouse.replace(' Hub', '')) + '</td>',
-                    '<td>' + (needsAction ? '<button class="zpid-expiry-action" style="background:rgba(139,92,246,0.15);color:#a78bfa" onclick="window.ZenveProductsInventory && showToast(\'PO raised for ' + esc(p.sku) + '\')">Raise PO</button>' : '<span class="zpid-muted">OK</span>') + '</td>',
-                  '</tr>'
-                ].join('');
-              }).join(''),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zpid-ph">',
+      '<div><h3>🏗️ Stock Level Management</h3><small>Real-time stock against reorder and safety levels — sortable and searchable</small></div>',
+      '<span class="zpid-badge amber">0 Action Items</span>',
+      '</div>',
+      '<div class="zpid-search-wrap">',
+      '<input type="text" id="zpid-search-input" class="zpid-search" placeholder="Filter products…" value="' + esc(S.searchQuery) + '"/>',
+      '<select id="zpid-cat-filter" class="zpid-filter-select">' + catOptions() + '</select>',
+      '<select id="zpid-wh-filter" class="zpid-filter-select">' + whOptions() + '</select>',
+      '</div>',
+      '<div class="zpid-table-wrap" style="margin-top:8px">',
+      '<table class="zpid-table">',
+      '<thead><tr>',
+      '<th>SKU</th><th>Product</th><th>Category</th>',
+      '<th style="text-align:right">On-Hand</th><th style="text-align:right">Reorder At</th>',
+      '<th>Stock Level</th><th style="text-align:right">Days Cover</th>',
+      '<th style="text-align:right">Est. Reorder Value</th><th>Warehouse</th><th>Action</th>',
+      '</tr></thead>',
+      '<tbody>',
+      products.length === 0 ? '<tr><td colspan="10" style="padding:24px;text-align:center;color:#94a3b8">No stock records found</td></tr>' : products.map(function (p) {
+        var daysOfCover = p.stock > 0 ? Math.round(p.stock / Math.max(1, p.reorder / 14)) : 0;
+        var reorderVal = Math.max(0, (p.reorder * 2 - p.stock)) * p.cost;
+        var needsAction = p.stock <= p.reorder;
+        return [
+          '<tr>',
+          '<td class="zpid-mono">' + esc(p.sku) + '</td>',
+          '<td class="zpid-bold">' + esc(p.name) + '</td>',
+          '<td class="zpid-muted">' + esc(p.cat) + '</td>',
+          '<td style="text-align:right;font-weight:700;font-family:\'IBM Plex Mono\',monospace;color:' + stockColor(p) + '">' + p.stock + '</td>',
+          '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;color:#64748b">' + p.reorder + '</td>',
+          '<td>' + stockBar(p) + '</td>',
+          '<td style="text-align:right"><span class="zpid-kpi-delta ' + (daysOfCover > 20 ? 'up' : daysOfCover > 7 ? 'warn' : 'down') + '">' + daysOfCover + 'd</span></td>',
+          '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;color:' + (reorderVal > 0 ? '#f59e0b' : '#10b981') + '">' + (reorderVal > 0 ? inrShort(reorderVal) : '—') + '</td>',
+          '<td class="zpid-muted">' + esc(p.warehouse.replace(' Hub', '')) + '</td>',
+          '<td>' + (needsAction ? '<button class="zpid-expiry-action" style="background:rgba(139,92,246,0.15);color:#a78bfa" onclick="window.ZenveProductsInventory && showToast(\'PO raised for ' + esc(p.sku) + '\')">Raise PO</button>' : '<span class="zpid-muted">OK</span>') + '</td>',
+          '</tr>'
+        ].join('');
+      }).join(''),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -891,54 +891,54 @@
 
     return [
       '<div class="zpid-kpis">',
-        kpi('Low Stock SKUs', lowItems.length, critItems.length + ' critical', 'down', '⚠️'),
-        kpi('Critical (< 40% Reorder)', critItems.length, 'Immediate action needed', 'down', '🔴'),
-        kpi('Est. Stockout in 7 Days', '0 SKUs', 'No velocity risk', 'neutral', '📉'),
-        kpi('Reorder Value Required', '₹0', '0.0%', 'neutral', '💸'),
-        kpi('POs Pending', '0', '0 raised', 'neutral', '📋'),
-        kpi('Suppliers Alerted', '0', '0 notifications', 'neutral', '📡'),
+      kpi('Low Stock SKUs', lowItems.length, critItems.length + ' critical', 'down', '⚠️'),
+      kpi('Critical (< 40% Reorder)', critItems.length, 'Immediate action needed', 'down', '🔴'),
+      kpi('Est. Stockout in 7 Days', '0 SKUs', 'No velocity risk', 'neutral', '📉'),
+      kpi('Reorder Value Required', '₹0', '0.0%', 'neutral', '💸'),
+      kpi('POs Pending', '0', '0 raised', 'neutral', '📋'),
+      kpi('Suppliers Alerted', '0', '0 notifications', 'neutral', '📡'),
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph">',
-          '<div><h3>⚠️ Low Stock Alert Centre</h3><small>Products below reorder threshold — sorted by criticality</small></div>',
-          '<span class="zpid-badge amber">' + lowItems.length + ' SKUs Flagged</span>',
-        '</div>',
-        '<div class="zpid-table-wrap">',
-          '<table class="zpid-table">',
-            '<thead><tr>',
-              '<th>SKU</th><th>Product Name</th><th>Category</th>',
-              '<th style="text-align:right">On-Hand</th><th style="text-align:right">Reorder At</th>',
-              '<th>Stock Level</th><th>Vendor</th><th style="text-align:right">Reorder Value</th><th>Priority</th>',
-            '</tr></thead>',
-            '<tbody>',
-              lowItems.length === 0 ? '<tr><td colspan="9" style="padding:24px;text-align:center;color:#94a3b8">No low stock items</td></tr>' : lowItems.sort(function (a, b) { return a.stock - b.stock; }).map(function (p) {
-                var reorderVal = (p.reorder * 2 - p.stock) * p.cost;
-                var isCrit = p.stock <= p.reorder * 0.4;
-                return [
-                  '<tr>',
-                    '<td class="zpid-mono">' + esc(p.sku) + '</td>',
-                    '<td class="zpid-bold">' + esc(p.name) + '</td>',
-                    '<td class="zpid-muted">' + esc(p.cat) + '</td>',
-                    '<td style="text-align:right;font-weight:700;font-family:\'IBM Plex Mono\',monospace;color:' + stockColor(p) + '">' + p.stock + '</td>',
-                    '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;color:#64748b">' + p.reorder + '</td>',
-                    '<td>' + stockBar(p) + '</td>',
-                    '<td class="zpid-muted" style="font-size:11px">' + esc(p.vendor) + '</td>',
-                    '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;color:#f59e0b">' + inrShort(reorderVal) + '</td>',
-                    '<td><span class="zpid-pill ' + (isCrit ? 'critical' : 'low') + '">' + (isCrit ? '🔴 Critical' : '🟡 Low') + '</span></td>',
-                  '</tr>'
-                ].join('');
-              }).join(''),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zpid-ph">',
+      '<div><h3>⚠️ Low Stock Alert Centre</h3><small>Products below reorder threshold — sorted by criticality</small></div>',
+      '<span class="zpid-badge amber">' + lowItems.length + ' SKUs Flagged</span>',
+      '</div>',
+      '<div class="zpid-table-wrap">',
+      '<table class="zpid-table">',
+      '<thead><tr>',
+      '<th>SKU</th><th>Product Name</th><th>Category</th>',
+      '<th style="text-align:right">On-Hand</th><th style="text-align:right">Reorder At</th>',
+      '<th>Stock Level</th><th>Vendor</th><th style="text-align:right">Reorder Value</th><th>Priority</th>',
+      '</tr></thead>',
+      '<tbody>',
+      lowItems.length === 0 ? '<tr><td colspan="9" style="padding:24px;text-align:center;color:#94a3b8">No low stock items</td></tr>' : lowItems.sort(function (a, b) { return a.stock - b.stock; }).map(function (p) {
+        var reorderVal = (p.reorder * 2 - p.stock) * p.cost;
+        var isCrit = p.stock <= p.reorder * 0.4;
+        return [
+          '<tr>',
+          '<td class="zpid-mono">' + esc(p.sku) + '</td>',
+          '<td class="zpid-bold">' + esc(p.name) + '</td>',
+          '<td class="zpid-muted">' + esc(p.cat) + '</td>',
+          '<td style="text-align:right;font-weight:700;font-family:\'IBM Plex Mono\',monospace;color:' + stockColor(p) + '">' + p.stock + '</td>',
+          '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;color:#64748b">' + p.reorder + '</td>',
+          '<td>' + stockBar(p) + '</td>',
+          '<td class="zpid-muted" style="font-size:11px">' + esc(p.vendor) + '</td>',
+          '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;color:#f59e0b">' + inrShort(reorderVal) + '</td>',
+          '<td><span class="zpid-pill ' + (isCrit ? 'critical' : 'low') + '">' + (isCrit ? '🔴 Critical' : '🟡 Low') + '</span></td>',
+          '</tr>'
+        ].join('');
+      }).join(''),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph"><div><h3>📋 Category-wise Low Stock Summary</h3><small>Aggregate low-stock impact by category</small></div></div>',
-        '<div class="zpid-progress-row">',
-          '<div style="padding:24px;text-align:center;color:#94a3b8;font-size:12px;">No low stock categories</div>',
-        '</div>',
+      '<div class="zpid-ph"><div><h3>📋 Category-wise Low Stock Summary</h3><small>Aggregate low-stock impact by category</small></div></div>',
+      '<div class="zpid-progress-row">',
+      '<div style="padding:24px;text-align:center;color:#94a3b8;font-size:12px;">No low stock categories</div>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -951,57 +951,57 @@
 
     return [
       '<div class="zpid-kpis">',
-        kpi('Out of Stock SKUs', outItems.length, 'Zero inventory', 'down', '🚫'),
-        kpi('Est. Revenue Lost (MTD)', '₹0', '0.0%', 'neutral', '📉'),
-        kpi('Orders Impacted', '0', '0 unfulfillable', 'neutral', '📦'),
-        kpi('Avg. Days Out-of-Stock', '0.0 days', '--', 'neutral', '📅'),
-        kpi('POs Placed', '0', '0 in progress', 'neutral', '📋'),
-        kpi('Customer Backorders', '0', '0 backorders', 'neutral', '🔔'),
+      kpi('Out of Stock SKUs', outItems.length, 'Zero inventory', 'down', '🚫'),
+      kpi('Est. Revenue Lost (MTD)', '₹0', '0.0%', 'neutral', '📉'),
+      kpi('Orders Impacted', '0', '0 unfulfillable', 'neutral', '📦'),
+      kpi('Avg. Days Out-of-Stock', '0.0 days', '--', 'neutral', '📅'),
+      kpi('POs Placed', '0', '0 in progress', 'neutral', '📋'),
+      kpi('Customer Backorders', '0', '0 backorders', 'neutral', '🔔'),
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph">',
-          '<div><h3>🚫 Out of Stock Products</h3><small>Zero-inventory SKUs — replenishment urgency and lost revenue analysis</small></div>',
-          '<span class="zpid-badge red">' + outItems.length + ' SKUs Unavailable</span>',
-        '</div>',
-        '<div class="zpid-table-wrap">',
-          '<table class="zpid-table">',
-            '<thead><tr>',
-              '<th>SKU</th><th>Product Name</th><th>Category</th>',
-              '<th>Warehouse</th><th style="text-align:right">Reorder Level</th>',
-              '<th style="text-align:right">Est. Daily Demand</th>',
-              '<th style="text-align:right">Lost Rev/Day</th>',
-              '<th>Vendor</th><th>Urgency</th>',
-            '</tr></thead>',
-            '<tbody>',
-              outItems.length === 0 ? '<tr><td colspan="9" style="padding:24px;text-align:center;color:#94a3b8">No out of stock items</td></tr>' : outItems.map(function (p, i) {
-                var dailyDemand = Math.round(p.reorder / 14);
-                var lostRev = dailyDemand * p.price;
-                var urgency = p.rx ? 'critical' : p.cold ? 'critical' : (i < 2 ? 'critical' : 'low');
-                return [
-                  '<tr>',
-                    '<td class="zpid-mono">' + esc(p.sku) + '</td>',
-                    '<td class="zpid-bold">' + esc(p.name) + '</td>',
-                    '<td class="zpid-muted">' + esc(p.cat) + '</td>',
-                    '<td class="zpid-muted">' + esc(p.warehouse.replace(' Hub', '')) + '</td>',
-                    '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace">' + p.reorder + '</td>',
-                    '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace">' + dailyDemand + ' units/day</td>',
-                    '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;color:#ef4444">' + inrShort(lostRev) + '/day</td>',
-                    '<td class="zpid-muted" style="font-size:11px">' + esc(p.vendor) + '</td>',
-                    '<td><span class="zpid-pill ' + urgency + '">' + (urgency === 'critical' ? '🔴 Critical' : '🟡 Standard') + '</span></td>',
-                  '</tr>'
-                ].join('');
-              }).join(''),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zpid-ph">',
+      '<div><h3>🚫 Out of Stock Products</h3><small>Zero-inventory SKUs — replenishment urgency and lost revenue analysis</small></div>',
+      '<span class="zpid-badge red">' + outItems.length + ' SKUs Unavailable</span>',
+      '</div>',
+      '<div class="zpid-table-wrap">',
+      '<table class="zpid-table">',
+      '<thead><tr>',
+      '<th>SKU</th><th>Product Name</th><th>Category</th>',
+      '<th>Warehouse</th><th style="text-align:right">Reorder Level</th>',
+      '<th style="text-align:right">Est. Daily Demand</th>',
+      '<th style="text-align:right">Lost Rev/Day</th>',
+      '<th>Vendor</th><th>Urgency</th>',
+      '</tr></thead>',
+      '<tbody>',
+      outItems.length === 0 ? '<tr><td colspan="9" style="padding:24px;text-align:center;color:#94a3b8">No out of stock items</td></tr>' : outItems.map(function (p, i) {
+        var dailyDemand = Math.round(p.reorder / 14);
+        var lostRev = dailyDemand * p.price;
+        var urgency = p.rx ? 'critical' : p.cold ? 'critical' : (i < 2 ? 'critical' : 'low');
+        return [
+          '<tr>',
+          '<td class="zpid-mono">' + esc(p.sku) + '</td>',
+          '<td class="zpid-bold">' + esc(p.name) + '</td>',
+          '<td class="zpid-muted">' + esc(p.cat) + '</td>',
+          '<td class="zpid-muted">' + esc(p.warehouse.replace(' Hub', '')) + '</td>',
+          '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace">' + p.reorder + '</td>',
+          '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace">' + dailyDemand + ' units/day</td>',
+          '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;color:#ef4444">' + inrShort(lostRev) + '/day</td>',
+          '<td class="zpid-muted" style="font-size:11px">' + esc(p.vendor) + '</td>',
+          '<td><span class="zpid-pill ' + urgency + '">' + (urgency === 'critical' ? '🔴 Critical' : '🟡 Standard') + '</span></td>',
+          '</tr>'
+        ].join('');
+      }).join(''),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph"><div><h3>📊 Out-of-Stock Root Cause Analysis</h3><small>Why these products went to zero</small></div></div>',
-        '<div class="zpid-progress-row">',
-          '<div style="padding:24px;text-align:center;color:#94a3b8;font-size:12px;">No out-of-stock incidents recorded</div>',
-        '</div>',
+      '<div class="zpid-ph"><div><h3>📊 Out-of-Stock Root Cause Analysis</h3><small>Why these products went to zero</small></div></div>',
+      '<div class="zpid-progress-row">',
+      '<div style="padding:24px;text-align:center;color:#94a3b8;font-size:12px;">No out-of-stock incidents recorded</div>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -1015,58 +1015,58 @@
       .sort(function (a, b) { return a.days - b.days; });
 
     var critical = expiryItems.filter(function (p) { return p.days <= 30; });
-    var soon     = expiryItems.filter(function (p) { return p.days > 30 && p.days <= 60; });
-    var ok       = expiryItems.filter(function (p) { return p.days > 60; });
+    var soon = expiryItems.filter(function (p) { return p.days > 30 && p.days <= 60; });
+    var ok = expiryItems.filter(function (p) { return p.days > 60; });
 
     function expiryRow(p) {
       var col = expiryColor(p.days);
       return [
         '<div class="zpid-expiry-item">',
-          '<div class="zpid-expiry-days" style="color:' + col + '">' + (p.days < 0 ? 'EXP' : p.days) + '</div>',
-          '<div class="zpid-expiry-info">',
-            '<div class="zpid-expiry-name">' + esc(p.name) + '</div>',
-            '<div class="zpid-expiry-meta">' + esc(p.sku) + ' · ' + esc(p.cat) + ' · ' + esc(p.warehouse) + ' · Expires: ' + esc(p.expiry) + ' · ' + p.batches + ' batch(es) · Stock: ' + p.stock + ' units</div>',
-          '</div>',
-          '<span class="zpid-pill ' + (p.days < 0 ? 'critical' : p.days <= 30 ? 'critical' : 'expiring') + '">' + (p.days < 0 ? 'Expired' : p.days <= 30 ? '🔴 Critical' : '🟡 Expiring Soon') + '</span>',
-          '<button class="zpid-expiry-action" data-sku="' + esc(p.sku) + '" style="margin-left:8px">Quarantine</button>',
+        '<div class="zpid-expiry-days" style="color:' + col + '">' + (p.days < 0 ? 'EXP' : p.days) + '</div>',
+        '<div class="zpid-expiry-info">',
+        '<div class="zpid-expiry-name">' + esc(p.name) + '</div>',
+        '<div class="zpid-expiry-meta">' + esc(p.sku) + ' · ' + esc(p.cat) + ' · ' + esc(p.warehouse) + ' · Expires: ' + esc(p.expiry) + ' · ' + p.batches + ' batch(es) · Stock: ' + p.stock + ' units</div>',
+        '</div>',
+        '<span class="zpid-pill ' + (p.days < 0 ? 'critical' : p.days <= 30 ? 'critical' : 'expiring') + '">' + (p.days < 0 ? 'Expired' : p.days <= 30 ? '🔴 Critical' : '🟡 Expiring Soon') + '</span>',
+        '<button class="zpid-expiry-action" data-sku="' + esc(p.sku) + '" style="margin-left:8px">Quarantine</button>',
         '</div>'
       ].join('');
     }
 
     return [
       '<div class="zpid-kpis">',
-        kpi('Expiring ≤ 30 Days', critical.length + ' batches', 'Immediate action required', 'down', '🔴'),
-        kpi('Expiring ≤ 60 Days', soon.length + ' batches', 'Schedule discounts/returns', 'warn', '🟡'),
-        kpi('Healthy (> 60 Days)', '0 SKUs', 'Normal lifecycle', 'neutral', '✅'),
-        kpi('Cold-Chain Batches', '0 batches', '0 batches', 'neutral', '❄️'),
-        kpi('FEFO Compliance', '0.0%', '--', 'neutral', '📋'),
-        kpi('Disposal Risk Value', '₹0', '0.0%', 'neutral', '💸'),
+      kpi('Expiring ≤ 30 Days', critical.length + ' batches', 'Immediate action required', 'down', '🔴'),
+      kpi('Expiring ≤ 60 Days', soon.length + ' batches', 'Schedule discounts/returns', 'warn', '🟡'),
+      kpi('Healthy (> 60 Days)', '0 SKUs', 'Normal lifecycle', 'neutral', '✅'),
+      kpi('Cold-Chain Batches', '0 batches', '0 batches', 'neutral', '❄️'),
+      kpi('FEFO Compliance', '0.0%', '--', 'neutral', '📋'),
+      kpi('Disposal Risk Value', '₹0', '0.0%', 'neutral', '💸'),
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph">',
-          '<div><h3>🔴 Critical — Expiring within 30 Days</h3><small>Immediate markdown, return-to-vendor, or quarantine action required</small></div>',
-          '<span class="zpid-badge red">' + critical.length + ' Batches</span>',
-        '</div>',
-        critical.map(expiryRow).join(''),
-        critical.length === 0 ? '<div style="padding:20px 18px;color:#94a3b8;font-size:13px">✅ No critical expiry items in current filter view</div>' : '',
+      '<div class="zpid-ph">',
+      '<div><h3>🔴 Critical — Expiring within 30 Days</h3><small>Immediate markdown, return-to-vendor, or quarantine action required</small></div>',
+      '<span class="zpid-badge red">' + critical.length + ' Batches</span>',
+      '</div>',
+      critical.map(expiryRow).join(''),
+      critical.length === 0 ? '<div style="padding:20px 18px;color:#94a3b8;font-size:13px">✅ No critical expiry items in current filter view</div>' : '',
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph">',
-          '<div><h3>🟡 Expiring in 31–60 Days</h3><small>Plan promotional discounts or vendor return for these batches</small></div>',
-          '<span class="zpid-badge amber">' + soon.length + ' Batches</span>',
-        '</div>',
-        soon.map(expiryRow).join(''),
-        soon.length === 0 ? '<div style="padding:20px 18px;color:#94a3b8;font-size:13px">✅ No upcoming expiry items</div>' : '',
+      '<div class="zpid-ph">',
+      '<div><h3>🟡 Expiring in 31–60 Days</h3><small>Plan promotional discounts or vendor return for these batches</small></div>',
+      '<span class="zpid-badge amber">' + soon.length + ' Batches</span>',
+      '</div>',
+      soon.map(expiryRow).join(''),
+      soon.length === 0 ? '<div style="padding:20px 18px;color:#94a3b8;font-size:13px">✅ No upcoming expiry items</div>' : '',
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph">',
-          '<div><h3>✅ Healthy Stock (> 60 Days Remaining)</h3><small>Normal lifecycle — no action required</small></div>',
-          '<span class="zpid-badge green">' + ok.length + ' SKUs</span>',
-        '</div>',
-        ok.map(expiryRow).join(''),
+      '<div class="zpid-ph">',
+      '<div><h3>✅ Healthy Stock (> 60 Days Remaining)</h3><small>Normal lifecycle — no action required</small></div>',
+      '<span class="zpid-badge green">' + ok.length + ' SKUs</span>',
+      '</div>',
+      ok.map(expiryRow).join(''),
       '</div>'
     ].join('');
   }
@@ -1077,60 +1077,60 @@
   function renderWarehouseView() {
     return [
       '<div class="zpid-kpis">',
-        kpi('Active Warehouses', '0 Hubs', 'No active hubs', 'neutral', '🏭'),
-        kpi('Total Warehouse Value', '₹0', '0.0%', 'neutral', '💰'),
-        kpi('Avg. Hub Capacity Used', '0.0%', '--', 'neutral', '📊'),
-        kpi('Cold Chain Zones', '0', '0 zones', 'neutral', '❄️'),
-        kpi('Total Warehouse Staff', '0 members', '0 staff', 'neutral', '👷'),
-        kpi('Dispatch SLA', '0.0%', '--', 'neutral', '⚡'),
+      kpi('Active Warehouses', '0 Hubs', 'No active hubs', 'neutral', '🏭'),
+      kpi('Total Warehouse Value', '₹0', '0.0%', 'neutral', '💰'),
+      kpi('Avg. Hub Capacity Used', '0.0%', '--', 'neutral', '📊'),
+      kpi('Cold Chain Zones', '0', '0 zones', 'neutral', '❄️'),
+      kpi('Total Warehouse Staff', '0 members', '0 staff', 'neutral', '👷'),
+      kpi('Dispatch SLA', '0.0%', '--', 'neutral', '⚡'),
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph">',
-          '<div><h3>🏭 Warehouse Capacity Utilisation</h3><small>Fill rate comparison across all regional fulfillment hubs</small></div>',
-          '<span class="zpid-badge purple">0 Hubs Online</span>',
-        '</div>',
-        '<div class="zpid-chart-wrap">' + renderCapacitySvg() + '</div>',
+      '<div class="zpid-ph">',
+      '<div><h3>🏭 Warehouse Capacity Utilisation</h3><small>Fill rate comparison across all regional fulfillment hubs</small></div>',
+      '<span class="zpid-badge purple">0 Hubs Online</span>',
+      '</div>',
+      '<div class="zpid-chart-wrap">' + renderCapacitySvg() + '</div>',
       '</div>',
 
       '<div class="zpid-grid-3">',
-        WAREHOUSES.length === 0 ? '<div style="padding:24px;text-align:center;color:#94a3b8;font-size:12px;grid-column:1/-1;">No warehouse facilities registered</div>' : WAREHOUSES.map(function (w) {
-          var capColor = w.capacity > 85 ? '#f59e0b' : w.capacity > 70 ? '#10b981' : '#0ea5e9';
-          return [
-            '<div class="zpid-hub-card">',
-              '<div style="display:flex;align-items:flex-start;justify-content:space-between">',
-                '<div>',
-                  '<div class="zpid-hub-name">🏭 ' + esc(w.name) + '</div>',
-                  '<div style="font-size:11px;color:#94a3b8;margin-top:3px">' + esc(w.city) + '</div>',
-                '</div>',
-                '<span class="zpid-badge ' + (w.health > 92 ? 'green' : w.health > 85 ? 'amber' : 'red') + '">' + w.health + '% Health</span>',
-              '</div>',
-              '<div style="display:flex;flex-direction:column;gap:4px">',
-                '<div style="display:flex;justify-content:space-between;font-size:11px">',
-                  '<span>Capacity Used</span>',
-                  '<span style="font-family:\'IBM Plex Mono\',monospace;color:' + capColor + '">' + w.capacity + '%</span>',
-                '</div>',
-                '<div class="zpid-progress-track">',
-                  '<div class="zpid-progress-fill" style="width:' + w.capacity + '%;background:' + capColor + '"></div>',
-                '</div>',
-              '</div>',
-              '<div class="zpid-hub-meta">',
-                '<span class="zpid-hub-chip">📦 ' + w.skus + ' SKUs</span>',
-                '<span class="zpid-hub-chip">💰 ' + inrShort(w.value) + '</span>',
-                '<span class="zpid-hub-chip">👷 ' + w.staff + ' Staff</span>',
-              '</div>',
-              '<div>',
-                '<div style="font-size:10px;color:#64748b;font-family:\'IBM Plex Mono\',monospace;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Storage Zones</div>',
-                w.zones.map(function (z) {
-                  return '<div style="font-size:11px;padding:3px 0;display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,0.04)">' +
-                    '<span style="width:6px;height:6px;border-radius:50%;background:' + capColor + ';flex-shrink:0;display:inline-block"></span>' +
-                    esc(z) + '</div>';
-                }).join(''),
-              '</div>',
-              '<div style="font-size:11px;color:#64748b">Hub Manager: <span style="color:#94a3b8;font-weight:600">' + esc(w.manager) + '</span></div>',
-            '</div>'
-          ].join('');
-        }).join(''),
+      WAREHOUSES.length === 0 ? '<div style="padding:24px;text-align:center;color:#94a3b8;font-size:12px;grid-column:1/-1;">No warehouse facilities registered</div>' : WAREHOUSES.map(function (w) {
+        var capColor = w.capacity > 85 ? '#f59e0b' : w.capacity > 70 ? '#10b981' : '#0ea5e9';
+        return [
+          '<div class="zpid-hub-card">',
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between">',
+          '<div>',
+          '<div class="zpid-hub-name">🏭 ' + esc(w.name) + '</div>',
+          '<div style="font-size:11px;color:#94a3b8;margin-top:3px">' + esc(w.city) + '</div>',
+          '</div>',
+          '<span class="zpid-badge ' + (w.health > 92 ? 'green' : w.health > 85 ? 'amber' : 'red') + '">' + w.health + '% Health</span>',
+          '</div>',
+          '<div style="display:flex;flex-direction:column;gap:4px">',
+          '<div style="display:flex;justify-content:space-between;font-size:11px">',
+          '<span>Capacity Used</span>',
+          '<span style="font-family:\'IBM Plex Mono\',monospace;color:' + capColor + '">' + w.capacity + '%</span>',
+          '</div>',
+          '<div class="zpid-progress-track">',
+          '<div class="zpid-progress-fill" style="width:' + w.capacity + '%;background:' + capColor + '"></div>',
+          '</div>',
+          '</div>',
+          '<div class="zpid-hub-meta">',
+          '<span class="zpid-hub-chip">📦 ' + w.skus + ' SKUs</span>',
+          '<span class="zpid-hub-chip">💰 ' + inrShort(w.value) + '</span>',
+          '<span class="zpid-hub-chip">👷 ' + w.staff + ' Staff</span>',
+          '</div>',
+          '<div>',
+          '<div style="font-size:10px;color:#64748b;font-family:\'IBM Plex Mono\',monospace;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Storage Zones</div>',
+          w.zones.map(function (z) {
+            return '<div style="font-size:11px;padding:3px 0;display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,0.04)">' +
+              '<span style="width:6px;height:6px;border-radius:50%;background:' + capColor + ';flex-shrink:0;display:inline-block"></span>' +
+              esc(z) + '</div>';
+          }).join(''),
+          '</div>',
+          '<div style="font-size:11px;color:#64748b">Hub Manager: <span style="color:#94a3b8;font-weight:600">' + esc(w.manager) + '</span></div>',
+          '</div>'
+        ].join('');
+      }).join(''),
       '</div>'
     ].join('');
   }
@@ -1147,104 +1147,104 @@
 
     return [
       '<div class="zpid-kpis">',
-        kpi('Total Asset Valuation', inrShort(totalCost), S.valuationMethod + ' GAAP method', 'neutral', '💰'),
-        kpi('Projected Retail Value', inrShort(totalRetail), 'Current MRP realization', 'neutral', '🏷️'),
-        kpi('Unrealized Gross Margin', marginPct + '%', '₹0 profit', 'neutral', '📈'),
-        kpi('Holding Carrying Cost', '0.0%', '₹0 monthly run-rate', 'neutral', '🛡️'),
-        kpi('FIFO Verified Batches', '0 Batches', '0 audit records', 'neutral', '✅'),
-        kpi('At-Risk Aging Value', '₹0', '0.0%', 'neutral', '⏳'),
+      kpi('Total Asset Valuation', inrShort(totalCost), S.valuationMethod + ' GAAP method', 'neutral', '💰'),
+      kpi('Projected Retail Value', inrShort(totalRetail), 'Current MRP realization', 'neutral', '🏷️'),
+      kpi('Unrealized Gross Margin', marginPct + '%', '₹0 profit', 'neutral', '📈'),
+      kpi('Holding Carrying Cost', '0.0%', '₹0 monthly run-rate', 'neutral', '🛡️'),
+      kpi('FIFO Verified Batches', '0 Batches', '0 audit records', 'neutral', '✅'),
+      kpi('At-Risk Aging Value', '₹0', '0.0%', 'neutral', '⏳'),
       '</div>',
 
       '<div class="zpid-grid-2">',
-        '<div class="zpid-card">',
-          '<div class="zpid-ph">',
-            '<div><h3>💎 Category Asset Breakdown</h3><small>Balance sheet cost vs retail realization by category</small></div>',
-            '<div style="display:flex;gap:4px">',
-              ['FIFO', 'Weighted Avg', 'LIFO'].map(function (m) {
-                return '<button type="button" class="zpid-cat-chip zpid-val-method-btn' + (S.valuationMethod === m ? ' on' : '') + '" data-method="' + m + '">' + m + '</button>';
-              }).join(''),
+      '<div class="zpid-card">',
+      '<div class="zpid-ph">',
+      '<div><h3>💎 Category Asset Breakdown</h3><small>Balance sheet cost vs retail realization by category</small></div>',
+      '<div style="display:flex;gap:4px">',
+      ['FIFO', 'Weighted Avg', 'LIFO'].map(function (m) {
+        return '<button type="button" class="zpid-cat-chip zpid-val-method-btn' + (S.valuationMethod === m ? ' on' : '') + '" data-method="' + m + '">' + m + '</button>';
+      }).join(''),
+      '</div>',
+      '</div>',
+      '<div class="zpid-progress-row">',
+      VALUATION_CATS.length === 0
+        ? '<div style="padding:24px;text-align:center;color:#94a3b8;font-size:12px;">No category asset records found</div>'
+        : VALUATION_CATS.map(function (cat) {
+          return [
+            '<div class="zpid-progress-item">',
+            '<div class="zpid-progress-label">',
+            '<span style="font-weight:600">' + esc(cat.name) + '</span>',
+            '<span>' + inrShort(cat.costVal * multiplier) + ' <span style="color:#10b981">(' + cat.margin + ')</span></span>',
             '</div>',
-          '</div>',
-          '<div class="zpid-progress-row">',
-            VALUATION_CATS.length === 0
-              ? '<div style="padding:24px;text-align:center;color:#94a3b8;font-size:12px;">No category asset records found</div>'
-              : VALUATION_CATS.map(function (cat) {
-                  return [
-                    '<div class="zpid-progress-item">',
-                      '<div class="zpid-progress-label">',
-                        '<span style="font-weight:600">' + esc(cat.name) + '</span>',
-                        '<span>' + inrShort(cat.costVal * multiplier) + ' <span style="color:#10b981">(' + cat.margin + ')</span></span>',
-                      '</div>',
-                      '<div class="zpid-progress-track"><div class="zpid-progress-fill" style="width:' + (cat.share * 2.8) + '%;background:' + cat.color + '"></div></div>',
-                    '</div>'
-                  ].join('');
-                }).join(''),
-          '</div>',
-        '</div>',
-
-        '<div class="zpid-card">',
-          '<div class="zpid-ph">',
-            '<div><h3>⏳ Aging Breakdown &amp; Reserves</h3><small>Shelf-life valuation risk &amp; write-down reserves</small></div>',
-            '<span class="zpid-badge green">Reserve Adequate</span>',
-          '</div>',
-          '<div style="padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px">',
-            '<div style="padding:12px;border-radius:8px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2)">',
-              '<div style="font-size:11px;color:#10b981;font-weight:600">Fresh (0–30 Days)</div>',
-              '<div style="font-size:16px;font-weight:700;color:#f8fafc;margin-top:2px">₹0 (0%)</div>',
-              '<div style="font-size:10px;color:#94a3b8;margin-top:2px">Peak turnover velocity</div>',
-            '</div>',
-            '<div style="padding:12px;border-radius:8px;background:rgba(14,165,233,0.08);border:1px solid rgba(14,165,233,0.2)">',
-              '<div style="font-size:11px;color:#0ea5e9;font-weight:600">Active (31–60 Days)</div>',
-              '<div style="font-size:16px;font-weight:700;color:#f8fafc;margin-top:2px">₹0 (0%)</div>',
-              '<div style="font-size:10px;color:#94a3b8;margin-top:2px">Normal consumption</div>',
-            '</div>',
-            '<div style="padding:12px;border-radius:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2)">',
-              '<div style="font-size:11px;color:#f59e0b;font-weight:600">Slow Moving (61–90d)</div>',
-              '<div style="font-size:16px;font-weight:700;color:#f8fafc;margin-top:2px">₹0 (0%)</div>',
-              '<div style="font-size:10px;color:#94a3b8;margin-top:2px">Review markdown plan</div>',
-            '</div>',
-            '<div style="padding:12px;border-radius:8px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2)">',
-              '<div style="font-size:11px;color:#ef4444;font-weight:600">At Risk (&gt;90 Days)</div>',
-              '<div style="font-size:16px;font-weight:700;color:#f8fafc;margin-top:2px">₹0 (0%)</div>',
-              '<div style="font-size:10px;color:#94a3b8;margin-top:2px">Full reserve: ₹0</div>',
-            '</div>',
-          '</div>',
-        '</div>',
+            '<div class="zpid-progress-track"><div class="zpid-progress-fill" style="width:' + (cat.share * 2.8) + '%;background:' + cat.color + '"></div></div>',
+            '</div>'
+          ].join('');
+        }).join(''),
+      '</div>',
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph">',
-          '<div><h3>🏭 Warehouse Holding Asset Valuation</h3><small>Facility-level stock valuation and inventory accuracy audit status</small></div>',
-          '<span class="zpid-badge purple">' + WAREHOUSES.length + ' Facilities Reconciled</span>',
-        '</div>',
-        '<div class="zpid-table-wrap">',
-          '<table class="zpid-table">',
-            '<thead><tr>',
-              '<th>Warehouse Facility</th><th style="text-align:right">Stock Units</th>',
-              '<th style="text-align:right">Asset Valuation (' + S.valuationMethod + ')</th>',
-              '<th style="text-align:right">Network Share</th><th>Hub Manager</th>',
-              '<th style="text-align:right">Audit Reconciliation</th>',
-            '</tr></thead>',
-            '<tbody>',
-              WAREHOUSES.length === 0
-                ? '<tr><td colspan="6" style="padding:24px;text-align:center;color:#94a3b8">No warehouse valuation records found</td></tr>'
-                : WAREHOUSES.map(function (w) {
-                    var val = inrShort(w.value * multiplier);
-                    var share = '0.0';
-                    return [
-                      '<tr>',
-                        '<td><strong>🏭 ' + esc(w.name) + '</strong></td>',
-                        '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace">' + (w.skus * 12).toLocaleString() + '</td>',
-                        '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;font-weight:700;color:#10b981">' + val + '</td>',
-                        '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace">' + share + '%</td>',
-                        '<td style="color:#94a3b8">' + esc(w.manager) + '</td>',
-                        '<td style="text-align:right"><span class="zpid-badge green">✓ Audit Reconciled</span></td>',
-                      '</tr>'
-                    ].join('');
-                  }).join(''),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zpid-ph">',
+      '<div><h3>⏳ Aging Breakdown &amp; Reserves</h3><small>Shelf-life valuation risk &amp; write-down reserves</small></div>',
+      '<span class="zpid-badge green">Reserve Adequate</span>',
+      '</div>',
+      '<div style="padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px">',
+      '<div style="padding:12px;border-radius:8px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2)">',
+      '<div style="font-size:11px;color:#10b981;font-weight:600">Fresh (0–30 Days)</div>',
+      '<div style="font-size:16px;font-weight:700;color:#f8fafc;margin-top:2px">₹0 (0%)</div>',
+      '<div style="font-size:10px;color:#94a3b8;margin-top:2px">Peak turnover velocity</div>',
+      '</div>',
+      '<div style="padding:12px;border-radius:8px;background:rgba(14,165,233,0.08);border:1px solid rgba(14,165,233,0.2)">',
+      '<div style="font-size:11px;color:#0ea5e9;font-weight:600">Active (31–60 Days)</div>',
+      '<div style="font-size:16px;font-weight:700;color:#f8fafc;margin-top:2px">₹0 (0%)</div>',
+      '<div style="font-size:10px;color:#94a3b8;margin-top:2px">Normal consumption</div>',
+      '</div>',
+      '<div style="padding:12px;border-radius:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2)">',
+      '<div style="font-size:11px;color:#f59e0b;font-weight:600">Slow Moving (61–90d)</div>',
+      '<div style="font-size:16px;font-weight:700;color:#f8fafc;margin-top:2px">₹0 (0%)</div>',
+      '<div style="font-size:10px;color:#94a3b8;margin-top:2px">Review markdown plan</div>',
+      '</div>',
+      '<div style="padding:12px;border-radius:8px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2)">',
+      '<div style="font-size:11px;color:#ef4444;font-weight:600">At Risk (&gt;90 Days)</div>',
+      '<div style="font-size:16px;font-weight:700;color:#f8fafc;margin-top:2px">₹0 (0%)</div>',
+      '<div style="font-size:10px;color:#94a3b8;margin-top:2px">Full reserve: ₹0</div>',
+      '</div>',
+      '</div>',
+      '</div>',
+      '</div>',
+
+      '<div class="zpid-card">',
+      '<div class="zpid-ph">',
+      '<div><h3>🏭 Warehouse Holding Asset Valuation</h3><small>Facility-level stock valuation and inventory accuracy audit status</small></div>',
+      '<span class="zpid-badge purple">' + WAREHOUSES.length + ' Facilities Reconciled</span>',
+      '</div>',
+      '<div class="zpid-table-wrap">',
+      '<table class="zpid-table">',
+      '<thead><tr>',
+      '<th>Warehouse Facility</th><th style="text-align:right">Stock Units</th>',
+      '<th style="text-align:right">Asset Valuation (' + S.valuationMethod + ')</th>',
+      '<th style="text-align:right">Network Share</th><th>Hub Manager</th>',
+      '<th style="text-align:right">Audit Reconciliation</th>',
+      '</tr></thead>',
+      '<tbody>',
+      WAREHOUSES.length === 0
+        ? '<tr><td colspan="6" style="padding:24px;text-align:center;color:#94a3b8">No warehouse valuation records found</td></tr>'
+        : WAREHOUSES.map(function (w) {
+          var val = inrShort(w.value * multiplier);
+          var share = '0.0';
+          return [
+            '<tr>',
+            '<td><strong>🏭 ' + esc(w.name) + '</strong></td>',
+            '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace">' + (w.skus * 12).toLocaleString() + '</td>',
+            '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;font-weight:700;color:#10b981">' + val + '</td>',
+            '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace">' + share + '%</td>',
+            '<td style="color:#94a3b8">' + esc(w.manager) + '</td>',
+            '<td style="text-align:right"><span class="zpid-badge green">✓ Audit Reconciled</span></td>',
+            '</tr>'
+          ].join('');
+        }).join(''),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -1257,59 +1257,59 @@
 
     return [
       '<div class="zpid-kpis">',
-        kpi('Active In-Transit', '0 Transfers', '₹0 in transit', 'neutral', '🚚'),
-        kpi('Completed (MTD)', '0 Shipments', '0.0% on-time SLA', 'neutral', '✅'),
-        kpi('Avg Transit Lead Time', '-- Hours', 'No linehaul records', 'neutral', '⚡'),
-        kpi('Cold Chain Integrity', '0.0%', '0 logs', 'neutral', '❄️'),
-        kpi('Network Hubs', '0 Facilities', '0 connected', 'neutral', '🏭'),
-        kpi('Transfer Accuracy', '0.0%', '0 discrepancies', 'neutral', '🎯'),
+      kpi('Active In-Transit', '0 Transfers', '₹0 in transit', 'neutral', '🚚'),
+      kpi('Completed (MTD)', '0 Shipments', '0.0% on-time SLA', 'neutral', '✅'),
+      kpi('Avg Transit Lead Time', '-- Hours', 'No linehaul records', 'neutral', '⚡'),
+      kpi('Cold Chain Integrity', '0.0%', '0 logs', 'neutral', '❄️'),
+      kpi('Network Hubs', '0 Facilities', '0 connected', 'neutral', '🏭'),
+      kpi('Transfer Accuracy', '0.0%', '0 discrepancies', 'neutral', '🎯'),
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph">',
-          '<div><h3>🔁 Inter-Warehouse Stock Transfer Manifests</h3><small>Multi-hub replenishment shipments, live route status &amp; cold-chain custody</small></div>',
-          '<div style="display:flex;align-items:center;gap:8px">',
-            '<div style="display:flex;gap:4px">',
-              ['ALL', 'In Transit', 'Pending Dispatch', 'Received'].map(function (st) {
-                return '<button type="button" class="zpid-cat-chip zpid-trf-status-btn' + (S.transferStatusFilter === st ? ' on' : '') + '" data-status="' + st + '">' + (st === 'ALL' ? 'All Status' : st) + '</button>';
-              }).join(''),
-            '</div>',
-            '<button type="button" id="zpid-new-transfer-btn" class="zpid-btn primary" style="font-size:11px;padding:6px 12px">+ Initiate Transfer</button>',
-          '</div>',
-        '</div>',
-        '<div class="zpid-table-wrap">',
-          '<table class="zpid-table">',
-            '<thead><tr>',
-              '<th>Manifest ID</th><th>Route (Origin ➔ Destination)</th><th>Contents / SKUs</th>',
-              '<th style="text-align:right">Transfer Value</th><th>Carrier / Fleet</th>',
-              '<th>Telemetry / Temp</th><th>Status &amp; ETA</th><th style="text-align:right">Actions</th>',
-            '</tr></thead>',
-            '<tbody>',
-              filtered.length === 0 ? '<tr><td colspan="8" style="padding:24px;text-align:center;color:#94a3b8">No transfer manifests found</td></tr>' : filtered.map(function (t) {
-                var statusCls = t.status === 'In Transit' ? 'purple' : t.status === 'Received' ? 'green' : 'amber';
-                return [
-                  '<tr>',
-                    '<td style="font-family:\'IBM Plex Mono\',monospace;color:#38bdf8;font-size:11px">' + esc(t.id) + '</td>',
-                    '<td><span class="zpid-route-tag">' + esc(t.origin) + ' <span style="color:#3b82f6">➔</span> ' + esc(t.dest) + '</span></td>',
-                    '<td style="color:#94a3b8;font-size:11px;max-width:260px">' + esc(t.skus) + '</td>',
-                    '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;font-weight:700">' + inrShort(t.value) + '</td>',
-                    '<td style="font-size:11px">' + esc(t.carrier) + '</td>',
-                    '<td>',
-                      t.cold ? '<span class="zpid-telemetry-pill cold">❄️ ' + esc(t.temp) + '</span>' : '<span class="zpid-telemetry-pill ambient">Ambient</span>',
-                    '</td>',
-                    '<td>',
-                      '<span class="zpid-badge ' + statusCls + '">' + esc(t.status) + '</span>',
-                      '<div style="font-size:10px;color:#94a3b8;margin-top:2px">' + esc(t.eta) + '</div>',
-                    '</td>',
-                    '<td style="text-align:right">',
-                      '<button type="button" class="zpid-btn" style="font-size:10px;padding:3px 8px" onclick="window.ZenveProductsInventory.showManifest(\'' + esc(t.id) + '\')">Manifest</button>',
-                    '</td>',
-                  '</tr>'
-                ].join('');
-              }).join(''),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zpid-ph">',
+      '<div><h3>🔁 Inter-Warehouse Stock Transfer Manifests</h3><small>Multi-hub replenishment shipments, live route status &amp; cold-chain custody</small></div>',
+      '<div style="display:flex;align-items:center;gap:8px">',
+      '<div style="display:flex;gap:4px">',
+      ['ALL', 'In Transit', 'Pending Dispatch', 'Received'].map(function (st) {
+        return '<button type="button" class="zpid-cat-chip zpid-trf-status-btn' + (S.transferStatusFilter === st ? ' on' : '') + '" data-status="' + st + '">' + (st === 'ALL' ? 'All Status' : st) + '</button>';
+      }).join(''),
+      '</div>',
+      '<button type="button" id="zpid-new-transfer-btn" class="zpid-btn primary" style="font-size:11px;padding:6px 12px">+ Initiate Transfer</button>',
+      '</div>',
+      '</div>',
+      '<div class="zpid-table-wrap">',
+      '<table class="zpid-table">',
+      '<thead><tr>',
+      '<th>Manifest ID</th><th>Route (Origin ➔ Destination)</th><th>Contents / SKUs</th>',
+      '<th style="text-align:right">Transfer Value</th><th>Carrier / Fleet</th>',
+      '<th>Telemetry / Temp</th><th>Status &amp; ETA</th><th style="text-align:right">Actions</th>',
+      '</tr></thead>',
+      '<tbody>',
+      filtered.length === 0 ? '<tr><td colspan="8" style="padding:24px;text-align:center;color:#94a3b8">No transfer manifests found</td></tr>' : filtered.map(function (t) {
+        var statusCls = t.status === 'In Transit' ? 'purple' : t.status === 'Received' ? 'green' : 'amber';
+        return [
+          '<tr>',
+          '<td style="font-family:\'IBM Plex Mono\',monospace;color:#38bdf8;font-size:11px">' + esc(t.id) + '</td>',
+          '<td><span class="zpid-route-tag">' + esc(t.origin) + ' <span style="color:#3b82f6">➔</span> ' + esc(t.dest) + '</span></td>',
+          '<td style="color:#94a3b8;font-size:11px;max-width:260px">' + esc(t.skus) + '</td>',
+          '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;font-weight:700">' + inrShort(t.value) + '</td>',
+          '<td style="font-size:11px">' + esc(t.carrier) + '</td>',
+          '<td>',
+          t.cold ? '<span class="zpid-telemetry-pill cold">❄️ ' + esc(t.temp) + '</span>' : '<span class="zpid-telemetry-pill ambient">Ambient</span>',
+          '</td>',
+          '<td>',
+          '<span class="zpid-badge ' + statusCls + '">' + esc(t.status) + '</span>',
+          '<div style="font-size:10px;color:#94a3b8;margin-top:2px">' + esc(t.eta) + '</div>',
+          '</td>',
+          '<td style="text-align:right">',
+          '<button type="button" class="zpid-btn" style="font-size:10px;padding:3px 8px" onclick="window.ZenveProductsInventory.showManifest(\'' + esc(t.id) + '\')">Manifest</button>',
+          '</td>',
+          '</tr>'
+        ].join('');
+      }).join(''),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -1324,39 +1324,39 @@
     div.className = 'zpid-modal-overlay';
     div.innerHTML = [
       '<div class="zpid-modal-card">',
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">',
-          '<h3 style="margin:0;font-size:16px;font-weight:700">🔁 Initiate Stock Transfer</h3>',
-          '<button type="button" id="zpid-close-modal-btn" style="background:transparent;border:none;color:#94a3b8;font-size:18px;cursor:pointer">✕</button>',
-        '</div>',
-        '<p style="font-size:12px;color:#94a3b8;margin:0 0 16px">Create inter-warehouse dispatch manifest with tracking telemetry.</p>',
-        '<form id="zpid-new-transfer-form" style="display:flex;flex-direction:column;gap:12px">',
-          '<div>',
-            '<label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px">Origin Warehouse</label>',
-            '<select id="zpid-trf-origin" class="zpid-filter-select" style="width:100%">' + WAREHOUSES.map(function(w){return '<option value="' + esc(w.name) + '">' + esc(w.name) + '</option>';}).join('') + '</select>',
-          '</div>',
-          '<div>',
-            '<label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px">Destination Warehouse</label>',
-            '<select id="zpid-trf-dest" class="zpid-filter-select" style="width:100%">' + WAREHOUSES.slice(1).map(function(w){return '<option value="' + esc(w.name) + '">' + esc(w.name) + '</option>';}).join('') + '</select>',
-          '</div>',
-          '<div>',
-            '<label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px">Select SKU to Transfer</label>',
-            '<select id="zpid-trf-sku" class="zpid-filter-select" style="width:100%">' + PRODUCTS.slice(0, 8).map(function(p){return '<option value="' + esc(p.sku) + '">' + esc(p.sku) + ' — ' + esc(p.name) + ' (' + p.stock + ' in stock)</option>';}).join('') + '</select>',
-          '</div>',
-          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">',
-            '<div>',
-              '<label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px">Transfer Quantity</label>',
-              '<input type="number" id="zpid-trf-qty" min="1" value="20" class="zpid-search" style="width:100%" required/>',
-            '</div>',
-            '<div>',
-              '<label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px">Transport Fleet</label>',
-              '<select id="zpid-trf-carrier" class="zpid-filter-select" style="width:100%"><option>Zenve Express Fleet (EV-04)</option><option>BlueDart Cold Chain</option><option>Delhivery Surface Express</option></select>',
-            '</div>',
-          '</div>',
-          '<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px">',
-            '<button type="button" id="zpid-cancel-modal-btn" class="zpid-btn">Cancel</button>',
-            '<button type="submit" class="zpid-btn primary">Dispatch Transfer</button>',
-          '</div>',
-        '</form>',
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">',
+      '<h3 style="margin:0;font-size:16px;font-weight:700">🔁 Initiate Stock Transfer</h3>',
+      '<button type="button" id="zpid-close-modal-btn" style="background:transparent;border:none;color:#94a3b8;font-size:18px;cursor:pointer">✕</button>',
+      '</div>',
+      '<p style="font-size:12px;color:#94a3b8;margin:0 0 16px">Create inter-warehouse dispatch manifest with tracking telemetry.</p>',
+      '<form id="zpid-new-transfer-form" style="display:flex;flex-direction:column;gap:12px">',
+      '<div>',
+      '<label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px">Origin Warehouse</label>',
+      '<select id="zpid-trf-origin" class="zpid-filter-select" style="width:100%">' + WAREHOUSES.map(function (w) { return '<option value="' + esc(w.name) + '">' + esc(w.name) + '</option>'; }).join('') + '</select>',
+      '</div>',
+      '<div>',
+      '<label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px">Destination Warehouse</label>',
+      '<select id="zpid-trf-dest" class="zpid-filter-select" style="width:100%">' + WAREHOUSES.slice(1).map(function (w) { return '<option value="' + esc(w.name) + '">' + esc(w.name) + '</option>'; }).join('') + '</select>',
+      '</div>',
+      '<div>',
+      '<label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px">Select SKU to Transfer</label>',
+      '<select id="zpid-trf-sku" class="zpid-filter-select" style="width:100%">' + PRODUCTS.slice(0, 8).map(function (p) { return '<option value="' + esc(p.sku) + '">' + esc(p.sku) + ' — ' + esc(p.name) + ' (' + p.stock + ' in stock)</option>'; }).join('') + '</select>',
+      '</div>',
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">',
+      '<div>',
+      '<label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px">Transfer Quantity</label>',
+      '<input type="number" id="zpid-trf-qty" min="1" value="20" class="zpid-search" style="width:100%" required/>',
+      '</div>',
+      '<div>',
+      '<label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px">Transport Fleet</label>',
+      '<select id="zpid-trf-carrier" class="zpid-filter-select" style="width:100%"><option>Zenve Express Fleet (EV-04)</option><option>BlueDart Cold Chain</option><option>Delhivery Surface Express</option></select>',
+      '</div>',
+      '</div>',
+      '<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px">',
+      '<button type="button" id="zpid-cancel-modal-btn" class="zpid-btn">Cancel</button>',
+      '<button type="submit" class="zpid-btn primary">Dispatch Transfer</button>',
+      '</div>',
+      '</form>',
       '</div>'
     ].join('');
     document.body.appendChild(div);
@@ -1396,125 +1396,125 @@
     var filtered = S.movementFilter === 'ALL'
       ? MOVEMENTS
       : MOVEMENTS.filter(function (m) {
-          if (S.movementFilter === 'Inbound') return m.badge === 'inbound';
-          if (S.movementFilter === 'Outbound') return m.badge === 'outbound';
-          if (S.movementFilter === 'Transfer') return m.badge === 'transfer';
-          if (S.movementFilter === 'Adjustment') return m.badge === 'adjustment' || m.badge === 'return';
-          return true;
-        });
+        if (S.movementFilter === 'Inbound') return m.badge === 'inbound';
+        if (S.movementFilter === 'Outbound') return m.badge === 'outbound';
+        if (S.movementFilter === 'Transfer') return m.badge === 'transfer';
+        if (S.movementFilter === 'Adjustment') return m.badge === 'adjustment' || m.badge === 'return';
+        return true;
+      });
 
     return [
       '<div class="zpid-kpis">',
-        kpi('Inbound Stock Today', '0 units', '0 GRNs', 'neutral', '📥'),
-        kpi('Outbound Dispatched', '0 units', '0 orders', 'neutral', '📤'),
-        kpi('Net Stock Delta', '0 units', '0 net velocity', 'neutral', '📈'),
-        kpi('Adjustment Variance', '0 units', '₹0 write-off', 'neutral', '⚖️'),
-        kpi('Today Transactions', '0 Events', '0 synced', 'neutral', '⚡'),
-        kpi('Transit Inflow SLA', '0.0%', '--', 'neutral', '⏱️'),
+      kpi('Inbound Stock Today', '0 units', '0 GRNs', 'neutral', '📥'),
+      kpi('Outbound Dispatched', '0 units', '0 orders', 'neutral', '📤'),
+      kpi('Net Stock Delta', '0 units', '0 net velocity', 'neutral', '📈'),
+      kpi('Adjustment Variance', '0 units', '₹0 write-off', 'neutral', '⚖️'),
+      kpi('Today Transactions', '0 Events', '0 synced', 'neutral', '⚡'),
+      kpi('Transit Inflow SLA', '0.0%', '--', 'neutral', '⏱️'),
       '</div>',
 
       '<div class="zpid-grid-2">',
-        '<div class="zpid-card">',
-          '<div class="zpid-ph">',
-            '<div><h3>📈 24-Hour Stock Movement Velocity</h3><small>Breakdown of live inventory flows across all operational channels</small></div>',
-            '<span class="zpid-badge green">Live Sync</span>',
-          '</div>',
-          '<div class="zpid-progress-row">',
-            '<div class="zpid-progress-item">',
-              '<div class="zpid-progress-label"><span style="color:#10b981;font-weight:600">Inbound Supplier GRN</span><span>0 units · 0% Volume</span></div>',
-              '<div class="zpid-progress-track"><div class="zpid-progress-fill" style="width:0%;background:#10b981"></div></div>',
-            '</div>',
-            '<div class="zpid-progress-item">',
-              '<div class="zpid-progress-label"><span style="color:#ef4444;font-weight:600">B2C &amp; Clinic Outbound</span><span>0 units · 0% Volume</span></div>',
-              '<div class="zpid-progress-track"><div class="zpid-progress-fill" style="width:0%;background:#ef4444"></div></div>',
-            '</div>',
-            '<div class="zpid-progress-item">',
-              '<div class="zpid-progress-label"><span style="color:#38bdf8;font-weight:600">Inter-Hub Stock Transfers</span><span>0 units · 0% Volume</span></div>',
-              '<div class="zpid-progress-track"><div class="zpid-progress-fill" style="width:0%;background:#38bdf8"></div></div>',
-            '</div>',
-            '<div class="zpid-progress-item">',
-              '<div class="zpid-progress-label"><span style="color:#f59e0b;font-weight:600">Adjustments &amp; QC Returns</span><span>0 units · 0% Volume</span></div>',
-              '<div class="zpid-progress-track"><div class="zpid-progress-fill" style="width:0%;background:#f59e0b"></div></div>',
-            '</div>',
-          '</div>',
-        '</div>',
-
-        '<div class="zpid-card">',
-          '<div class="zpid-ph">',
-            '<div><h3>⚖️ Warehouse Flow Balancing</h3><small>Net stock accumulation and drain across regional distribution nodes</small></div>',
-            '<span class="zpid-badge purple">Balanced Flow</span>',
-          '</div>',
-          '<div style="padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px">',
-            '<div style="padding:12px;border-radius:8px;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.2)">',
-              '<div style="font-size:11px;color:#10b981;font-weight:600">Bengaluru Central Hub</div>',
-              '<div style="font-size:18px;font-weight:700;color:#f8fafc;margin-top:2px">0 units net</div>',
-              '<div style="font-size:10px;color:#94a3b8;margin-top:2px">In: 0 · Out: 0 · Ret: 0 · Adj: 0</div>',
-            '</div>',
-            '<div style="padding:12px;border-radius:8px;background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.2)">',
-              '<div style="font-size:11px;color:#38bdf8;font-weight:600">Delhi NCR Hub</div>',
-              '<div style="font-size:18px;font-weight:700;color:#f8fafc;margin-top:2px">0 units net</div>',
-              '<div style="font-size:10px;color:#94a3b8;margin-top:2px">In: 0 · Out: 0 · Ret: 0 · Adj: 0</div>',
-            '</div>',
-            '<div style="padding:12px;border-radius:8px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2)">',
-              '<div style="font-size:11px;color:#ef4444;font-weight:600">Mumbai West Hub</div>',
-              '<div style="font-size:18px;font-weight:700;color:#f8fafc;margin-top:2px">0 units net</div>',
-              '<div style="font-size:10px;color:#94a3b8;margin-top:2px">In: 0 · Out: 0 · Ret: 0 · Adj: 0</div>',
-            '</div>',
-            '<div style="padding:12px;border-radius:8px;background:rgba(168,85,247,0.06);border:1px solid rgba(168,85,247,0.2)">',
-              '<div style="font-size:11px;color:#c084fc;font-weight:600">Pune Express Hub</div>',
-              '<div style="font-size:18px;font-weight:700;color:#f8fafc;margin-top:2px">0 units net</div>',
-              '<div style="font-size:10px;color:#94a3b8;margin-top:2px">In: 0 · Out: 0 · Ret: 0 · Adj: 0</div>',
-            '</div>',
-          '</div>',
-        '</div>',
+      '<div class="zpid-card">',
+      '<div class="zpid-ph">',
+      '<div><h3>📈 24-Hour Stock Movement Velocity</h3><small>Breakdown of live inventory flows across all operational channels</small></div>',
+      '<span class="zpid-badge green">Live Sync</span>',
+      '</div>',
+      '<div class="zpid-progress-row">',
+      '<div class="zpid-progress-item">',
+      '<div class="zpid-progress-label"><span style="color:#10b981;font-weight:600">Inbound Supplier GRN</span><span>0 units · 0% Volume</span></div>',
+      '<div class="zpid-progress-track"><div class="zpid-progress-fill" style="width:0%;background:#10b981"></div></div>',
+      '</div>',
+      '<div class="zpid-progress-item">',
+      '<div class="zpid-progress-label"><span style="color:#ef4444;font-weight:600">B2C &amp; Clinic Outbound</span><span>0 units · 0% Volume</span></div>',
+      '<div class="zpid-progress-track"><div class="zpid-progress-fill" style="width:0%;background:#ef4444"></div></div>',
+      '</div>',
+      '<div class="zpid-progress-item">',
+      '<div class="zpid-progress-label"><span style="color:#38bdf8;font-weight:600">Inter-Hub Stock Transfers</span><span>0 units · 0% Volume</span></div>',
+      '<div class="zpid-progress-track"><div class="zpid-progress-fill" style="width:0%;background:#38bdf8"></div></div>',
+      '</div>',
+      '<div class="zpid-progress-item">',
+      '<div class="zpid-progress-label"><span style="color:#f59e0b;font-weight:600">Adjustments &amp; QC Returns</span><span>0 units · 0% Volume</span></div>',
+      '<div class="zpid-progress-track"><div class="zpid-progress-fill" style="width:0%;background:#f59e0b"></div></div>',
+      '</div>',
+      '</div>',
       '</div>',
 
       '<div class="zpid-card">',
-        '<div class="zpid-ph">',
-          '<div><h3>📋 Real-Time Movement Ledger</h3><small>Live audit trail of every stock increase, decrease, transfer, and adjustment</small></div>',
-          '<div style="display:flex;gap:6px">',
-            ['ALL', 'Inbound', 'Outbound', 'Transfer', 'Adjustment'].map(function (typ) {
-              return '<button type="button" class="zpid-cat-chip zpid-mov-chip' + (S.movementFilter === typ ? ' on' : '') + '" data-mov="' + typ + '">' + typ + '</button>';
-            }).join(''),
-          '</div>',
-        '</div>',
-        '<div class="zpid-table-wrap">',
-          '<table class="zpid-table">',
-            '<thead><tr>',
-              '<th>Movement ID</th><th>Timestamp</th><th>Type</th><th>SKU &amp; Product</th>',
-              '<th style="text-align:right">Quantity</th><th>Source ➔ Destination</th>',
-              '<th>Ref Doc #</th><th style="text-align:right">Transaction Value</th>',
-            '</tr></thead>',
-            '<tbody>',
-              filtered.length === 0 ? '<tr><td colspan="8" style="padding:24px;text-align:center;color:#94a3b8">No movement records found</td></tr>' : filtered.map(function (item) {
-                var isPos = item.qty > 0;
-                var qtyColor = isPos ? '#10b981' : '#ef4444';
-                var qtySign = isPos ? '+' : '';
-                var bgBadge = item.badge === 'inbound' ? 'rgba(16,185,129,0.15)' :
-                              item.badge === 'outbound' ? 'rgba(239,68,68,0.15)' :
-                              item.badge === 'transfer' ? 'rgba(56,189,248,0.15)' :
-                              item.badge === 'return' ? 'rgba(168,85,247,0.15)' : 'rgba(245,158,11,0.15)';
-                var txtBadge = item.badge === 'inbound' ? '#10b981' :
-                               item.badge === 'outbound' ? '#f87171' :
-                               item.badge === 'transfer' ? '#38bdf8' :
-                               item.badge === 'return' ? '#c084fc' : '#fbbf24';
+      '<div class="zpid-ph">',
+      '<div><h3>⚖️ Warehouse Flow Balancing</h3><small>Net stock accumulation and drain across regional distribution nodes</small></div>',
+      '<span class="zpid-badge purple">Balanced Flow</span>',
+      '</div>',
+      '<div style="padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px">',
+      '<div style="padding:12px;border-radius:8px;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.2)">',
+      '<div style="font-size:11px;color:#10b981;font-weight:600">Bengaluru Central Hub</div>',
+      '<div style="font-size:18px;font-weight:700;color:#f8fafc;margin-top:2px">0 units net</div>',
+      '<div style="font-size:10px;color:#94a3b8;margin-top:2px">In: 0 · Out: 0 · Ret: 0 · Adj: 0</div>',
+      '</div>',
+      '<div style="padding:12px;border-radius:8px;background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.2)">',
+      '<div style="font-size:11px;color:#38bdf8;font-weight:600">Delhi NCR Hub</div>',
+      '<div style="font-size:18px;font-weight:700;color:#f8fafc;margin-top:2px">0 units net</div>',
+      '<div style="font-size:10px;color:#94a3b8;margin-top:2px">In: 0 · Out: 0 · Ret: 0 · Adj: 0</div>',
+      '</div>',
+      '<div style="padding:12px;border-radius:8px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2)">',
+      '<div style="font-size:11px;color:#ef4444;font-weight:600">Mumbai West Hub</div>',
+      '<div style="font-size:18px;font-weight:700;color:#f8fafc;margin-top:2px">0 units net</div>',
+      '<div style="font-size:10px;color:#94a3b8;margin-top:2px">In: 0 · Out: 0 · Ret: 0 · Adj: 0</div>',
+      '</div>',
+      '<div style="padding:12px;border-radius:8px;background:rgba(168,85,247,0.06);border:1px solid rgba(168,85,247,0.2)">',
+      '<div style="font-size:11px;color:#c084fc;font-weight:600">Pune Express Hub</div>',
+      '<div style="font-size:18px;font-weight:700;color:#f8fafc;margin-top:2px">0 units net</div>',
+      '<div style="font-size:10px;color:#94a3b8;margin-top:2px">In: 0 · Out: 0 · Ret: 0 · Adj: 0</div>',
+      '</div>',
+      '</div>',
+      '</div>',
+      '</div>',
 
-                return [
-                  '<tr>',
-                    '<td style="font-family:\'IBM Plex Mono\',monospace;color:#38bdf8;font-size:11px;font-weight:600">' + esc(item.id) + '</td>',
-                    '<td style="color:#94a3b8;font-size:12px">' + esc(item.time) + '</td>',
-                    '<td><span style="padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;background:' + bgBadge + ';color:' + txtBadge + '">' + esc(item.type) + '</span></td>',
-                    '<td><div style="font-weight:600;color:#f8fafc">' + esc(item.name) + '</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:#64748b">' + esc(item.sku) + '</div></td>',
-                    '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:13px;font-weight:700;color:' + qtyColor + '">' + qtySign + item.qty + '</td>',
-                    '<td style="font-size:12px"><span style="color:#cbd5e1">' + esc(item.source) + '</span> <span style="color:#64748b">➔</span> <span style="color:#38bdf8">' + esc(item.dest) + '</span></td>',
-                    '<td style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:#a855f7">' + esc(item.ref) + '</td>',
-                    '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;font-weight:600;color:#f8fafc">' + inr(item.value) + '</td>',
-                  '</tr>'
-                ].join('');
-              }).join(''),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zpid-card">',
+      '<div class="zpid-ph">',
+      '<div><h3>📋 Real-Time Movement Ledger</h3><small>Live audit trail of every stock increase, decrease, transfer, and adjustment</small></div>',
+      '<div style="display:flex;gap:6px">',
+      ['ALL', 'Inbound', 'Outbound', 'Transfer', 'Adjustment'].map(function (typ) {
+        return '<button type="button" class="zpid-cat-chip zpid-mov-chip' + (S.movementFilter === typ ? ' on' : '') + '" data-mov="' + typ + '">' + typ + '</button>';
+      }).join(''),
+      '</div>',
+      '</div>',
+      '<div class="zpid-table-wrap">',
+      '<table class="zpid-table">',
+      '<thead><tr>',
+      '<th>Movement ID</th><th>Timestamp</th><th>Type</th><th>SKU &amp; Product</th>',
+      '<th style="text-align:right">Quantity</th><th>Source ➔ Destination</th>',
+      '<th>Ref Doc #</th><th style="text-align:right">Transaction Value</th>',
+      '</tr></thead>',
+      '<tbody>',
+      filtered.length === 0 ? '<tr><td colspan="8" style="padding:24px;text-align:center;color:#94a3b8">No movement records found</td></tr>' : filtered.map(function (item) {
+        var isPos = item.qty > 0;
+        var qtyColor = isPos ? '#10b981' : '#ef4444';
+        var qtySign = isPos ? '+' : '';
+        var bgBadge = item.badge === 'inbound' ? 'rgba(16,185,129,0.15)' :
+          item.badge === 'outbound' ? 'rgba(239,68,68,0.15)' :
+            item.badge === 'transfer' ? 'rgba(56,189,248,0.15)' :
+              item.badge === 'return' ? 'rgba(168,85,247,0.15)' : 'rgba(245,158,11,0.15)';
+        var txtBadge = item.badge === 'inbound' ? '#10b981' :
+          item.badge === 'outbound' ? '#f87171' :
+            item.badge === 'transfer' ? '#38bdf8' :
+              item.badge === 'return' ? '#c084fc' : '#fbbf24';
+
+        return [
+          '<tr>',
+          '<td style="font-family:\'IBM Plex Mono\',monospace;color:#38bdf8;font-size:11px;font-weight:600">' + esc(item.id) + '</td>',
+          '<td style="color:#94a3b8;font-size:12px">' + esc(item.time) + '</td>',
+          '<td><span style="padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;background:' + bgBadge + ';color:' + txtBadge + '">' + esc(item.type) + '</span></td>',
+          '<td><div style="font-weight:600;color:#f8fafc">' + esc(item.name) + '</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:#64748b">' + esc(item.sku) + '</div></td>',
+          '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:13px;font-weight:700;color:' + qtyColor + '">' + qtySign + item.qty + '</td>',
+          '<td style="font-size:12px"><span style="color:#cbd5e1">' + esc(item.source) + '</span> <span style="color:#64748b">➔</span> <span style="color:#38bdf8">' + esc(item.dest) + '</span></td>',
+          '<td style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:#a855f7">' + esc(item.ref) + '</td>',
+          '<td style="text-align:right;font-family:\'IBM Plex Mono\',monospace;font-weight:600;color:#f8fafc">' + inr(item.value) + '</td>',
+          '</tr>'
+        ].join('');
+      }).join(''),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>'
     ].join('');
   }

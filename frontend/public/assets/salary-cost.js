@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Salary Cost Dashboard
+   Zenve ZIE — Salary Cost Dashboard
    Sidebar Subcategory: Employees & HR > Salary Cost
    ===================================================================== */
 (function () {

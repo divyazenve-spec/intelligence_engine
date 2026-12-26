@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Sales Funnel Dashboard
+   Zenve ZIE — Sales Funnel Dashboard
    Sidebar: Revenue & Sales > Sales Funnel
    Self-contained, no external libraries. Reads live data from /api/v1/data
    ===================================================================== */
@@ -19,11 +19,11 @@
 
   /* Funnel stages derived from sale data */
   var STAGE_DEFS = [
-    { id: 'awareness',   label: 'App Installs',       icon: '📲', color: 0 },
-    { id: 'interest',    label: 'App Opens',           icon: '👁️', color: 1 },
-    { id: 'consider',    label: 'Consult Requests',    icon: '🩺', color: 2 },
-    { id: 'intent',      label: 'Orders Placed',       icon: '🛒', color: 3 },
-    { id: 'purchase',    label: 'Paid Orders',         icon: '✅', color: 4 },
+    { id: 'awareness', label: 'App Installs', icon: '📲', color: 0 },
+    { id: 'interest', label: 'App Opens', icon: '👁️', color: 1 },
+    { id: 'consider', label: 'Consult Requests', icon: '🩺', color: 2 },
+    { id: 'intent', label: 'Orders Placed', icon: '🛒', color: 3 },
+    { id: 'purchase', label: 'Paid Orders', icon: '✅', color: 4 },
   ];
 
   var S = { data: null, period: '30d', open: false };
@@ -42,7 +42,7 @@
   /* ── derive funnel from live data ─────────────────────────────── */
   function buildFunnel(data) {
     var metrics = data.metrics || [];
-    var sales   = data.sales   || [];
+    var sales = data.sales || [];
 
     var now = new Date();
     var days = S.period === '7d' ? 7 : S.period === '14d' ? 14 : S.period === '90d' ? 90 : 30;
@@ -57,13 +57,13 @@
     });
 
     var totalAndroid = filteredMetrics.reduce(function (a, m) { return a + num(m.android_downloads); }, 0);
-    var totalIos     = filteredMetrics.reduce(function (a, m) { return a + num(m.ios_downloads); }, 0);
-    var installs     = totalAndroid + totalIos;
+    var totalIos = filteredMetrics.reduce(function (a, m) { return a + num(m.ios_downloads); }, 0);
+    var installs = totalAndroid + totalIos;
 
-    var opens       = Math.round(installs * 0.68);   // ~68% open rate
-    var consults    = filtered.length + Math.round(filtered.length * 0.28);
-    var placed      = filtered.length;
-    var paid        = filtered.filter(function (s) { return s.status === 'Paid'; }).length;
+    var opens = Math.round(installs * 0.68);   // ~68% open rate
+    var consults = filtered.length + Math.round(filtered.length * 0.28);
+    var placed = filtered.length;
+    var paid = filtered.filter(function (s) { return s.status === 'Paid'; }).length;
 
     var revenue = filtered.filter(function (s) { return s.status === 'Paid'; })
       .reduce(function (a, s) { return a + num(s.amount); }, 0);
@@ -184,7 +184,7 @@
     if (!root) return;
     if (!S.data) { root.innerHTML = '<div class="zp-body"><div class="zp-msg">Loading…</div></div>'; return; }
 
-    var f  = buildFunnel(S.data);
+    var f = buildFunnel(S.data);
     var ch = buildChannels(S.data);
     var cats = buildCategories(S.data);
     var stages = f.stages;
@@ -199,114 +199,114 @@
     root.innerHTML = [
       /* header */
       '<div class="zp-head">',
-        '<div class="zp-head-left">',
-          '<h1 class="zp-title">📊 Sales Funnel</h1>',
-          '<p class="zp-sub">Conversion pipeline — ' + f.period + '-day view · Live data</p>',
-        '</div>',
-        '<div class="zp-head-actions">',
-          '<div class="zp-seg" id="zf-seg">',
-            '<button class="' + (S.period === '7d'  ? 'on' : '') + '" data-p="7d">7D</button>',
-            '<button class="' + (S.period === '14d' ? 'on' : '') + '" data-p="14d">14D</button>',
-            '<button class="' + (S.period === '30d' ? 'on' : '') + '" data-p="30d">30D</button>',
-            '<button class="' + (S.period === '90d' ? 'on' : '') + '" data-p="90d">90D</button>',
-          '</div>',
-        '</div>',
+      '<div class="zp-head-left">',
+      '<h1 class="zp-title">📊 Sales Funnel</h1>',
+      '<p class="zp-sub">Conversion pipeline — ' + f.period + '-day view · Live data</p>',
+      '</div>',
+      '<div class="zp-head-actions">',
+      '<div class="zp-seg" id="zf-seg">',
+      '<button class="' + (S.period === '7d' ? 'on' : '') + '" data-p="7d">7D</button>',
+      '<button class="' + (S.period === '14d' ? 'on' : '') + '" data-p="14d">14D</button>',
+      '<button class="' + (S.period === '30d' ? 'on' : '') + '" data-p="30d">30D</button>',
+      '<button class="' + (S.period === '90d' ? 'on' : '') + '" data-p="90d">90D</button>',
+      '</div>',
+      '</div>',
       '</div>',
 
       /* body */
       '<div class="zp-body">',
 
-        /* KPIs */
-        '<div class="zp-kpis">',
-          kpi('App Installs', stages[0].toLocaleString('en-IN'), stages[f.android] > 0 ? '+' + f.android + ' Android' : '', 'up'),
-          kpi('Total Orders', stages[3].toLocaleString('en-IN'), stages[0] > 0 ? pct(stages[3], stages[0]) + '% of installs' : '', ''),
-          kpi('Paid Orders', stages[4].toLocaleString('en-IN'), pct(stages[4], stages[3]) + '% conversion', 'up'),
-          kpi('End-to-End Conv.', convRate + '%', 'Install → Paid', convRate > 3 ? 'up' : 'down'),
-        '</div>',
+      /* KPIs */
+      '<div class="zp-kpis">',
+      kpi('App Installs', stages[0].toLocaleString('en-IN'), stages[f.android] > 0 ? '+' + f.android + ' Android' : '', 'up'),
+      kpi('Total Orders', stages[3].toLocaleString('en-IN'), stages[0] > 0 ? pct(stages[3], stages[0]) + '% of installs' : '', ''),
+      kpi('Paid Orders', stages[4].toLocaleString('en-IN'), pct(stages[4], stages[3]) + '% conversion', 'up'),
+      kpi('End-to-End Conv.', convRate + '%', 'Install → Paid', convRate > 3 ? 'up' : 'down'),
+      '</div>',
 
-        /* main grid */
-        '<div class="zp-grid zp-g-main">',
+      /* main grid */
+      '<div class="zp-grid zp-g-main">',
 
-          /* funnel chart */
-          '<div class="zp-card zp-panel">',
-            '<div class="zp-ph"><h3>Conversion Funnel</h3></div>',
-            '<div class="zp-chartwrap">' + renderFunnelSVG(stages) + '</div>',
+      /* funnel chart */
+      '<div class="zp-card zp-panel">',
+      '<div class="zp-ph"><h3>Conversion Funnel</h3></div>',
+      '<div class="zp-chartwrap">' + renderFunnelSVG(stages) + '</div>',
+      '</div>',
+
+      /* stage breakdown */
+      '<div class="zp-card zp-panel">',
+      '<div class="zp-ph"><h3>Stage Details</h3></div>',
+      '<div style="display:flex;flex-direction:column;gap:10px;">',
+      stages.map(function (v, i) {
+        var conv = i > 0 && stages[i - 1] > 0 ? pct(v, stages[i - 1]) : '100';
+        return [
+          '<div>',
+          '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">',
+          '<span>' + STAGE_DEFS[i].icon + ' ' + esc(STAGE_DEFS[i].label) + '</span>',
+          '<b style="font-family:IBM Plex Mono,monospace">' + v.toLocaleString('en-IN') + (i > 0 ? ' <span style="color:var(--muted-foreground);font-weight:400">(' + conv + '%)</span>' : '') + '</b>',
           '</div>',
+          '<div class="zp-prog"><div class="zp-prog-fill" style="width:' + (v / top * 100).toFixed(1) + '%;background:' + ['#0ea5e9', '#6366f1', '#8b5cf6', '#ec4899', '#10b981'][i] + '"></div></div>',
+          '</div>'
+        ].join('');
+      }).join(''),
+      '</div>',
 
-          /* stage breakdown */
-          '<div class="zp-card zp-panel">',
-            '<div class="zp-ph"><h3>Stage Details</h3></div>',
-            '<div style="display:flex;flex-direction:column;gap:10px;">',
-            stages.map(function (v, i) {
-              var conv = i > 0 && stages[i-1] > 0 ? pct(v, stages[i-1]) : '100';
-              return [
-                '<div>',
-                  '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">',
-                    '<span>' + STAGE_DEFS[i].icon + ' ' + esc(STAGE_DEFS[i].label) + '</span>',
-                    '<b style="font-family:IBM Plex Mono,monospace">' + v.toLocaleString('en-IN') + (i > 0 ? ' <span style="color:var(--muted-foreground);font-weight:400">(' + conv + '%)</span>' : '') + '</b>',
-                  '</div>',
-                  '<div class="zp-prog"><div class="zp-prog-fill" style="width:' + (v / top * 100).toFixed(1) + '%;background:' + ['#0ea5e9','#6366f1','#8b5cf6','#ec4899','#10b981'][i] + '"></div></div>',
-                '</div>'
-              ].join('');
-            }).join(''),
+      '<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">',
+      '<div class="zp-ph"><h3>Avg Order Value</h3></div>',
+      '<div class="zp-val" style="font-size:22px;">' + inr.format(aov) + '</div>',
+      '<div class="zp-delta up">Per paid transaction</div>',
+      '</div>',
+      '</div>',
+
+      '</div>',
+
+      /* second row */
+      '<div class="zp-grid zp-g2" style="margin-top:12px;">',
+
+      /* channel conversion */
+      '<div class="zp-card zp-panel">',
+      '<div class="zp-ph"><h3>Conversion by Channel</h3><small>Paid orders only</small></div>',
+      '<div style="display:flex;flex-direction:column;gap:8px;">',
+      (ch.length === 0 ? '<div class="zp-msg">No data</div>' :
+        ch.map(function (c, i) {
+          var maxRev = ch[0].revenue || 1;
+          var color = CH_COLORS[c.label] || CAT_COLORS[i % CAT_COLORS.length];
+          return [
+            '<div>',
+            '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">',
+            '<span style="display:flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:' + color + ';display:inline-block;"></span>' + esc(c.label) + '</span>',
+            '<b style="font-family:IBM Plex Mono,monospace">' + inrShort(c.revenue) + ' <span style="color:var(--muted-foreground);font-weight:400">(' + c.count + ' orders)</span></b>',
             '</div>',
+            '<div class="zp-prog"><div class="zp-prog-fill" style="width:' + (c.revenue / maxRev * 100).toFixed(1) + '%;background:' + color + '"></div></div>',
+            '</div>'
+          ].join('');
+        }).join('')
+      ),
+      '</div>',
+      '</div>',
 
-            '<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">',
-              '<div class="zp-ph"><h3>Avg Order Value</h3></div>',
-              '<div class="zp-val" style="font-size:22px;">' + inr.format(aov) + '</div>',
-              '<div class="zp-delta up">Per paid transaction</div>',
+      /* top categories */
+      '<div class="zp-card zp-panel">',
+      '<div class="zp-ph"><h3>Top Service Categories</h3><small>Revenue contribution</small></div>',
+      '<div style="display:flex;flex-direction:column;gap:8px;">',
+      (cats.length === 0 ? '<div class="zp-msg">No data</div>' :
+        cats.map(function (c, i) {
+          var color = CAT_COLORS[i % CAT_COLORS.length];
+          return [
+            '<div>',
+            '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">',
+            '<span style="display:flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:' + color + ';display:inline-block;"></span>' + esc(c.label) + '</span>',
+            '<b style="font-family:IBM Plex Mono,monospace">' + c.pct + '%</b>',
             '</div>',
-          '</div>',
+            '<div class="zp-prog"><div class="zp-prog-fill" style="width:' + c.pct + '%;background:' + color + '"></div></div>',
+            '</div>'
+          ].join('');
+        }).join('')
+      ),
+      '</div>',
+      '</div>',
 
-        '</div>',
-
-        /* second row */
-        '<div class="zp-grid zp-g2" style="margin-top:12px;">',
-
-          /* channel conversion */
-          '<div class="zp-card zp-panel">',
-            '<div class="zp-ph"><h3>Conversion by Channel</h3><small>Paid orders only</small></div>',
-            '<div style="display:flex;flex-direction:column;gap:8px;">',
-            (ch.length === 0 ? '<div class="zp-msg">No data</div>' :
-              ch.map(function (c, i) {
-                var maxRev = ch[0].revenue || 1;
-                var color = CH_COLORS[c.label] || CAT_COLORS[i % CAT_COLORS.length];
-                return [
-                  '<div>',
-                    '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">',
-                      '<span style="display:flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:' + color + ';display:inline-block;"></span>' + esc(c.label) + '</span>',
-                      '<b style="font-family:IBM Plex Mono,monospace">' + inrShort(c.revenue) + ' <span style="color:var(--muted-foreground);font-weight:400">(' + c.count + ' orders)</span></b>',
-                    '</div>',
-                    '<div class="zp-prog"><div class="zp-prog-fill" style="width:' + (c.revenue / maxRev * 100).toFixed(1) + '%;background:' + color + '"></div></div>',
-                  '</div>'
-                ].join('');
-              }).join('')
-            ),
-            '</div>',
-          '</div>',
-
-          /* top categories */
-          '<div class="zp-card zp-panel">',
-            '<div class="zp-ph"><h3>Top Service Categories</h3><small>Revenue contribution</small></div>',
-            '<div style="display:flex;flex-direction:column;gap:8px;">',
-            (cats.length === 0 ? '<div class="zp-msg">No data</div>' :
-              cats.map(function (c, i) {
-                var color = CAT_COLORS[i % CAT_COLORS.length];
-                return [
-                  '<div>',
-                    '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">',
-                      '<span style="display:flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:' + color + ';display:inline-block;"></span>' + esc(c.label) + '</span>',
-                      '<b style="font-family:IBM Plex Mono,monospace">' + c.pct + '%</b>',
-                    '</div>',
-                    '<div class="zp-prog"><div class="zp-prog-fill" style="width:' + c.pct + '%;background:' + color + '"></div></div>',
-                  '</div>'
-                ].join('');
-              }).join('')
-            ),
-            '</div>',
-          '</div>',
-
-        '</div>',
+      '</div>',
 
       '</div>'
     ].join('');

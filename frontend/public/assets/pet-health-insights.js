@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Pet Health Insights Subcategory
+   Zenve ZIE — Pet Health Insights Subcategory
    Sidebar: Pets 360° > Pet Health Insights
    ===================================================================== */
 (function () {

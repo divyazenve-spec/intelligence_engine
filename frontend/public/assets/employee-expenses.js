@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Employee Expenses Dashboard
+   Zenve ZIE — Employee Expenses Dashboard
    Sidebar Subcategory: Employees & HR > Employee Expenses
    ===================================================================== */
 (function () {

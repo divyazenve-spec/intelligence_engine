@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Pets 360° Executive Control Center
+   Zenve ZIE — Pets 360° Executive Control Center
    Sidebar: Pets 360° Suite (9 Subcategories)
    Pure Light Executive Design System
    ===================================================================== */
@@ -497,20 +497,20 @@
       '      </thead>',
       '      <tbody>',
       (list.length === 0 ? '<tr><td colspan="9" style="text-align:center;padding:36px 16px;color:#94a3b8;">No purchase history records found</td></tr>' :
-      list.map(function (p) {
-        var stCls = (p.status === 'Delivered' || p.status === 'Fulfilled') ? 'zpet-pill-green' : 'zpet-pill-blue';
-        return '<tr>' +
-          '  <td style="font-family:monospace;color:#2563eb;font-weight:700;">' + p.id + '</td>' +
-          '  <td>' + p.date + '</td>' +
-          '  <td><b>' + p.pet + '</b></td>' +
-          '  <td><b>' + p.item + '</b></td>' +
-          '  <td style="color:#64748b;">' + p.category + '</td>' +
-          '  <td style="color:#2563eb;font-weight:600;">' + p.channel + '</td>' +
-          '  <td>' + p.parent + '</td>' +
-          '  <td style="font-family:monospace;font-weight:700;">' + p.amount + '</td>' +
-          '  <td><span class="zpet-pill-badge ' + stCls + '">' + p.status + '</span></td>' +
-          '</tr>';
-      }).join('')),
+        list.map(function (p) {
+          var stCls = (p.status === 'Delivered' || p.status === 'Fulfilled') ? 'zpet-pill-green' : 'zpet-pill-blue';
+          return '<tr>' +
+            '  <td style="font-family:monospace;color:#2563eb;font-weight:700;">' + p.id + '</td>' +
+            '  <td>' + p.date + '</td>' +
+            '  <td><b>' + p.pet + '</b></td>' +
+            '  <td><b>' + p.item + '</b></td>' +
+            '  <td style="color:#64748b;">' + p.category + '</td>' +
+            '  <td style="color:#2563eb;font-weight:600;">' + p.channel + '</td>' +
+            '  <td>' + p.parent + '</td>' +
+            '  <td style="font-family:monospace;font-weight:700;">' + p.amount + '</td>' +
+            '  <td><span class="zpet-pill-badge ' + stCls + '">' + p.status + '</span></td>' +
+            '</tr>';
+        }).join('')),
       '      </tbody>',
       '    </table>',
       '  </div>',
@@ -635,18 +635,18 @@
       '      <thead><tr><th>Breed & Species</th><th>Census Count</th><th>Share %</th><th>Avg Age</th><th>Vaccine %</th><th>Microchipped %</th><th>Predisposed Risk Tier</th></tr></thead>',
       '      <tbody>',
       (filteredBreeds.length === 0 ? '<tr><td colspan="7" style="text-align:center;padding:36px 16px;color:#94a3b8;">No breed records found</td></tr>' :
-      filteredBreeds.map(function (b) {
-        var rCls = b.riskTier.includes('High') ? 'zpet-pill-red' : b.riskTier.includes('Mod') ? 'zpet-pill-yellow' : 'zpet-pill-green';
-        return '<tr>' +
-          '  <td><b>' + b.breed + '</b> <span style="font-size:11px;color:#64748b;">(' + b.species + ')</span></td>' +
-          '  <td style="font-weight:700;">' + b.count + '</td>' +
-          '  <td><b>' + b.pct + '%</b></td>' +
-          '  <td>' + b.avgAge + '</td>' +
-          '  <td style="color:#059669;font-weight:700;">' + b.vaxRate + '</td>' +
-          '  <td style="color:#2563eb;font-weight:700;">' + b.microchipRate + '</td>' +
-          '  <td><span class="zpet-pill-badge ' + rCls + '">' + b.riskTier + '</span></td>' +
-          '</tr>';
-      }).join('')),
+        filteredBreeds.map(function (b) {
+          var rCls = b.riskTier.includes('High') ? 'zpet-pill-red' : b.riskTier.includes('Mod') ? 'zpet-pill-yellow' : 'zpet-pill-green';
+          return '<tr>' +
+            '  <td><b>' + b.breed + '</b> <span style="font-size:11px;color:#64748b;">(' + b.species + ')</span></td>' +
+            '  <td style="font-weight:700;">' + b.count + '</td>' +
+            '  <td><b>' + b.pct + '%</b></td>' +
+            '  <td>' + b.avgAge + '</td>' +
+            '  <td style="color:#059669;font-weight:700;">' + b.vaxRate + '</td>' +
+            '  <td style="color:#2563eb;font-weight:700;">' + b.microchipRate + '</td>' +
+            '  <td><span class="zpet-pill-badge ' + rCls + '">' + b.riskTier + '</span></td>' +
+            '</tr>';
+        }).join('')),
       '      </tbody>',
       '    </table>',
       '  </div>',
@@ -660,16 +660,16 @@
       '      <thead><tr><th>Regional Clinic Hub</th><th>Enrolled Cohort</th><th>National Share</th><th>Avg Visits / Pet / Yr</th><th>Vaccine Adherence</th><th>Care+ Plan Adoption</th></tr></thead>',
       '      <tbody>',
       (REGIONAL_HUBS.length === 0 ? '<tr><td colspan="6" style="text-align:center;padding:36px 16px;color:#94a3b8;">No regional clinic hub records found</td></tr>' :
-      REGIONAL_HUBS.map(function (rh) {
-        return '<tr>' +
-          '  <td><b>' + rh.city + '</b></td>' +
-          '  <td style="color:#2563eb;font-weight:700;">' + rh.pets + '</td>' +
-          '  <td>' + rh.share + '</td>' +
-          '  <td>' + rh.visits + '</td>' +
-          '  <td style="color:#059669;font-weight:700;">' + rh.vaxRate + '</td>' +
-          '  <td><span class="zpet-pill-badge zpet-pill-blue">' + rh.plan + '</span></td>' +
-          '</tr>';
-      }).join('')),
+        REGIONAL_HUBS.map(function (rh) {
+          return '<tr>' +
+            '  <td><b>' + rh.city + '</b></td>' +
+            '  <td style="color:#2563eb;font-weight:700;">' + rh.pets + '</td>' +
+            '  <td>' + rh.share + '</td>' +
+            '  <td>' + rh.visits + '</td>' +
+            '  <td style="color:#059669;font-weight:700;">' + rh.vaxRate + '</td>' +
+            '  <td><span class="zpet-pill-badge zpet-pill-blue">' + rh.plan + '</span></td>' +
+            '</tr>';
+        }).join('')),
       '      </tbody>',
       '    </table>',
       '  </div>',
@@ -768,7 +768,7 @@
   }
 
   function triggerInsightById(id, type) {
-    var ins = INSIGHTS.find(function(item) { return item.id === id; });
+    var ins = INSIGHTS.find(function (item) { return item.id === id; });
     if (!ins) return;
     var label = (type === 'primary') ? ins.actionLabel : 'Export Patient Cohort EHRs';
     triggerInsightAction(ins.title, label);
@@ -780,10 +780,10 @@
     toast.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:999999;background:#0f172a;color:#ffffff;padding:14px 22px;border-radius:8px;font-size:13px;font-weight:600;box-shadow:0 10px 25px rgba(0,0,0,0.25);display:flex;align-items:center;gap:10px;border-left:4px solid #2563eb;animation:fadeIn 0.2s ease;';
     toast.innerHTML = '<span>⚡</span><span><b>Action Executed:</b> ' + actionLabel + ' for <em>' + title + '</em></span>';
     document.body.appendChild(toast);
-    setTimeout(function() {
+    setTimeout(function () {
       toast.style.transition = 'opacity 0.4s ease';
       toast.style.opacity = '0';
-      setTimeout(function() { toast.remove(); }, 400);
+      setTimeout(function () { toast.remove(); }, 400);
     }, 3500);
   }
 
@@ -1118,7 +1118,7 @@
         }
         if (S.open) renderTab();
       })
-      .catch(function () {});
+      .catch(function () { });
   }
 
   /* ── Export Global API ────────────────────────────────────────────── */

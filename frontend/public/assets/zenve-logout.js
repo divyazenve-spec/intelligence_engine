@@ -1,5 +1,5 @@
 /**
- * Zenve BI — Logout Button
+ * Zenve ZIE — Logout Button
  * Clears local session token and redirects to /login.html.
  */
 (function () {
@@ -12,7 +12,7 @@
       window.location.replace('/login.html');
       return;
     }
-  } catch (_) {}
+  } catch (_) { }
 
   function mountLogoutButton() {
     if (document.getElementById('zenve-logout-btn')) return;
@@ -20,7 +20,7 @@
     var btn = document.createElement('button');
     btn.id = 'zenve-logout-btn';
     btn.type = 'button';
-    btn.title = 'Sign out of Zenve BI';
+    btn.title = 'Sign out of Zenve ZIE';
     btn.innerHTML =
       '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">' +
       '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>' +
@@ -67,7 +67,7 @@
       try {
         localStorage.removeItem('zenve_token');
         sessionStorage.removeItem('zenve_token');
-      } catch (_) {}
+      } catch (_) { }
       window.location.href = '/login.html';
     });
 

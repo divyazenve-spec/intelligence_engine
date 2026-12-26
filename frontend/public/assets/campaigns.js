@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Campaigns Subcategory
+   Zenve ZIE — Campaigns Subcategory
    Sidebar: Marketing > Campaigns
    ===================================================================== */
 (function () {

@@ -1,9 +1,9 @@
 @echo off
-title Zenve BI - Full Platform Startup
+title Zenve ZIE - Full Platform Startup
 color 0A
 echo.
 echo  ====================================================
-echo    ZENVE BI PLATFORM - Starting All Services
+echo    Zenve ZIE PLATFORM - Starting All Services
 echo  ====================================================
 echo.
 echo  [1/2] Starting Backend (FastAPI) on port 8000...

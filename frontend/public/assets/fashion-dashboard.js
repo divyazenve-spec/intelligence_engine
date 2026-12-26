@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Zenve Fashion & Haute Couture Executive Control Center
+   Zenve ZIE — Zenve Fashion & Haute Couture Executive Control Center
    Suite (10 Subdomains):
      1. Fashion Dashboard      (#fashion-dashboard / #zenve-fashion)
      2. Fashion Products       (#fashion-products)
@@ -25,16 +25,16 @@
 
   /* ── 10 Subdomains Configuration ─────────────────────────────────── */
   var TABS = [
-    { id: 'dashboard',     label: 'Fashion Dashboard',     icon: '🎀', hash: '#fashion-dashboard',     badge: '',    title: 'Zenve Pet Haute Couture & Lifestyle Command Center', sub: 'Bespoke luxury pet apparel, flagship showroom footfalls, online drops, and premium lifestyle unit economics' },
-    { id: 'products',      label: 'Fashion Products',      icon: '👗', hash: '#fashion-products',      badge: '',     title: 'Haute Couture Product Line & Sizing Master', sub: 'Bespoke pet apparel catalog, fabric specifications, ergonomic sizing matrices, and retail inventory valuation' },
-    { id: 'orders',        label: 'Fashion Orders',        icon: '🛍️', hash: '#fashion-orders',        badge: '',     title: 'Fashion Orders & Tailoring Pipeline', sub: 'Bespoke atelier tailoring queues, showroom styling orders, online drops, and custom monogram fulfillment' },
-    { id: 'customers',     label: 'Fashion Customers',     icon: '💎', hash: '#fashion-customers',     badge: '',      title: 'Haute Couture Clientele & Pet Sizing Profiles', sub: 'Exclusive pet fashion client directory, precision ergonomic sizing records, lifetime value, and styling consultation history' },
-    { id: 'inventory',     label: 'Fashion Inventory',     icon: '📦', hash: '#fashion-inventory',     badge: '',  title: 'Fashion Stock Allocation & Sizing Matrix', sub: 'Finished pet garments distribution across sizing grids (XS to XXL), raw atelier materials, and showroom stock cover' },
-    { id: 'showrooms',     label: 'Fashion Showrooms',     icon: '🛍️', hash: '#fashion-showrooms',     badge: '',    title: 'Flagship Pet Couture Showrooms & Experience Centers', sub: 'Physical boutique performance, in-store trial room conversions, pet footfall, and retail revenue per square foot' },
-    { id: 'online-sales',  label: 'Online Fashion Sales',  icon: '📱', hash: '#online-fashion-sales',  badge: '', title: 'Online Fashion E-Commerce & Digital Drops', sub: 'Mobile app luxury storefront, limited-edition drop sell-through, digital 3D sizing guide, and social commerce' },
-    { id: 'revenue',       label: 'Fashion Revenue',       icon: '💵', hash: '#fashion-revenue',       badge: '',     title: 'Fashion Revenue Streams & Financial Trajectory', sub: 'Financial performance across apparel lines, seasonal holiday surges, geographic luxury hubs, and channel distribution' },
-    { id: 'profitability', label: 'Fashion Profitability', icon: '💎', hash: '#fashion-profitability', badge: '',   title: 'Fashion Margins, COGS & Contribution Profitability', sub: 'Bespoke pet apparel unit economics, artisan atelier labor costs, channel contribution margins, and markdown protection' },
-    { id: 'collections',   label: 'Fashion Collections',   icon: '✨', hash: '#fashion-collections',   badge: '',   title: 'Haute Couture Collections & Designer Runway Drops', sub: 'Limited-edition seasonal capsule launches, sell-through velocity, fabric sourcing lead times, and designer portfolios' }
+    { id: 'dashboard', label: 'Fashion Dashboard', icon: '🎀', hash: '#fashion-dashboard', badge: '', title: 'Zenve Pet Haute Couture & Lifestyle Command Center', sub: 'Bespoke luxury pet apparel, flagship showroom footfalls, online drops, and premium lifestyle unit economics' },
+    { id: 'products', label: 'Fashion Products', icon: '👗', hash: '#fashion-products', badge: '', title: 'Haute Couture Product Line & Sizing Master', sub: 'Bespoke pet apparel catalog, fabric specifications, ergonomic sizing matrices, and retail inventory valuation' },
+    { id: 'orders', label: 'Fashion Orders', icon: '🛍️', hash: '#fashion-orders', badge: '', title: 'Fashion Orders & Tailoring Pipeline', sub: 'Bespoke atelier tailoring queues, showroom styling orders, online drops, and custom monogram fulfillment' },
+    { id: 'customers', label: 'Fashion Customers', icon: '💎', hash: '#fashion-customers', badge: '', title: 'Haute Couture Clientele & Pet Sizing Profiles', sub: 'Exclusive pet fashion client directory, precision ergonomic sizing records, lifetime value, and styling consultation history' },
+    { id: 'inventory', label: 'Fashion Inventory', icon: '📦', hash: '#fashion-inventory', badge: '', title: 'Fashion Stock Allocation & Sizing Matrix', sub: 'Finished pet garments distribution across sizing grids (XS to XXL), raw atelier materials, and showroom stock cover' },
+    { id: 'showrooms', label: 'Fashion Showrooms', icon: '🛍️', hash: '#fashion-showrooms', badge: '', title: 'Flagship Pet Couture Showrooms & Experience Centers', sub: 'Physical boutique performance, in-store trial room conversions, pet footfall, and retail revenue per square foot' },
+    { id: 'online-sales', label: 'Online Fashion Sales', icon: '📱', hash: '#online-fashion-sales', badge: '', title: 'Online Fashion E-Commerce & Digital Drops', sub: 'Mobile app luxury storefront, limited-edition drop sell-through, digital 3D sizing guide, and social commerce' },
+    { id: 'revenue', label: 'Fashion Revenue', icon: '💵', hash: '#fashion-revenue', badge: '', title: 'Fashion Revenue Streams & Financial Trajectory', sub: 'Financial performance across apparel lines, seasonal holiday surges, geographic luxury hubs, and channel distribution' },
+    { id: 'profitability', label: 'Fashion Profitability', icon: '💎', hash: '#fashion-profitability', badge: '', title: 'Fashion Margins, COGS & Contribution Profitability', sub: 'Bespoke pet apparel unit economics, artisan atelier labor costs, channel contribution margins, and markdown protection' },
+    { id: 'collections', label: 'Fashion Collections', icon: '✨', hash: '#fashion-collections', badge: '', title: 'Haute Couture Collections & Designer Runway Drops', sub: 'Limited-edition seasonal capsule launches, sell-through velocity, fabric sourcing lead times, and designer portfolios' }
   ];
 
   /* ── Master Datasets ─────────────────────────────────────────────── */
@@ -100,15 +100,15 @@
   function kpiHtml(label, val, delta, trend, subtext, icon) {
     return [
       '<div class="zfsh-kpi">',
-        '<div class="zfsh-kpi-top">',
-          '<span class="zfsh-kpi-label">' + esc(label) + '</span>',
-          '<span class="zfsh-kpi-icon">' + esc(icon || '🎀') + '</span>',
-        '</div>',
-        '<div class="zfsh-kpi-val">' + esc(val) + '</div>',
-        '<div class="zfsh-kpi-bottom">',
-          '<span class="zfsh-delta ' + (trend === 'up' ? 'up' : trend === 'down' ? 'down' : 'warn') + '">' + (trend === 'up' ? '↑ ' : trend === 'down' ? '↓ ' : '• ') + esc(delta) + '</span>',
-          '<span class="zfsh-subtext">' + esc(subtext) + '</span>',
-        '</div>',
+      '<div class="zfsh-kpi-top">',
+      '<span class="zfsh-kpi-label">' + esc(label) + '</span>',
+      '<span class="zfsh-kpi-icon">' + esc(icon || '🎀') + '</span>',
+      '</div>',
+      '<div class="zfsh-kpi-val">' + esc(val) + '</div>',
+      '<div class="zfsh-kpi-bottom">',
+      '<span class="zfsh-delta ' + (trend === 'up' ? 'up' : trend === 'down' ? 'down' : 'warn') + '">' + (trend === 'up' ? '↑ ' : trend === 'down' ? '↓ ' : '• ') + esc(delta) + '</span>',
+      '<span class="zfsh-subtext">' + esc(subtext) + '</span>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -117,67 +117,67 @@
   function renderDashboard() {
     return [
       '<div class="zfsh-kpi-grid">',
-        kpiHtml('Fashion Gross Revenue (MTD)', '₹0', '0.0%', 'neutral', 'No active records', '🎀'),
-        kpiHtml('Apparel Units Sold', '0', '0.0%', 'neutral', 'No active records', '👗'),
-        kpiHtml('Blended Gross Margin', '0', '0.0%', 'neutral', 'No active records', '💎'),
-        kpiHtml('Flagship Showroom Footfall', '0', '0.0%', 'neutral', 'No active records', '🛍️'),
-        kpiHtml('Bespoke Atelier Orders', '0', '0.0%', 'neutral', 'No active records', '✂️'),
-        kpiHtml('Return & Exchange Rate', '0', '0.0%', 'neutral', 'No active records', '📐'),
+      kpiHtml('Fashion Gross Revenue (MTD)', '₹0', '0.0%', 'neutral', 'No active records', '🎀'),
+      kpiHtml('Apparel Units Sold', '0', '0.0%', 'neutral', 'No active records', '👗'),
+      kpiHtml('Blended Gross Margin', '0', '0.0%', 'neutral', 'No active records', '💎'),
+      kpiHtml('Flagship Showroom Footfall', '0', '0.0%', 'neutral', 'No active records', '🛍️'),
+      kpiHtml('Bespoke Atelier Orders', '0', '0.0%', 'neutral', 'No active records', '✂️'),
+      kpiHtml('Return & Exchange Rate', '0', '0.0%', 'neutral', 'No active records', '📐'),
       '</div>',
 
       '<div class="zfsh-grid-2">',
-        '<div class="zfsh-card">',
-          '<div class="zfsh-card-head">',
-            '<div>',
-              '<h3 class="zfsh-card-title">👗 Best-Selling Pet Couture Lines</h3>',
-              '<p class="zfsh-card-sub">Top apparel velocity across Italian leather, rainwear, and cashmere knits</p>',
-            '</div>',
-            '<button class="zfsh-btn primary" onclick="ZenveFashionDashboard.showAddStyleModal()">+ Add Style</button>',
-          '</div>',
-          '<div class="zfsh-table-wrap">',
-            '<table class="zfsh-table">',
-              '<thead><tr><th>SKU</th><th>Product Name</th><th>Category</th><th>Retail Price</th><th>Stock</th><th>Margin</th><th>Status</th></tr></thead>',
-              '<tbody>',
-                (PRODUCTS.length ? PRODUCTS.slice(0, 5).map(function (p) {
-                  return '<tr>' +
-                    '<td style="font-family:monospace;color:#f472b6;font-size:11px;">' + esc(p.sku) + '</td>' +
-                    '<td style="font-weight:600;color:var(--foreground,#0f172a);">' + esc(p.name) + '</td>' +
-                    '<td style="color:var(--muted-foreground,#64748b);">' + esc(p.cat) + '</td>' +
-                    '<td style="font-family:monospace;font-weight:700;color:#34d399;">' + esc(p.price) + '</td>' +
-                    '<td style="color:var(--foreground,#334155);">' + esc(p.stock) + '</td>' +
-                    '<td style="font-weight:700;color:#a78bfa;">' + esc(p.margin) + '</td>' +
-                    '<td><span class="zfsh-tag green">' + esc(p.status) + '</span></td>' +
-                  '</tr>';
-                }).join('') : '<tr><td colspan="7" style="text-align:center;padding:24px;color:#94a3b8;">No best-selling couture records found</td></tr>'),
-              '</tbody>',
-            '</table>',
-          '</div>',
-        '</div>',
+      '<div class="zfsh-card">',
+      '<div class="zfsh-card-head">',
+      '<div>',
+      '<h3 class="zfsh-card-title">👗 Best-Selling Pet Couture Lines</h3>',
+      '<p class="zfsh-card-sub">Top apparel velocity across Italian leather, rainwear, and cashmere knits</p>',
+      '</div>',
+      '<button class="zfsh-btn primary" onclick="ZenveFashionDashboard.showAddStyleModal()">+ Add Style</button>',
+      '</div>',
+      '<div class="zfsh-table-wrap">',
+      '<table class="zfsh-table">',
+      '<thead><tr><th>SKU</th><th>Product Name</th><th>Category</th><th>Retail Price</th><th>Stock</th><th>Margin</th><th>Status</th></tr></thead>',
+      '<tbody>',
+      (PRODUCTS.length ? PRODUCTS.slice(0, 5).map(function (p) {
+        return '<tr>' +
+          '<td style="font-family:monospace;color:#f472b6;font-size:11px;">' + esc(p.sku) + '</td>' +
+          '<td style="font-weight:600;color:var(--foreground,#0f172a);">' + esc(p.name) + '</td>' +
+          '<td style="color:var(--muted-foreground,#64748b);">' + esc(p.cat) + '</td>' +
+          '<td style="font-family:monospace;font-weight:700;color:#34d399;">' + esc(p.price) + '</td>' +
+          '<td style="color:var(--foreground,#334155);">' + esc(p.stock) + '</td>' +
+          '<td style="font-weight:700;color:#a78bfa;">' + esc(p.margin) + '</td>' +
+          '<td><span class="zfsh-tag green">' + esc(p.status) + '</span></td>' +
+          '</tr>';
+      }).join('') : '<tr><td colspan="7" style="text-align:center;padding:24px;color:#94a3b8;">No best-selling couture records found</td></tr>'),
+      '</tbody>',
+      '</table>',
+      '</div>',
+      '</div>',
 
-        '<div class="zfsh-card">',
-          '<div class="zfsh-card-head">',
-            '<div>',
-              '<h3 class="zfsh-card-title">🛍️ Flagship Boutique Experience Metrics</h3>',
-              '<p class="zfsh-card-sub">Footfall, trial room conversions, and average order value</p>',
-            '</div>',
-            '<button class="zfsh-btn" onclick="ZenveFashionDashboard.switchTab(\'showrooms\')">All Boutiques</button>',
-          '</div>',
-          '<div style="display:grid;gap:12px;">',
-            (SHOWROOMS.length ? SHOWROOMS.map(function (s) {
-              return '<div style="background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px;">' +
-                '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
-                  '<strong style="font-size:13px;color:var(--foreground,#0f172a);">' + esc(s.name) + '</strong>' +
-                  '<span style="padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;background:rgba(251,191,36,0.15);color:#fbbf24;">' + esc(s.rating) + '</span>' +
-                '</div>' +
-                '<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:6px;font-size:11px;">' +
-                  '<div><span style="color:#64748b;">Footfall:</span> <strong style="color:var(--foreground,#334155);">' + esc(s.footfall) + '</strong></div>' +
-                  '<div><span style="color:#64748b;">Sales:</span> <strong style="color:#34d399;font-family:monospace;">' + esc(s.sales) + '</strong></div>' +
-                  '<div><span style="color:#64748b;">Conversion:</span> <strong style="color:#38bdf8;">' + esc(s.conversion) + '</strong></div>' +
-                '</div>' +
-              '</div>';
-            }).join('') : '<div style="padding:20px;text-align:center;color:#94a3b8;font-size:12px;">No boutique experience records found</div>'),
-          '</div>',
-        '</div>',
+      '<div class="zfsh-card">',
+      '<div class="zfsh-card-head">',
+      '<div>',
+      '<h3 class="zfsh-card-title">🛍️ Flagship Boutique Experience Metrics</h3>',
+      '<p class="zfsh-card-sub">Footfall, trial room conversions, and average order value</p>',
+      '</div>',
+      '<button class="zfsh-btn" onclick="ZenveFashionDashboard.switchTab(\'showrooms\')">All Boutiques</button>',
+      '</div>',
+      '<div style="display:grid;gap:12px;">',
+      (SHOWROOMS.length ? SHOWROOMS.map(function (s) {
+        return '<div style="background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
+          '<strong style="font-size:13px;color:var(--foreground,#0f172a);">' + esc(s.name) + '</strong>' +
+          '<span style="padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;background:rgba(251,191,36,0.15);color:#fbbf24;">' + esc(s.rating) + '</span>' +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:6px;font-size:11px;">' +
+          '<div><span style="color:#64748b;">Footfall:</span> <strong style="color:var(--foreground,#334155);">' + esc(s.footfall) + '</strong></div>' +
+          '<div><span style="color:#64748b;">Sales:</span> <strong style="color:#34d399;font-family:monospace;">' + esc(s.sales) + '</strong></div>' +
+          '<div><span style="color:#64748b;">Conversion:</span> <strong style="color:#38bdf8;">' + esc(s.conversion) + '</strong></div>' +
+          '</div>' +
+          '</div>';
+      }).join('') : '<div style="padding:20px;text-align:center;color:#94a3b8;font-size:12px;">No boutique experience records found</div>'),
+      '</div>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -185,44 +185,44 @@
   function renderProducts() {
     return [
       '<div class="zfsh-kpi-grid">',
-        kpiHtml('Active Fashion SKUs', '0', '0.0%', 'neutral', 'No active records', '👗'),
-        kpiHtml('Avg. Retail Price (ASP)', '₹0', '0.0%', 'neutral', 'No active records', '🏷️'),
-        kpiHtml('Average Product Margin', '0', '0.0%', 'neutral', 'No active records', '💎'),
-        kpiHtml('Eco-Certified Fabrics', '0%', '0.0%', 'neutral', 'No active records', '🌱'),
-        kpiHtml('Low Stock Styles', '0', '0.0%', 'neutral', 'No active records', '⚠️'),
-        kpiHtml('Custom Atelier Queue', '0', '0.0%', 'neutral', 'No active records', '✂️'),
+      kpiHtml('Active Fashion SKUs', '0', '0.0%', 'neutral', 'No active records', '👗'),
+      kpiHtml('Avg. Retail Price (ASP)', '₹0', '0.0%', 'neutral', 'No active records', '🏷️'),
+      kpiHtml('Average Product Margin', '0', '0.0%', 'neutral', 'No active records', '💎'),
+      kpiHtml('Eco-Certified Fabrics', '0%', '0.0%', 'neutral', 'No active records', '🌱'),
+      kpiHtml('Low Stock Styles', '0', '0.0%', 'neutral', 'No active records', '⚠️'),
+      kpiHtml('Custom Atelier Queue', '0', '0.0%', 'neutral', 'No active records', '✂️'),
       '</div>',
 
       '<div class="zfsh-card">',
-        '<div class="zfsh-card-head">',
-          '<div>',
-            '<h3 class="zfsh-card-title">👗 Pet Fashion Master Catalog</h3>',
-            '<p class="zfsh-card-sub">Fabrics, ergonomic cut specifications, and production unit economics</p>',
-          '</div>',
-          '<button class="zfsh-btn primary" onclick="ZenveFashionDashboard.showAddStyleModal()">+ Add New Style</button>',
-        '</div>',
+      '<div class="zfsh-card-head">',
+      '<div>',
+      '<h3 class="zfsh-card-title">👗 Pet Fashion Master Catalog</h3>',
+      '<p class="zfsh-card-sub">Fabrics, ergonomic cut specifications, and production unit economics</p>',
+      '</div>',
+      '<button class="zfsh-btn primary" onclick="ZenveFashionDashboard.showAddStyleModal()">+ Add New Style</button>',
+      '</div>',
 
-        '<div class="zfsh-table-wrap">',
-          '<table class="zfsh-table">',
-            '<thead><tr><th>SKU</th><th>Product Name</th><th>Category</th><th>Target Pet</th><th>Sizes</th><th>Price</th><th>Cost</th><th>Stock</th><th>Margin</th><th>Status</th></tr></thead>',
-            '<tbody>',
-              (PRODUCTS.length ? PRODUCTS.map(function (p) {
-                return '<tr>' +
-                  '<td style="font-family:monospace;color:#f472b6;font-size:11px;">' + esc(p.sku) + '</td>' +
-                  '<td style="font-weight:600;color:var(--foreground,#0f172a);">' + esc(p.name) + '</td>' +
-                  '<td style="color:var(--muted-foreground,#64748b);">' + esc(p.cat) + '</td>' +
-                  '<td style="color:var(--foreground,#334155);">' + esc(p.petType) + '</td>' +
-                  '<td style="color:#a78bfa;">' + esc(p.sizes) + '</td>' +
-                  '<td style="font-family:monospace;font-weight:700;color:#34d399;">' + esc(p.price) + '</td>' +
-                  '<td style="color:#64748b;">' + esc(p.cost) + '</td>' +
-                  '<td style="color:var(--foreground,#0f172a);font-weight:600;">' + esc(p.stock) + '</td>' +
-                  '<td style="font-weight:700;color:#a78bfa;">' + esc(p.margin) + '</td>' +
-                  '<td><span class="zfsh-tag ' + (p.status === 'In Stock' ? 'green' : 'amber') + '">' + esc(p.status) + '</span></td>' +
-                '</tr>';
-              }).join('') : '<tr><td colspan="10" style="text-align:center;padding:24px;color:#94a3b8;">No fashion product records found</td></tr>'),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zfsh-table-wrap">',
+      '<table class="zfsh-table">',
+      '<thead><tr><th>SKU</th><th>Product Name</th><th>Category</th><th>Target Pet</th><th>Sizes</th><th>Price</th><th>Cost</th><th>Stock</th><th>Margin</th><th>Status</th></tr></thead>',
+      '<tbody>',
+      (PRODUCTS.length ? PRODUCTS.map(function (p) {
+        return '<tr>' +
+          '<td style="font-family:monospace;color:#f472b6;font-size:11px;">' + esc(p.sku) + '</td>' +
+          '<td style="font-weight:600;color:var(--foreground,#0f172a);">' + esc(p.name) + '</td>' +
+          '<td style="color:var(--muted-foreground,#64748b);">' + esc(p.cat) + '</td>' +
+          '<td style="color:var(--foreground,#334155);">' + esc(p.petType) + '</td>' +
+          '<td style="color:#a78bfa;">' + esc(p.sizes) + '</td>' +
+          '<td style="font-family:monospace;font-weight:700;color:#34d399;">' + esc(p.price) + '</td>' +
+          '<td style="color:#64748b;">' + esc(p.cost) + '</td>' +
+          '<td style="color:var(--foreground,#0f172a);font-weight:600;">' + esc(p.stock) + '</td>' +
+          '<td style="font-weight:700;color:#a78bfa;">' + esc(p.margin) + '</td>' +
+          '<td><span class="zfsh-tag ' + (p.status === 'In Stock' ? 'green' : 'amber') + '">' + esc(p.status) + '</span></td>' +
+          '</tr>';
+      }).join('') : '<tr><td colspan="10" style="text-align:center;padding:24px;color:#94a3b8;">No fashion product records found</td></tr>'),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -230,43 +230,43 @@
   function renderOrders() {
     return [
       '<div class="zfsh-kpi-grid">',
-        kpiHtml('Fashion Orders (MTD)', '0', '0.0%', 'neutral', 'No active records', '🛍️'),
-        kpiHtml('Average Order Value', '₹0', '0.0%', 'neutral', 'No active records', '💳'),
-        kpiHtml('Monogram Customization', '0', '0.0%', 'neutral', 'No active records', '✨'),
-        kpiHtml('In-Store Trial Conversion', '0', '0.0%', 'neutral', 'No active records', '🐕'),
-        kpiHtml('Atelier Turnaround (TAT)', '0', '0.0%', 'neutral', 'No active records', '⏱️'),
-        kpiHtml('On-Time Delivery Rate', '0', '0.0%', 'neutral', 'No active records', '📦'),
+      kpiHtml('Fashion Orders (MTD)', '0', '0.0%', 'neutral', 'No active records', '🛍️'),
+      kpiHtml('Average Order Value', '₹0', '0.0%', 'neutral', 'No active records', '💳'),
+      kpiHtml('Monogram Customization', '0', '0.0%', 'neutral', 'No active records', '✨'),
+      kpiHtml('In-Store Trial Conversion', '0', '0.0%', 'neutral', 'No active records', '🐕'),
+      kpiHtml('Atelier Turnaround (TAT)', '0', '0.0%', 'neutral', 'No active records', '⏱️'),
+      kpiHtml('On-Time Delivery Rate', '0', '0.0%', 'neutral', 'No active records', '📦'),
       '</div>',
 
       '<div class="zfsh-card">',
-        '<div class="zfsh-card-head">',
-          '<div>',
-            '<h3 class="zfsh-card-title">🛍️ Real-Time Fashion Order Stream</h3>',
-            '<p class="zfsh-card-sub">Omnichannel pet fashion orders, custom monogramming details, and fulfillment statuses</p>',
-          '</div>',
-          '<button class="zfsh-btn primary" onclick="ZenveFashionDashboard.showBespokeOrderModal()">+ Bespoke Order</button>',
-        '</div>',
+      '<div class="zfsh-card-head">',
+      '<div>',
+      '<h3 class="zfsh-card-title">🛍️ Real-Time Fashion Order Stream</h3>',
+      '<p class="zfsh-card-sub">Omnichannel pet fashion orders, custom monogramming details, and fulfillment statuses</p>',
+      '</div>',
+      '<button class="zfsh-btn primary" onclick="ZenveFashionDashboard.showBespokeOrderModal()">+ Bespoke Order</button>',
+      '</div>',
 
-        '<div class="zfsh-table-wrap">',
-          '<table class="zfsh-table">',
-            '<thead><tr><th>Order ID</th><th>Pet Parent & Pet</th><th>Items Ordered</th><th>Channel</th><th>Custom Details</th><th>Value</th><th>Date</th><th>Payment</th><th>Status</th></tr></thead>',
-            '<tbody>',
-              (ORDERS.length ? ORDERS.map(function (o) {
-                return '<tr>' +
-                  '<td style="font-family:monospace;color:#f472b6;font-size:11px;font-weight:600;">' + esc(o.orderId) + '</td>' +
-                  '<td style="color:var(--foreground,#0f172a);font-weight:600;">' + esc(o.customer) + '<br/><span style="font-size:11px;color:#38bdf8;">' + esc(o.pet) + '</span></td>' +
-                  '<td style="color:var(--foreground,#334155);">' + esc(o.items) + '</td>' +
-                  '<td style="color:var(--muted-foreground,#64748b);">' + esc(o.channel) + '</td>' +
-                  '<td style="color:#a78bfa;font-size:11px;">' + esc(o.customDetails) + '</td>' +
-                  '<td style="font-family:monospace;font-weight:700;color:#34d399;">' + esc(o.value) + '</td>' +
-                  '<td style="color:#64748b;font-size:11px;">' + esc(o.date) + '</td>' +
-                  '<td style="color:var(--foreground,#334155);">' + esc(o.payment) + '</td>' +
-                  '<td><span class="zfsh-tag ' + (o.status === 'Delivered' ? 'green' : o.status === 'Dispatched' ? 'blue' : 'pink') + '">' + esc(o.status) + '</span></td>' +
-                '</tr>';
-              }).join('') : '<tr><td colspan="9" style="text-align:center;padding:24px;color:#94a3b8;">No fashion order records found</td></tr>'),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zfsh-table-wrap">',
+      '<table class="zfsh-table">',
+      '<thead><tr><th>Order ID</th><th>Pet Parent & Pet</th><th>Items Ordered</th><th>Channel</th><th>Custom Details</th><th>Value</th><th>Date</th><th>Payment</th><th>Status</th></tr></thead>',
+      '<tbody>',
+      (ORDERS.length ? ORDERS.map(function (o) {
+        return '<tr>' +
+          '<td style="font-family:monospace;color:#f472b6;font-size:11px;font-weight:600;">' + esc(o.orderId) + '</td>' +
+          '<td style="color:var(--foreground,#0f172a);font-weight:600;">' + esc(o.customer) + '<br/><span style="font-size:11px;color:#38bdf8;">' + esc(o.pet) + '</span></td>' +
+          '<td style="color:var(--foreground,#334155);">' + esc(o.items) + '</td>' +
+          '<td style="color:var(--muted-foreground,#64748b);">' + esc(o.channel) + '</td>' +
+          '<td style="color:#a78bfa;font-size:11px;">' + esc(o.customDetails) + '</td>' +
+          '<td style="font-family:monospace;font-weight:700;color:#34d399;">' + esc(o.value) + '</td>' +
+          '<td style="color:#64748b;font-size:11px;">' + esc(o.date) + '</td>' +
+          '<td style="color:var(--foreground,#334155);">' + esc(o.payment) + '</td>' +
+          '<td><span class="zfsh-tag ' + (o.status === 'Delivered' ? 'green' : o.status === 'Dispatched' ? 'blue' : 'pink') + '">' + esc(o.status) + '</span></td>' +
+          '</tr>';
+      }).join('') : '<tr><td colspan="9" style="text-align:center;padding:24px;color:#94a3b8;">No fashion order records found</td></tr>'),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -276,41 +276,41 @@
 
     return [
       '<div class="zfsh-kpi-grid">',
-        kpiHtml('Total Couture Clients', '0', '0.0%', 'neutral', 'No active records', '👥'),
-        kpiHtml('Average Client LTV', '₹0', '0.0%', 'neutral', 'No active records', '💎'),
-        kpiHtml('Repeat Purchase Rate', '0', '0.0%', 'neutral', 'No active records', '🔄'),
-        kpiHtml('Platinum VIP Members', '0', '0.0%', 'neutral', 'No active records', '👑'),
-        kpiHtml('Personal Stylist Bookings', '0', '0.0%', 'neutral', 'No active records', '✂️'),
-        kpiHtml('Pet Sizing Accuracy', '0', '0.0%', 'neutral', 'No active records', '📐'),
+      kpiHtml('Total Couture Clients', '0', '0.0%', 'neutral', 'No active records', '👥'),
+      kpiHtml('Average Client LTV', '₹0', '0.0%', 'neutral', 'No active records', '💎'),
+      kpiHtml('Repeat Purchase Rate', '0', '0.0%', 'neutral', 'No active records', '🔄'),
+      kpiHtml('Platinum VIP Members', '0', '0.0%', 'neutral', 'No active records', '👑'),
+      kpiHtml('Personal Stylist Bookings', '0', '0.0%', 'neutral', 'No active records', '✂️'),
+      kpiHtml('Pet Sizing Accuracy', '0', '0.0%', 'neutral', 'No active records', '📐'),
       '</div>',
 
       '<div class="zfsh-card">',
-        '<div class="zfsh-card-head">',
-          '<div>',
-            '<h3 class="zfsh-card-title">👑 VIP Pet Couture Clientele Roster</h3>',
-            '<p class="zfsh-card-sub">Client measurement profiles, styling preferences, and lifetime luxury volume</p>',
-          '</div>',
-          '<button class="zfsh-btn primary" onclick="alert(\'Booking VIP private stylist consultation lounge session...\')">✨ Book Styling</button>',
-        '</div>',
+      '<div class="zfsh-card-head">',
+      '<div>',
+      '<h3 class="zfsh-card-title">👑 VIP Pet Couture Clientele Roster</h3>',
+      '<p class="zfsh-card-sub">Client measurement profiles, styling preferences, and lifetime luxury volume</p>',
+      '</div>',
+      '<button class="zfsh-btn primary" onclick="alert(\'Booking VIP private stylist consultation lounge session...\')">✨ Book Styling</button>',
+      '</div>',
 
-        '<div class="zfsh-table-wrap">',
-          '<table class="zfsh-table">',
-            '<thead><tr><th>Client ID</th><th>Pet Parent</th><th>Pet & Breed</th><th>Total LTV</th><th>Orders</th><th>VIP Tier</th><th>Action</th></tr></thead>',
-            '<tbody>',
-              (vips.length ? vips.map(function (v) {
-                return '<tr>' +
-                  '<td style="font-family:monospace;color:#f472b6;font-size:11px;">' + esc(v.id) + '</td>' +
-                  '<td style="font-weight:600;color:var(--foreground,#0f172a);">' + esc(v.name) + '</td>' +
-                  '<td style="color:var(--foreground,#334155);">' + esc(v.pet) + ' (' + esc(v.breed) + ')</td>' +
-                  '<td style="font-family:monospace;font-weight:700;color:#34d399;">' + esc(v.ltv) + '</td>' +
-                  '<td style="color:var(--foreground,#334155);">' + esc(v.orders) + ' orders</td>' +
-                  '<td><span class="zfsh-tag ' + (v.tier === 'Platinum Atelier' ? 'pink' : 'amber') + '">' + esc(v.tier) + '</span></td>' +
-                  '<td><button class="zfsh-btn" style="height:26px;padding:2px 8px;font-size:11px;" onclick="alert(\'Opening 3D sizing profile for ' + esc(v.pet) + '.\')">View Measurements</button></td>' +
-                '</tr>';
-              }).join('') : '<tr><td colspan="7" style="text-align:center;padding:24px;color:#94a3b8;">No VIP client records found</td></tr>'),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zfsh-table-wrap">',
+      '<table class="zfsh-table">',
+      '<thead><tr><th>Client ID</th><th>Pet Parent</th><th>Pet & Breed</th><th>Total LTV</th><th>Orders</th><th>VIP Tier</th><th>Action</th></tr></thead>',
+      '<tbody>',
+      (vips.length ? vips.map(function (v) {
+        return '<tr>' +
+          '<td style="font-family:monospace;color:#f472b6;font-size:11px;">' + esc(v.id) + '</td>' +
+          '<td style="font-weight:600;color:var(--foreground,#0f172a);">' + esc(v.name) + '</td>' +
+          '<td style="color:var(--foreground,#334155);">' + esc(v.pet) + ' (' + esc(v.breed) + ')</td>' +
+          '<td style="font-family:monospace;font-weight:700;color:#34d399;">' + esc(v.ltv) + '</td>' +
+          '<td style="color:var(--foreground,#334155);">' + esc(v.orders) + ' orders</td>' +
+          '<td><span class="zfsh-tag ' + (v.tier === 'Platinum Atelier' ? 'pink' : 'amber') + '">' + esc(v.tier) + '</span></td>' +
+          '<td><button class="zfsh-btn" style="height:26px;padding:2px 8px;font-size:11px;" onclick="alert(\'Opening 3D sizing profile for ' + esc(v.pet) + '.\')">View Measurements</button></td>' +
+          '</tr>';
+      }).join('') : '<tr><td colspan="7" style="text-align:center;padding:24px;color:#94a3b8;">No VIP client records found</td></tr>'),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -318,41 +318,41 @@
   function renderInventory() {
     return [
       '<div class="zfsh-kpi-grid">',
-        kpiHtml('Finished Apparel Valuation', '₹0', '0.0%', 'neutral', 'No active records', '💎'),
-        kpiHtml('Raw Fabric Inventory', '₹0', '0.0%', 'neutral', 'No active records', '🧵'),
-        kpiHtml('Sizing Completeness Rate', '0', '0.0%', 'neutral', 'No active records', '📐'),
-        kpiHtml('Low Stock Styles (<20u)', '0', '0.0%', 'neutral', 'No active records', '⚠️'),
-        kpiHtml('Showroom Display Stock', '₹0', '0.0%', 'neutral', 'No active records', '🛍️'),
-        kpiHtml('Inventory Turnover Ratio', '0', '0.0%', 'neutral', 'No active records', '⚡'),
+      kpiHtml('Finished Apparel Valuation', '₹0', '0.0%', 'neutral', 'No active records', '💎'),
+      kpiHtml('Raw Fabric Inventory', '₹0', '0.0%', 'neutral', 'No active records', '🧵'),
+      kpiHtml('Sizing Completeness Rate', '0', '0.0%', 'neutral', 'No active records', '📐'),
+      kpiHtml('Low Stock Styles (<20u)', '0', '0.0%', 'neutral', 'No active records', '⚠️'),
+      kpiHtml('Showroom Display Stock', '₹0', '0.0%', 'neutral', 'No active records', '🛍️'),
+      kpiHtml('Inventory Turnover Ratio', '0', '0.0%', 'neutral', 'No active records', '⚡'),
       '</div>',
 
       '<div class="zfsh-card">',
-        '<div class="zfsh-card-head">',
-          '<div>',
-            '<h3 class="zfsh-card-title">📦 Finished Garment Stock by Size Breakdown</h3>',
-            '<p class="zfsh-card-sub">Unit distribution across sizing runs XS to XXL and hub locations</p>',
-          '</div>',
-          '<button class="zfsh-btn" onclick="alert(\'Rebalance stock requested across Mumbai and Bengaluru hubs.\')">🔄 Rebalance Stock</button>',
-        '</div>',
+      '<div class="zfsh-card-head">',
+      '<div>',
+      '<h3 class="zfsh-card-title">📦 Finished Garment Stock by Size Breakdown</h3>',
+      '<p class="zfsh-card-sub">Unit distribution across sizing runs XS to XXL and hub locations</p>',
+      '</div>',
+      '<button class="zfsh-btn" onclick="alert(\'Rebalance stock requested across Mumbai and Bengaluru hubs.\')">🔄 Rebalance Stock</button>',
+      '</div>',
 
-        '<div class="zfsh-table-wrap">',
-          '<table class="zfsh-table">',
-            '<thead><tr><th>SKU Code</th><th>Product Name</th><th>Category</th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>Total Stock</th><th>Valuation</th><th>Status</th></tr></thead>',
-            '<tbody>',
-              (PRODUCTS.length ? PRODUCTS.map(function (p) {
-                return '<tr>' +
-                  '<td style="font-family:monospace;color:#f472b6;font-size:11px;">' + esc(p.sku) + '</td>' +
-                  '<td style="font-weight:600;color:var(--foreground,#0f172a);">' + esc(p.name) + '</td>' +
-                  '<td style="color:var(--muted-foreground,#64748b);">' + esc(p.cat) + '</td>' +
-                  '<td style="color:var(--foreground,#334155);">0</td><td style="color:var(--foreground,#334155);">0</td><td style="color:var(--foreground,#334155);">0</td><td style="color:var(--foreground,#334155);">0</td><td style="color:var(--foreground,#334155);">0</td>' +
-                  '<td style="font-weight:700;color:var(--foreground,#0f172a);">' + esc(p.stock) + '</td>' +
-                  '<td style="font-family:monospace;font-weight:700;color:#34d399;">₹0</td>' +
-                  '<td><span class="zfsh-tag ' + (p.status === 'In Stock' ? 'green' : 'amber') + '">' + esc(p.status) + '</span></td>' +
-                '</tr>';
-              }).join('') : '<tr><td colspan="11" style="text-align:center;padding:24px;color:#94a3b8;">No inventory allocation records found</td></tr>'),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zfsh-table-wrap">',
+      '<table class="zfsh-table">',
+      '<thead><tr><th>SKU Code</th><th>Product Name</th><th>Category</th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>Total Stock</th><th>Valuation</th><th>Status</th></tr></thead>',
+      '<tbody>',
+      (PRODUCTS.length ? PRODUCTS.map(function (p) {
+        return '<tr>' +
+          '<td style="font-family:monospace;color:#f472b6;font-size:11px;">' + esc(p.sku) + '</td>' +
+          '<td style="font-weight:600;color:var(--foreground,#0f172a);">' + esc(p.name) + '</td>' +
+          '<td style="color:var(--muted-foreground,#64748b);">' + esc(p.cat) + '</td>' +
+          '<td style="color:var(--foreground,#334155);">0</td><td style="color:var(--foreground,#334155);">0</td><td style="color:var(--foreground,#334155);">0</td><td style="color:var(--foreground,#334155);">0</td><td style="color:var(--foreground,#334155);">0</td>' +
+          '<td style="font-weight:700;color:var(--foreground,#0f172a);">' + esc(p.stock) + '</td>' +
+          '<td style="font-family:monospace;font-weight:700;color:#34d399;">₹0</td>' +
+          '<td><span class="zfsh-tag ' + (p.status === 'In Stock' ? 'green' : 'amber') + '">' + esc(p.status) + '</span></td>' +
+          '</tr>';
+      }).join('') : '<tr><td colspan="11" style="text-align:center;padding:24px;color:#94a3b8;">No inventory allocation records found</td></tr>'),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -360,45 +360,45 @@
   function renderShowrooms() {
     return [
       '<div class="zfsh-kpi-grid">',
-        kpiHtml('Showroom Revenue (MTD)', '₹0', '0.0%', 'neutral', 'No active records', '🛍️'),
-        kpiHtml('Pet Footfall (MTD)', '0', '0.0%', 'neutral', 'No active records', '🐾'),
-        kpiHtml('Dressing Room Trials', '0', '0.0%', 'neutral', 'No active records', '👗'),
-        kpiHtml('Avg. Revenue per Sq Ft', '₹0 / sqft', '0.0%', 'neutral', 'No active records', '📐'),
-        kpiHtml('On-Spot Customization', '0', '0.0%', 'neutral', 'No active records', '✨'),
-        kpiHtml('Showroom Client Rating', '0', '0.0%', 'neutral', 'No active records', '⭐'),
+      kpiHtml('Showroom Revenue (MTD)', '₹0', '0.0%', 'neutral', 'No active records', '🛍️'),
+      kpiHtml('Pet Footfall (MTD)', '0', '0.0%', 'neutral', 'No active records', '🐾'),
+      kpiHtml('Dressing Room Trials', '0', '0.0%', 'neutral', 'No active records', '👗'),
+      kpiHtml('Avg. Revenue per Sq Ft', '₹0 / sqft', '0.0%', 'neutral', 'No active records', '📐'),
+      kpiHtml('On-Spot Customization', '0', '0.0%', 'neutral', 'No active records', '✨'),
+      kpiHtml('Showroom Client Rating', '0', '0.0%', 'neutral', 'No active records', '⭐'),
       '</div>',
 
       '<div class="zfsh-card">',
-        '<div class="zfsh-card-head">',
-          '<div>',
-            '<h3 class="zfsh-card-title">🛍️ Showroom Performance Matrix</h3>',
-            '<p class="zfsh-card-sub">Footfall conversion, sales volume, and retail square footage efficiency</p>',
-          '</div>',
-          '<button class="zfsh-btn primary" onclick="alert(\'Opening Boutique Event & Masterclass Scheduling Portal...\')">✨ VIP Boutique Event</button>',
-        '</div>',
+      '<div class="zfsh-card-head">',
+      '<div>',
+      '<h3 class="zfsh-card-title">🛍️ Showroom Performance Matrix</h3>',
+      '<p class="zfsh-card-sub">Footfall conversion, sales volume, and retail square footage efficiency</p>',
+      '</div>',
+      '<button class="zfsh-btn primary" onclick="alert(\'Opening Boutique Event & Masterclass Scheduling Portal...\')">✨ VIP Boutique Event</button>',
+      '</div>',
 
-        '<div class="zfsh-table-wrap">',
-          '<table class="zfsh-table">',
-            '<thead><tr><th>ID</th><th>Showroom Name</th><th>City & Hub Area</th><th>Sq. Ft</th><th>Pet Footfall</th><th>Trials</th><th>Sales MTD</th><th>Rev / Sq Ft</th><th>Conversion</th><th>Avg Ticket</th><th>Rating</th></tr></thead>',
-            '<tbody>',
-              (SHOWROOMS.length ? SHOWROOMS.map(function (s) {
-                return '<tr>' +
-                  '<td style="font-family:monospace;color:#f472b6;font-size:11px;">' + esc(s.id) + '</td>' +
-                  '<td style="font-weight:600;color:var(--foreground,#0f172a);">' + esc(s.name) + '</td>' +
-                  '<td style="color:var(--foreground,#334155);">' + esc(s.area) + ', ' + esc(s.city) + '</td>' +
-                  '<td style="color:var(--muted-foreground,#64748b);">' + esc(s.sqft) + ' sqft</td>' +
-                  '<td style="color:var(--foreground,#0f172a);font-weight:600;">' + esc(s.footfall) + '</td>' +
-                  '<td style="color:#a78bfa;">' + esc(s.trials) + '</td>' +
-                  '<td style="font-family:monospace;font-weight:700;color:#34d399;">' + esc(s.sales) + '</td>' +
-                  '<td style="color:#38bdf8;font-weight:600;">' + esc(s.revPerSqft) + '</td>' +
-                  '<td style="color:#34d399;font-weight:700;">' + esc(s.conversion) + '</td>' +
-                  '<td style="color:var(--foreground,#334155);">' + esc(s.avgTicket) + '</td>' +
-                  '<td><span class="zfsh-tag amber">' + esc(s.rating) + '</span></td>' +
-                '</tr>';
-              }).join('') : '<tr><td colspan="11" style="text-align:center;padding:24px;color:#94a3b8;">No showroom performance records found</td></tr>'),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zfsh-table-wrap">',
+      '<table class="zfsh-table">',
+      '<thead><tr><th>ID</th><th>Showroom Name</th><th>City & Hub Area</th><th>Sq. Ft</th><th>Pet Footfall</th><th>Trials</th><th>Sales MTD</th><th>Rev / Sq Ft</th><th>Conversion</th><th>Avg Ticket</th><th>Rating</th></tr></thead>',
+      '<tbody>',
+      (SHOWROOMS.length ? SHOWROOMS.map(function (s) {
+        return '<tr>' +
+          '<td style="font-family:monospace;color:#f472b6;font-size:11px;">' + esc(s.id) + '</td>' +
+          '<td style="font-weight:600;color:var(--foreground,#0f172a);">' + esc(s.name) + '</td>' +
+          '<td style="color:var(--foreground,#334155);">' + esc(s.area) + ', ' + esc(s.city) + '</td>' +
+          '<td style="color:var(--muted-foreground,#64748b);">' + esc(s.sqft) + ' sqft</td>' +
+          '<td style="color:var(--foreground,#0f172a);font-weight:600;">' + esc(s.footfall) + '</td>' +
+          '<td style="color:#a78bfa;">' + esc(s.trials) + '</td>' +
+          '<td style="font-family:monospace;font-weight:700;color:#34d399;">' + esc(s.sales) + '</td>' +
+          '<td style="color:#38bdf8;font-weight:600;">' + esc(s.revPerSqft) + '</td>' +
+          '<td style="color:#34d399;font-weight:700;">' + esc(s.conversion) + '</td>' +
+          '<td style="color:var(--foreground,#334155);">' + esc(s.avgTicket) + '</td>' +
+          '<td><span class="zfsh-tag amber">' + esc(s.rating) + '</span></td>' +
+          '</tr>';
+      }).join('') : '<tr><td colspan="11" style="text-align:center;padding:24px;color:#94a3b8;">No showroom performance records found</td></tr>'),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -406,31 +406,31 @@
   function renderOnlineSales() {
     return [
       '<div class="zfsh-kpi-grid">',
-        kpiHtml('Online Fashion Revenue', '₹0', '0.0%', 'neutral', 'No active records', '📱'),
-        kpiHtml('Online Orders (MTD)', '0', '0.0%', 'neutral', 'No active records', '🛍️'),
-        kpiHtml('Average Online AOV', '₹0', '0.0%', 'neutral', 'No active records', '💳'),
-        kpiHtml('E-Commerce Conversion', '0', '0.0%', 'neutral', 'No active records', '⚡'),
-        kpiHtml('3D AI Pet Sizing Assist', '0.0% Adoption', '0 scans completed', 'neutral', 'No active records', '📐'),
-        kpiHtml('60-Min Rush Delivery', '0.0% of Orders', '', 'neutral', 'No active records', '🚀'),
+      kpiHtml('Online Fashion Revenue', '₹0', '0.0%', 'neutral', 'No active records', '📱'),
+      kpiHtml('Online Orders (MTD)', '0', '0.0%', 'neutral', 'No active records', '🛍️'),
+      kpiHtml('Average Online AOV', '₹0', '0.0%', 'neutral', 'No active records', '💳'),
+      kpiHtml('E-Commerce Conversion', '0', '0.0%', 'neutral', 'No active records', '⚡'),
+      kpiHtml('3D AI Pet Sizing Assist', '0.0% Adoption', '0 scans completed', 'neutral', 'No active records', '📐'),
+      kpiHtml('60-Min Rush Delivery', '0.0% of Orders', '', 'neutral', 'No active records', '🚀'),
       '</div>',
 
       '<div class="zfsh-card">',
-        '<div class="zfsh-card-head">',
-          '<div>',
-            '<h3 class="zfsh-card-title">📱 Digital Channel Sales & Mobile Performance</h3>',
-            '<p class="zfsh-card-sub">Conversion rates, checkout volume, and revenue by digital sales channel</p>',
-          '</div>',
-          '<button class="zfsh-btn primary" onclick="alert(\'Push notification scheduled for flash fashion drop!\')">📢 Flash Drop Push</button>',
-        '</div>',
+      '<div class="zfsh-card-head">',
+      '<div>',
+      '<h3 class="zfsh-card-title">📱 Digital Channel Sales & Mobile Performance</h3>',
+      '<p class="zfsh-card-sub">Conversion rates, checkout volume, and revenue by digital sales channel</p>',
+      '</div>',
+      '<button class="zfsh-btn primary" onclick="alert(\'Push notification scheduled for flash fashion drop!\')">📢 Flash Drop Push</button>',
+      '</div>',
 
-        '<div class="zfsh-table-wrap">',
-          '<table class="zfsh-table">',
-            '<thead><tr><th>Channel Platform</th><th>Sessions</th><th>Orders</th><th>Conversion %</th><th>AOV</th><th>Revenue</th><th>Share</th></tr></thead>',
-            '<tbody>',
-              '<tr><td colspan="7" style="text-align:center;padding:24px;color:#94a3b8;">No digital channel records found</td></tr>',
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zfsh-table-wrap">',
+      '<table class="zfsh-table">',
+      '<thead><tr><th>Channel Platform</th><th>Sessions</th><th>Orders</th><th>Conversion %</th><th>AOV</th><th>Revenue</th><th>Share</th></tr></thead>',
+      '<tbody>',
+      '<tr><td colspan="7" style="text-align:center;padding:24px;color:#94a3b8;">No digital channel records found</td></tr>',
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -438,24 +438,24 @@
   function renderRevenue() {
     return [
       '<div class="zfsh-kpi-grid">',
-        kpiHtml('Fashion Gross Revenue (FYTD)', '₹0', '0.0%', 'neutral', 'No active records', '💵'),
-        kpiHtml('Monthly Revenue Run-Rate', '₹0 / Mo', '0.0%', 'neutral', 'No active records', '📈'),
-        kpiHtml('Showroom vs Online Mix', '0% : 0%', '', 'neutral', 'No active records', '⚖️'),
-        kpiHtml('Festive Season Surge', '+0.0%', '', 'neutral', 'No active records', '✨'),
-        kpiHtml('Blended Average Order Value', '₹0', '0.0%', 'neutral', 'No active records', '🛒'),
-        kpiHtml('Fashion Revenue / Pet Parent', '₹0', '0.0%', 'neutral', 'No active records', '💎'),
+      kpiHtml('Fashion Gross Revenue (FYTD)', '₹0', '0.0%', 'neutral', 'No active records', '💵'),
+      kpiHtml('Monthly Revenue Run-Rate', '₹0 / Mo', '0.0%', 'neutral', 'No active records', '📈'),
+      kpiHtml('Showroom vs Online Mix', '0% : 0%', '', 'neutral', 'No active records', '⚖️'),
+      kpiHtml('Festive Season Surge', '+0.0%', '', 'neutral', 'No active records', '✨'),
+      kpiHtml('Blended Average Order Value', '₹0', '0.0%', 'neutral', 'No active records', '🛒'),
+      kpiHtml('Fashion Revenue / Pet Parent', '₹0', '0.0%', 'neutral', 'No active records', '💎'),
       '</div>',
 
       '<div class="zfsh-card">',
-        '<h3 class="zfsh-card-title" style="margin-bottom:16px;">💵 Revenue by Product Category</h3>',
-        '<div class="zfsh-table-wrap">',
-          '<table class="zfsh-table">',
-            '<thead><tr><th>Category</th><th>Revenue FYTD</th><th>Share %</th><th>Growth YoY</th><th>Avg Ticket</th></tr></thead>',
-            '<tbody>',
-              '<tr><td colspan="5" style="text-align:center;padding:24px;color:#94a3b8;">No category revenue records found</td></tr>',
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<h3 class="zfsh-card-title" style="margin-bottom:16px;">💵 Revenue by Product Category</h3>',
+      '<div class="zfsh-table-wrap">',
+      '<table class="zfsh-table">',
+      '<thead><tr><th>Category</th><th>Revenue FYTD</th><th>Share %</th><th>Growth YoY</th><th>Avg Ticket</th></tr></thead>',
+      '<tbody>',
+      '<tr><td colspan="5" style="text-align:center;padding:24px;color:#94a3b8;">No category revenue records found</td></tr>',
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -463,33 +463,33 @@
   function renderProfitability() {
     return [
       '<div class="zfsh-kpi-grid">',
-        kpiHtml('Blended Gross Margin', '0', '0.0%', 'neutral', 'No active records', '💎'),
-        kpiHtml('Net Contribution Margin', '0', '0.0%', 'neutral', 'No active records', '📊'),
-        kpiHtml('Full-Price Sell-Through', '0', '0.0%', 'neutral', 'No active records', '🏷️'),
-        kpiHtml('Custom Monogram Margin', '0', '0.0%', 'neutral', 'No active records', '✨'),
-        kpiHtml('Sizing Exchange Cost', '0.0%', '', 'neutral', 'No active records', '📐'),
-        kpiHtml('Fashion Operating EBITDA', '₹0', '0.0%', 'neutral', 'No active records', '⚡'),
+      kpiHtml('Blended Gross Margin', '0', '0.0%', 'neutral', 'No active records', '💎'),
+      kpiHtml('Net Contribution Margin', '0', '0.0%', 'neutral', 'No active records', '📊'),
+      kpiHtml('Full-Price Sell-Through', '0', '0.0%', 'neutral', 'No active records', '🏷️'),
+      kpiHtml('Custom Monogram Margin', '0', '0.0%', 'neutral', 'No active records', '✨'),
+      kpiHtml('Sizing Exchange Cost', '0.0%', '', 'neutral', 'No active records', '📐'),
+      kpiHtml('Fashion Operating EBITDA', '₹0', '0.0%', 'neutral', 'No active records', '⚡'),
       '</div>',
 
       '<div class="zfsh-card">',
-        '<h3 class="zfsh-card-title" style="margin-bottom:16px;">💎 Core Apparel Unit Economics & COGS Breakdown</h3>',
-        '<div class="zfsh-table-wrap">',
-          '<table class="zfsh-table">',
-            '<thead><tr><th>Apparel Item</th><th>Retail ASP</th><th>Fabric</th><th>Artisan Labor</th><th>Hardware</th><th>COGS</th><th>Gross Profit</th><th>Margin</th></tr></thead>',
-            '<tbody>',
-              (PRODUCTS.length ? PRODUCTS.map(function (p) {
-                return '<tr>' +
-                  '<td style="font-weight:600;color:var(--foreground,#0f172a);">' + esc(p.name) + '</td>' +
-                  '<td style="color:var(--foreground,#334155);">' + esc(p.price) + '</td>' +
-                  '<td style="color:var(--muted-foreground,#64748b);">₹0</td><td style="color:var(--muted-foreground,#64748b);">₹0</td><td style="color:var(--muted-foreground,#64748b);">₹0</td>' +
-                  '<td style="color:#f87171;">' + esc(p.cost) + '</td>' +
-                  '<td style="font-family:monospace;font-weight:700;color:#34d399;">₹0</td>' +
-                  '<td style="font-weight:800;color:#a78bfa;">' + esc(p.margin) + '</td>' +
-                '</tr>';
-              }).join('') : '<tr><td colspan="8" style="text-align:center;padding:24px;color:#94a3b8;">No unit economics records found</td></tr>'),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<h3 class="zfsh-card-title" style="margin-bottom:16px;">💎 Core Apparel Unit Economics & COGS Breakdown</h3>',
+      '<div class="zfsh-table-wrap">',
+      '<table class="zfsh-table">',
+      '<thead><tr><th>Apparel Item</th><th>Retail ASP</th><th>Fabric</th><th>Artisan Labor</th><th>Hardware</th><th>COGS</th><th>Gross Profit</th><th>Margin</th></tr></thead>',
+      '<tbody>',
+      (PRODUCTS.length ? PRODUCTS.map(function (p) {
+        return '<tr>' +
+          '<td style="font-weight:600;color:var(--foreground,#0f172a);">' + esc(p.name) + '</td>' +
+          '<td style="color:var(--foreground,#334155);">' + esc(p.price) + '</td>' +
+          '<td style="color:var(--muted-foreground,#64748b);">₹0</td><td style="color:var(--muted-foreground,#64748b);">₹0</td><td style="color:var(--muted-foreground,#64748b);">₹0</td>' +
+          '<td style="color:#f87171;">' + esc(p.cost) + '</td>' +
+          '<td style="font-family:monospace;font-weight:700;color:#34d399;">₹0</td>' +
+          '<td style="font-weight:800;color:#a78bfa;">' + esc(p.margin) + '</td>' +
+          '</tr>';
+      }).join('') : '<tr><td colspan="8" style="text-align:center;padding:24px;color:#94a3b8;">No unit economics records found</td></tr>'),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -499,42 +499,42 @@
 
     return [
       '<div class="zfsh-kpi-grid">',
-        kpiHtml('Active Capsule Collections', '0 Live Drops', '', 'neutral', 'No active records', '✨'),
-        kpiHtml('Avg. Drop Sell-Through', '0', '0.0%', 'neutral', 'No active records', '🎯'),
-        kpiHtml('Highest Grossing Drop', '₹0', '0.0%', 'neutral', 'No active records', '👑'),
-        kpiHtml('Design-to-Rack Lead Time', '0', '0.0%', 'neutral', 'No active records', '⏱️'),
-        kpiHtml('VIP Pre-Order Conversion', '0', '0.0%', 'neutral', 'No active records', '💎'),
-        kpiHtml('Runway Pet Models', '0', '0.0%', 'neutral', 'No active records', '📸'),
+      kpiHtml('Active Capsule Collections', '0 Live Drops', '', 'neutral', 'No active records', '✨'),
+      kpiHtml('Avg. Drop Sell-Through', '0', '0.0%', 'neutral', 'No active records', '🎯'),
+      kpiHtml('Highest Grossing Drop', '₹0', '0.0%', 'neutral', 'No active records', '👑'),
+      kpiHtml('Design-to-Rack Lead Time', '0', '0.0%', 'neutral', 'No active records', '⏱️'),
+      kpiHtml('VIP Pre-Order Conversion', '0', '0.0%', 'neutral', 'No active records', '💎'),
+      kpiHtml('Runway Pet Models', '0', '0.0%', 'neutral', 'No active records', '📸'),
       '</div>',
 
       '<div class="zfsh-card">',
-        '<div class="zfsh-card-head">',
-          '<div>',
-            '<h3 class="zfsh-card-title">✨ Seasonal Capsule Collections Portfolio</h3>',
-            '<p class="zfsh-card-sub">Limited-edition capsule launches, designer runway series, and sell-through rates</p>',
-          '</div>',
-          '<button class="zfsh-btn primary" onclick="alert(\'Creating new capsule drop blueprint...\')">✨ Create Capsule Drop</button>',
-        '</div>',
+      '<div class="zfsh-card-head">',
+      '<div>',
+      '<h3 class="zfsh-card-title">✨ Seasonal Capsule Collections Portfolio</h3>',
+      '<p class="zfsh-card-sub">Limited-edition capsule launches, designer runway series, and sell-through rates</p>',
+      '</div>',
+      '<button class="zfsh-btn primary" onclick="alert(\'Creating new capsule drop blueprint...\')">✨ Create Capsule Drop</button>',
+      '</div>',
 
-        '<div class="zfsh-table-wrap">',
-          '<table class="zfsh-table">',
-            '<thead><tr><th>Collection ID</th><th>Collection Name</th><th>Season</th><th>Styles</th><th>Sell-Through</th><th>Revenue</th><th>Lead Designer</th><th>Status</th></tr></thead>',
-            '<tbody>',
-              (cols.length ? cols.map(function (c) {
-                return '<tr>' +
-                  '<td style="font-family:monospace;color:#f472b6;font-size:11px;">' + esc(c.id) + '</td>' +
-                  '<td style="font-weight:600;color:var(--foreground,#0f172a);">' + esc(c.name) + '</td>' +
-                  '<td style="color:var(--foreground,#334155);">' + esc(c.season) + '</td>' +
-                  '<td style="color:var(--muted-foreground,#64748b);">' + esc(c.styles) + ' styles</td>' +
-                  '<td style="font-weight:700;color:#34d399;">' + esc(c.sellThrough) + '</td>' +
-                  '<td style="font-family:monospace;font-weight:700;color:#38bdf8;">' + esc(c.rev) + '</td>' +
-                  '<td style="color:#a78bfa;">' + esc(c.designer) + '</td>' +
-                  '<td><span class="zfsh-tag ' + (c.status === 'Active Drop' ? 'green' : 'purple') + '">' + esc(c.status) + '</span></td>' +
-                '</tr>';
-              }).join('') : '<tr><td colspan="8" style="text-align:center;padding:24px;color:#94a3b8;">No capsule collection records found</td></tr>'),
-            '</tbody>',
-          '</table>',
-        '</div>',
+      '<div class="zfsh-table-wrap">',
+      '<table class="zfsh-table">',
+      '<thead><tr><th>Collection ID</th><th>Collection Name</th><th>Season</th><th>Styles</th><th>Sell-Through</th><th>Revenue</th><th>Lead Designer</th><th>Status</th></tr></thead>',
+      '<tbody>',
+      (cols.length ? cols.map(function (c) {
+        return '<tr>' +
+          '<td style="font-family:monospace;color:#f472b6;font-size:11px;">' + esc(c.id) + '</td>' +
+          '<td style="font-weight:600;color:var(--foreground,#0f172a);">' + esc(c.name) + '</td>' +
+          '<td style="color:var(--foreground,#334155);">' + esc(c.season) + '</td>' +
+          '<td style="color:var(--muted-foreground,#64748b);">' + esc(c.styles) + ' styles</td>' +
+          '<td style="font-weight:700;color:#34d399;">' + esc(c.sellThrough) + '</td>' +
+          '<td style="font-family:monospace;font-weight:700;color:#38bdf8;">' + esc(c.rev) + '</td>' +
+          '<td style="color:#a78bfa;">' + esc(c.designer) + '</td>' +
+          '<td><span class="zfsh-tag ' + (c.status === 'Active Drop' ? 'green' : 'purple') + '">' + esc(c.status) + '</span></td>' +
+          '</tr>';
+      }).join('') : '<tr><td colspan="8" style="text-align:center;padding:24px;color:#94a3b8;">No capsule collection records found</td></tr>'),
+      '</tbody>',
+      '</table>',
+      '</div>',
       '</div>'
     ].join('');
   }
@@ -546,45 +546,45 @@
 
     var html = [
       '<header class="zfsh-head">',
-        '<div class="zfsh-head-left">',
-          '<div class="zfsh-title-row">',
-            '<h1 class="zfsh-title">' + esc(currentTab.title) + '</h1>',
-            '<span class="zfsh-live-badge"><span class="zfsh-pulse-dot"></span>' + esc(currentTab.badge) + '</span>',
-          '</div>',
-          '<p class="zfsh-sub">' + esc(currentTab.sub) + '</p>',
-        '</div>',
-        '<div class="zfsh-head-actions">',
-          '<button class="zfsh-btn" onclick="ZenveFashionDashboard.showBespokeOrderModal()">+ Bespoke Order</button>',
-          '<button class="zfsh-btn primary" onclick="ZenveFashionDashboard.showAddStyleModal()">+ New Style</button>',
-        '</div>',
+      '<div class="zfsh-head-left">',
+      '<div class="zfsh-title-row">',
+      '<h1 class="zfsh-title">' + esc(currentTab.title) + '</h1>',
+      '<span class="zfsh-live-badge"><span class="zfsh-pulse-dot"></span>' + esc(currentTab.badge) + '</span>',
+      '</div>',
+      '<p class="zfsh-sub">' + esc(currentTab.sub) + '</p>',
+      '</div>',
+      '<div class="zfsh-head-actions">',
+      '<button class="zfsh-btn" onclick="ZenveFashionDashboard.showBespokeOrderModal()">+ Bespoke Order</button>',
+      '<button class="zfsh-btn primary" onclick="ZenveFashionDashboard.showAddStyleModal()">+ New Style</button>',
+      '</div>',
       '</header>',
 
       '<nav class="zfsh-tabs-bar">',
-        TABS.map(function (t) {
-          var active = t.id === S.tab ? ' active' : '';
-          return '<button class="zfsh-tab' + active + '" onclick="ZenveFashionDashboard.switchTab(\'' + t.id + '\')">' +
-            '<span>' + t.icon + '</span>' +
-            '<span>' + esc(t.label) + '</span>' +
-            '<span class="zfsh-tab-badge">' + esc(t.badge) + '</span>' +
+      TABS.map(function (t) {
+        var active = t.id === S.tab ? ' active' : '';
+        return '<button class="zfsh-tab' + active + '" onclick="ZenveFashionDashboard.switchTab(\'' + t.id + '\')">' +
+          '<span>' + t.icon + '</span>' +
+          '<span>' + esc(t.label) + '</span>' +
+          '<span class="zfsh-tab-badge">' + esc(t.badge) + '</span>' +
           '</button>';
-        }).join(''),
+      }).join(''),
       '</nav>',
 
       '<main class="zfsh-body">'
     ];
 
     switch (S.tab) {
-      case 'dashboard':     html.push(renderDashboard()); break;
-      case 'products':      html.push(renderProducts()); break;
-      case 'orders':        html.push(renderOrders()); break;
-      case 'customers':     html.push(renderCustomers()); break;
-      case 'inventory':     html.push(renderInventory()); break;
-      case 'showrooms':     html.push(renderShowrooms()); break;
-      case 'online-sales':  html.push(renderOnlineSales()); break;
-      case 'revenue':       html.push(renderRevenue()); break;
+      case 'dashboard': html.push(renderDashboard()); break;
+      case 'products': html.push(renderProducts()); break;
+      case 'orders': html.push(renderOrders()); break;
+      case 'customers': html.push(renderCustomers()); break;
+      case 'inventory': html.push(renderInventory()); break;
+      case 'showrooms': html.push(renderShowrooms()); break;
+      case 'online-sales': html.push(renderOnlineSales()); break;
+      case 'revenue': html.push(renderRevenue()); break;
       case 'profitability': html.push(renderProfitability()); break;
-      case 'collections':   html.push(renderCollections()); break;
-      default:              html.push(renderDashboard());
+      case 'collections': html.push(renderCollections()); break;
+      default: html.push(renderDashboard());
     }
 
     html.push('</main>');
@@ -612,24 +612,24 @@
   function showAddStyleModal() {
     var formHtml = [
       '<div class="zfsh-modal-head">',
-        '<h3 class="zfsh-modal-title">👗 Add New Fashion Couture Style</h3>',
-        '<button class="zfsh-btn" onclick="ZenveFashionDashboard.closeModal()">✕</button>',
+      '<h3 class="zfsh-modal-title">👗 Add New Fashion Couture Style</h3>',
+      '<button class="zfsh-btn" onclick="ZenveFashionDashboard.closeModal()">✕</button>',
       '</div>',
       '<form onsubmit="event.preventDefault(); alert(\'New style added to Zenve Fashion master catalog!\'); ZenveFashionDashboard.closeModal();">',
-        '<div class="zfsh-form-group"><label>Product Title</label><input type="text" class="zfsh-input" placeholder="e.g. Royal Brocade Wedding Sherwani" required /></div>',
-        '<div class="zfsh-form-row">',
-          '<div class="zfsh-form-group"><label>Category</label><select class="zfsh-select"><option>Formal Atelier</option><option>Ergonomic Harnesses</option><option>Weatherwear</option><option>Winter Knits</option><option>Collars & Leashes</option></select></div>',
-          '<div class="zfsh-form-group"><label>Target Pet</label><select class="zfsh-select"><option>Dog (All Breeds)</option><option>Dog (Small / Toy)</option><option>Dog (Large)</option><option>Cat</option></select></div>',
-        '</div>',
-        '<div class="zfsh-form-row">',
-          '<div class="zfsh-form-group"><label>Retail ASP (INR)</label><input type="text" class="zfsh-input" placeholder="₹3,450" required /></div>',
-          '<div class="zfsh-form-group"><label>Production COGS (INR)</label><input type="text" class="zfsh-input" placeholder="₹980" required /></div>',
-        '</div>',
-        '<div class="zfsh-form-group"><label>Fabric & Material Spec</label><input type="text" class="zfsh-input" placeholder="e.g. 100% Pure Silk with Zari Embroidery" required /></div>',
-        '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">',
-          '<button type="button" class="zfsh-btn" onclick="ZenveFashionDashboard.closeModal()">Cancel</button>',
-          '<button type="submit" class="zfsh-btn primary">Save & Publish</button>',
-        '</div>',
+      '<div class="zfsh-form-group"><label>Product Title</label><input type="text" class="zfsh-input" placeholder="e.g. Royal Brocade Wedding Sherwani" required /></div>',
+      '<div class="zfsh-form-row">',
+      '<div class="zfsh-form-group"><label>Category</label><select class="zfsh-select"><option>Formal Atelier</option><option>Ergonomic Harnesses</option><option>Weatherwear</option><option>Winter Knits</option><option>Collars & Leashes</option></select></div>',
+      '<div class="zfsh-form-group"><label>Target Pet</label><select class="zfsh-select"><option>Dog (All Breeds)</option><option>Dog (Small / Toy)</option><option>Dog (Large)</option><option>Cat</option></select></div>',
+      '</div>',
+      '<div class="zfsh-form-row">',
+      '<div class="zfsh-form-group"><label>Retail ASP (INR)</label><input type="text" class="zfsh-input" placeholder="₹3,450" required /></div>',
+      '<div class="zfsh-form-group"><label>Production COGS (INR)</label><input type="text" class="zfsh-input" placeholder="₹980" required /></div>',
+      '</div>',
+      '<div class="zfsh-form-group"><label>Fabric & Material Spec</label><input type="text" class="zfsh-input" placeholder="e.g. 100% Pure Silk with Zari Embroidery" required /></div>',
+      '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">',
+      '<button type="button" class="zfsh-btn" onclick="ZenveFashionDashboard.closeModal()">Cancel</button>',
+      '<button type="submit" class="zfsh-btn primary">Save & Publish</button>',
+      '</div>',
       '</form>'
     ].join('');
     showModal(formHtml);
@@ -638,24 +638,24 @@
   function showBespokeOrderModal() {
     var formHtml = [
       '<div class="zfsh-modal-head">',
-        '<h3 class="zfsh-modal-title">✂️ New Bespoke Measurement Order</h3>',
-        '<button class="zfsh-btn" onclick="ZenveFashionDashboard.closeModal()">✕</button>',
+      '<h3 class="zfsh-modal-title">✂️ New Bespoke Measurement Order</h3>',
+      '<button class="zfsh-btn" onclick="ZenveFashionDashboard.closeModal()">✕</button>',
       '</div>',
       '<form onsubmit="event.preventDefault(); alert(\'Bespoke order created and routed to atelier master tailor!\'); ZenveFashionDashboard.closeModal();">',
-        '<div class="zfsh-form-group"><label>Pet Parent Full Name</label><input type="text" class="zfsh-input" placeholder="e.g. Natasha Poonawalla" required /></div>',
-        '<div class="zfsh-form-row">',
-          '<div class="zfsh-form-group"><label>Pet Name & Breed</label><input type="text" class="zfsh-input" placeholder="e.g. Princess (Maltipoo)" required /></div>',
-          '<div class="zfsh-form-group"><label>Occasion / Event</label><input type="text" class="zfsh-input" placeholder="e.g. Family Wedding / Gala" required /></div>',
-        '</div>',
-        '<div class="zfsh-form-row">',
-          '<div class="zfsh-form-group"><label>Neck Girth (cm)</label><input type="text" class="zfsh-input" placeholder="24 cm" required /></div>',
-          '<div class="zfsh-form-group"><label>Chest Girth (cm)</label><input type="text" class="zfsh-input" placeholder="36 cm" required /></div>',
-        '</div>',
-        '<div class="zfsh-form-group"><label>Custom Monogram / Embroidery Text</label><input type="text" class="zfsh-input" placeholder="e.g. Gold Thread Initial &quot;P&quot;" /></div>',
-        '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">',
-          '<button type="button" class="zfsh-btn" onclick="ZenveFashionDashboard.closeModal()">Cancel</button>',
-          '<button type="submit" class="zfsh-btn primary">Submit Atelier Order</button>',
-        '</div>',
+      '<div class="zfsh-form-group"><label>Pet Parent Full Name</label><input type="text" class="zfsh-input" placeholder="e.g. Natasha Poonawalla" required /></div>',
+      '<div class="zfsh-form-row">',
+      '<div class="zfsh-form-group"><label>Pet Name & Breed</label><input type="text" class="zfsh-input" placeholder="e.g. Princess (Maltipoo)" required /></div>',
+      '<div class="zfsh-form-group"><label>Occasion / Event</label><input type="text" class="zfsh-input" placeholder="e.g. Family Wedding / Gala" required /></div>',
+      '</div>',
+      '<div class="zfsh-form-row">',
+      '<div class="zfsh-form-group"><label>Neck Girth (cm)</label><input type="text" class="zfsh-input" placeholder="24 cm" required /></div>',
+      '<div class="zfsh-form-group"><label>Chest Girth (cm)</label><input type="text" class="zfsh-input" placeholder="36 cm" required /></div>',
+      '</div>',
+      '<div class="zfsh-form-group"><label>Custom Monogram / Embroidery Text</label><input type="text" class="zfsh-input" placeholder="e.g. Gold Thread Initial &quot;P&quot;" /></div>',
+      '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">',
+      '<button type="button" class="zfsh-btn" onclick="ZenveFashionDashboard.closeModal()">Cancel</button>',
+      '<button type="submit" class="zfsh-btn primary">Submit Atelier Order</button>',
+      '</div>',
       '</form>'
     ].join('');
     showModal(formHtml);
@@ -674,7 +674,7 @@
 
   function open(tab) {
     // Close other domain overlays
-    ['zfa-root', 'zmkt-dashboard-root', 'zvp-root', 'zod-root', 'zsd-root', 'zpid-root', 'zph-root', 'zch-root', 'zrep-root', 'zalt-root', 'zset-root', 'zhr-root', 'zsys-root'].forEach(function(id) {
+    ['zfa-root', 'zmkt-dashboard-root', 'zvp-root', 'zod-root', 'zsd-root', 'zpid-root', 'zph-root', 'zch-root', 'zrep-root', 'zalt-root', 'zset-root', 'zhr-root', 'zsys-root'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) {
         el.classList.remove('zfa-open', 'zmkt-open', 'zvp-open', 'zod-open', 'zsd-open', 'zpid-open', 'zph-open', 'zch-open', 'zrep-open', 'zalt-open', 'zset-open', 'zhr-open', 'zsys-open', 'zpanel-open');
@@ -682,7 +682,7 @@
       }
     });
     if (document.querySelectorAll) {
-      document.querySelectorAll('.zpanel-root').forEach(function(el) {
+      document.querySelectorAll('.zpanel-root').forEach(function (el) {
         if (el.id !== 'zfsh-root') {
           el.style.display = 'none';
           el.classList.remove('zfa-open', 'zmkt-open', 'zvp-open', 'zod-open', 'zsd-open', 'zpid-open', 'zph-open', 'zch-open', 'zrep-open', 'zalt-open', 'zset-open', 'zhr-open', 'zsys-open', 'zpanel-open');
@@ -705,12 +705,12 @@
       document.body.classList.remove('zvp-locked', 'zalt-locked');
       document.documentElement.classList.add('zfsh-locked');
       document.body.classList.add('zfsh-locked');
-    } catch (e) {}
+    } catch (e) { }
     render();
 
     var targetTab = TABS.find(function (t) { return t.id === S.tab; });
     if (targetTab && targetTab.hash && window.location.hash !== targetTab.hash) {
-      try { history.replaceState(null, '', targetTab.hash); } catch (e) {}
+      try { history.replaceState(null, '', targetTab.hash); } catch (e) { }
     }
     root.scrollTop = 0;
   }
@@ -724,9 +724,9 @@
     try {
       document.documentElement.classList.remove('zfsh-locked');
       document.body.classList.remove('zfsh-locked');
-    } catch (e) {}
+    } catch (e) { }
     if (window.location.hash && tabFromHash(window.location.hash)) {
-      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { }
     }
   }
 
@@ -736,7 +736,7 @@
     render();
     var targetTab = TABS.find(function (t) { return t.id === tabId; });
     if (targetTab && targetTab.hash) {
-      try { history.replaceState(null, '', targetTab.hash); } catch (e) {}
+      try { history.replaceState(null, '', targetTab.hash); } catch (e) { }
     }
     if (root) root.scrollTop = 0;
   }
@@ -748,7 +748,7 @@
       open(t);
     } else if (S.open && window.location.hash && window.location.hash !== '#') {
       var otherDomains = ['sales', 'operations', 'inventory', 'pharmacy', 'clinics', 'doctors', 'reports', 'alerts', 'settings', 'finance', 'marketing', 'vendors', 'procurement'];
-      var isOther = otherDomains.some(function(d) { return window.location.hash.indexOf(d) >= 0; });
+      var isOther = otherDomains.some(function (d) { return window.location.hash.indexOf(d) >= 0; });
       if (isOther) close();
     }
   }

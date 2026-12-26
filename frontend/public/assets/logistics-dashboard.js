@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Logistics & Delivery Executive Control Center
+   Zenve ZIE — Logistics & Delivery Executive Control Center
    Sidebar: Logistics & Delivery Suite (9 Subcategories)
    Pure Light Executive Design System
    ===================================================================== */
@@ -18,15 +18,15 @@
 
   /* ── 9 Subcategories Configuration ────────────────────────────────── */
   var MODULES = [
-    { id: 'overview',               label: 'Logistics Dashboard',   icon: '⚡', hash: '#logistics-dashboard',   title: 'Rapid Logistics & Cold-Chain Dispatch Control Center', sub: 'Hyperlocal rapid dispatch, refrigerated vaccine cold-chain monitoring, and rider SLAs across 14 urban micro-hubs' },
-    { id: 'delivery-orders',        label: 'Delivery Orders',        icon: '📦', hash: '#delivery-orders',        title: 'Live Delivery Orders & Manifest Stream', sub: 'Real-time parcel dispatch status, rider allocation, hyperlocal express tracking, and cold-chain temperature telemetry' },
-    { id: 'delivery-partners',      label: 'Delivery Partners',      icon: '🛵', hash: '#delivery-partners',      title: 'Fleet & 3PL Logistics Delivery Partners', sub: 'Dedicated electric vehicle (EV) rider fleets, contracted hyperlocal 3PLs, bulk hub transfers, and SLA scorecards' },
-    { id: 'delivery-tracking',      label: 'Delivery Tracking',      icon: '📍', hash: '#delivery-tracking',      title: 'Live GPS Fleet Telematics & Cold-Chain Tracking', sub: 'Real-time rider coordinates, IoT Bluetooth cold-box temperature telemetry, EV battery state, and route milestones' },
-    { id: 'sixty-minute-delivery',  label: '60-Minute Delivery',     icon: '⏱️', hash: '#60-minute-delivery',     title: 'Hyperlocal 60-Minute Rapid Delivery SLA', sub: 'Guaranteed sub-60 minute order-to-doorstep dispatch for critical pet medications, diets, and emergency supplies' },
-    { id: 'delivery-sla',           label: 'Delivery SLA',           icon: '🛡️', hash: '#delivery-sla',           title: 'Delivery Service Level Agreements (SLA) & Compliance', sub: 'Fulfillment SLA adherence, breach root causes, temperature cold-chain compliance, and first-attempt success' },
-    { id: 'delivery-cost',          label: 'Delivery Cost',          icon: '💰', hash: '#delivery-cost',          title: 'Delivery Cost Economics & Per-Drop Efficiency', sub: 'Unit economics of last-mile delivery, EV vs ICE cost comparison, packaging expenses, and hub efficiency' },
-    { id: 'failed-deliveries',       label: 'Failed Deliveries',      icon: '⚠️', hash: '#failed-deliveries',      title: 'Non-Delivery Reports (NDR) & Failed Delivery Analytics', sub: 'Failed first-attempt analysis, doorstep reachability, Return to Origin (RTO) prevention, and recovery velocity' },
-    { id: 'delivery-performance',   label: 'Delivery Performance',   icon: '🏆', hash: '#delivery-performance',   title: 'Rider & Fleet Delivery Performance Scorecards', sub: 'Fulfillment efficiency rankings, doorstep customer satisfaction (CSAT), cold-chain compliance, and safety scorecards' }
+    { id: 'overview', label: 'Logistics Dashboard', icon: '⚡', hash: '#logistics-dashboard', title: 'Rapid Logistics & Cold-Chain Dispatch Control Center', sub: 'Hyperlocal rapid dispatch, refrigerated vaccine cold-chain monitoring, and rider SLAs across 14 urban micro-hubs' },
+    { id: 'delivery-orders', label: 'Delivery Orders', icon: '📦', hash: '#delivery-orders', title: 'Live Delivery Orders & Manifest Stream', sub: 'Real-time parcel dispatch status, rider allocation, hyperlocal express tracking, and cold-chain temperature telemetry' },
+    { id: 'delivery-partners', label: 'Delivery Partners', icon: '🛵', hash: '#delivery-partners', title: 'Fleet & 3PL Logistics Delivery Partners', sub: 'Dedicated electric vehicle (EV) rider fleets, contracted hyperlocal 3PLs, bulk hub transfers, and SLA scorecards' },
+    { id: 'delivery-tracking', label: 'Delivery Tracking', icon: '📍', hash: '#delivery-tracking', title: 'Live GPS Fleet Telematics & Cold-Chain Tracking', sub: 'Real-time rider coordinates, IoT Bluetooth cold-box temperature telemetry, EV battery state, and route milestones' },
+    { id: 'sixty-minute-delivery', label: '60-Minute Delivery', icon: '⏱️', hash: '#60-minute-delivery', title: 'Hyperlocal 60-Minute Rapid Delivery SLA', sub: 'Guaranteed sub-60 minute order-to-doorstep dispatch for critical pet medications, diets, and emergency supplies' },
+    { id: 'delivery-sla', label: 'Delivery SLA', icon: '🛡️', hash: '#delivery-sla', title: 'Delivery Service Level Agreements (SLA) & Compliance', sub: 'Fulfillment SLA adherence, breach root causes, temperature cold-chain compliance, and first-attempt success' },
+    { id: 'delivery-cost', label: 'Delivery Cost', icon: '💰', hash: '#delivery-cost', title: 'Delivery Cost Economics & Per-Drop Efficiency', sub: 'Unit economics of last-mile delivery, EV vs ICE cost comparison, packaging expenses, and hub efficiency' },
+    { id: 'failed-deliveries', label: 'Failed Deliveries', icon: '⚠️', hash: '#failed-deliveries', title: 'Non-Delivery Reports (NDR) & Failed Delivery Analytics', sub: 'Failed first-attempt analysis, doorstep reachability, Return to Origin (RTO) prevention, and recovery velocity' },
+    { id: 'delivery-performance', label: 'Delivery Performance', icon: '🏆', hash: '#delivery-performance', title: 'Rider & Fleet Delivery Performance Scorecards', sub: 'Fulfillment efficiency rankings, doorstep customer satisfaction (CSAT), cold-chain compliance, and safety scorecards' }
   ];
 
   /* ── Master Datasets ──────────────────────────────────────────────── */
@@ -731,7 +731,7 @@
   function exportTabCSV() {
     var curMod = MODULES.find(function (m) { return m.id === S.tab; }) || MODULES[0];
     var csvContent = "data:text/csv;charset=utf-8,";
-    csvContent += "Zenve BI Logistics & Delivery Intelligence Export - " + curMod.label + "\n";
+    csvContent += "Zenve ZIE Logistics & Delivery Intelligence Export - " + curMod.label + "\n";
     csvContent += "Export Date: " + new Date().toISOString() + "\n\n";
 
     if (S.tab === 'delivery-orders') {
@@ -770,7 +770,7 @@
     render();
     root.classList.add('zpanel-open');
     markSidebar(true, S.tab);
-    var targetHash = (MODULES.find(function(m){ return m.id === S.tab; }) || {}).hash || '#logistics-dashboard';
+    var targetHash = (MODULES.find(function (m) { return m.id === S.tab; }) || {}).hash || '#logistics-dashboard';
     if (window.location.hash !== targetHash) {
       try { history.pushState(null, '', targetHash); } catch (e) { window.location.hash = targetHash; }
     }
@@ -794,7 +794,7 @@
     markSidebar(false);
     var h = window.location.hash;
     if (h.startsWith('#logistics') || h.startsWith('#delivery') || h.startsWith('#60-minute') || h.startsWith('#failed')) {
-      try { history.pushState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+      try { history.pushState(null, '', window.location.pathname + window.location.search); } catch (e) { }
     }
   }
 
@@ -802,7 +802,7 @@
     if (!tab) return;
     S.tab = tab;
     markSidebar(true, tab);
-    var targetHash = (MODULES.find(function(m){ return m.id === tab; }) || {}).hash || '#logistics-dashboard';
+    var targetHash = (MODULES.find(function (m) { return m.id === tab; }) || {}).hash || '#logistics-dashboard';
     if (window.location.hash !== targetHash) {
       try { history.pushState(null, '', targetHash); } catch (e) { window.location.hash = targetHash; }
     }

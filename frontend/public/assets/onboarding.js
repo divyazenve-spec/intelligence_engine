@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Onboarding Dashboard
+   Zenve ZIE — Onboarding Dashboard
    Sidebar Subcategory: Employees & HR > Onboarding
    ===================================================================== */
 (function () {

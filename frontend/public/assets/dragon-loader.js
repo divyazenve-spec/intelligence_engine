@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Adaptive Thematic Celestial Stars Revolving Logo Loader
+   Zenve ZIE — Adaptive Thematic Celestial Stars Revolving Logo Loader
    Dynamic Palette Adaptation per Page & Dashboard Domain:
      - Theme Colors automatically adapt to the loaded dashboard/subdomain
      - Glowing Ambient Aura, Celestial Orbit Rings, Twinkling Stars
@@ -13,7 +13,7 @@
   var _hideTimer = null;
   var MIN_DISPLAY_MS = 450; // Smooth viewing window for the revolving stars animation
 
-  // Comprehensive theme registry for all 25 Zenve BI domains & subdomains
+  // Comprehensive theme registry for all 25 Zenve ZIE domains & subdomains
   var THEMES = {
     'executive': {
       tag: 'Executive Control',
@@ -835,7 +835,7 @@
     show: show,
     hide: hide,
     applyTheme: applyTheme,
-    getTheme: function(key) { return THEMES[key]; },
+    getTheme: function (key) { return THEMES[key]; },
     getThemeKey: resolveThemeKey
   };
 })();

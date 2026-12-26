@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Purchase History Subcategory
+   Zenve ZIE — Purchase History Subcategory
    Sidebar: Pets 360° > Purchase History
    ===================================================================== */
 (function () {

@@ -1,4 +1,4 @@
-/* Zenve BI — interactive Sales Dashboard.
+/* Zenve ZIE — interactive Sales Dashboard.
    Opened from the sidebar: Revenue & Sales > Sales Dashboard, or via #sales-dashboard.
    Self-contained (no external libraries). Reads live data from the backend with offline fallback. */
 (function () {
@@ -43,7 +43,7 @@
 
   function getDoctorForSale(s) {
     if (s.doctor) {
-      var av = s.doctor.split(/\s+/).map(function(w){return w[0];}).join('').slice(0,2).toUpperCase();
+      var av = s.doctor.split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
       return { name: s.doctor, spec: s.specialty || 'Medical Specialist', reg: s.reg || 'MCI-Active', av: av || 'DR' };
     }
     if (s.source && DOCTOR_SPECIALTIES[s.source]) {
@@ -59,7 +59,7 @@
 
   function getEmployeeForSale(s) {
     if (s.employee) {
-      var av = s.employee.split(/\s+/).map(function(w){return w[0];}).join('').slice(0,2).toUpperCase();
+      var av = s.employee.split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
       return { id: s.employee_id || 'EMP', name: s.employee, dept: s.department || 'Operations', role: s.role || 'Coordinator', av: av || 'EM', target: 180000 };
     }
     var str = (s.transaction_ref || '') + (s.source || '');
@@ -2252,16 +2252,16 @@
 
   function open(tab) {
     if (window.ZenveOperationsDashboard && typeof window.ZenveOperationsDashboard.close === 'function') {
-      try { window.ZenveOperationsDashboard.close(); } catch (e) {}
+      try { window.ZenveOperationsDashboard.close(); } catch (e) { }
     }
     if (window.ZenveProductsInventory && typeof window.ZenveProductsInventory.close === 'function') {
-      try { window.ZenveProductsInventory.close(); } catch (e) {}
+      try { window.ZenveProductsInventory.close(); } catch (e) { }
     }
     if (window.ZenvePharmacyDashboard && typeof window.ZenvePharmacyDashboard.close === 'function') {
-      try { window.ZenvePharmacyDashboard.close(); } catch (e) {}
+      try { window.ZenvePharmacyDashboard.close(); } catch (e) { }
     }
     if (window.ZenveClinicsDashboard && typeof window.ZenveClinicsDashboard.close === 'function') {
-      try { window.ZenveClinicsDashboard.close(); } catch (e) {}
+      try { window.ZenveClinicsDashboard.close(); } catch (e) { }
     }
     document.querySelectorAll('.zpanel-root, [id$="-root"]').forEach(function (el) {
       if (el.id !== 'zsd-root') el.classList.remove('zpanel-open', 'zod-open', 'zsd-open', 'zpid-open', 'zph-open', 'zch-open');
@@ -2290,12 +2290,12 @@
         if (d.closest('#zsd-root')) return;
         var btn = d.querySelector('button[aria-label*="close" i], button:last-child');
         if (btn) {
-          try { btn.click(); } catch (err) {}
+          try { btn.click(); } catch (err) { }
         }
-        try { d.remove(); } catch (err) {}
+        try { d.remove(); } catch (err) { }
       });
       document.querySelectorAll('[data-radix-focus-guard], [data-radix-popper-content-wrapper], [data-radix-portal]').forEach(function (g) {
-        try { g.remove(); } catch (err) {}
+        try { g.remove(); } catch (err) { }
       });
       document.body.style.pointerEvents = '';
       document.body.style.overflow = '';

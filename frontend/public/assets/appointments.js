@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Appointments Subcategory
+   Zenve ZIE — Appointments Subcategory
    Sidebar: Veterinary Services > Appointments
    ===================================================================== */
 (function () {

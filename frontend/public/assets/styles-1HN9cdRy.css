@@ -3,7 +3,7 @@
 
 
 /* ==========================================================================
-   ZENVE BI - UNIVERSAL DESKTOP CONSISTENT VIEW FOR ALL SCREEN SIZES
+   Zenve ZIE - UNIVERSAL DESKTOP CONSISTENT VIEW FOR ALL SCREEN SIZES
    ========================================================================== */
 
 :root {
@@ -173,7 +173,7 @@ footer.flex-col.sm\:flex-row {
   box-sizing: border-box !important;
 }
 
-/* 15. Zenve BI — Modern Light Theme Sidebar Components */
+/* 15. Zenve ZIE — Modern Light Theme Sidebar Components */
 /* Scrollbar */
 aside.sidebar-scope::-webkit-scrollbar,
 .sidebar-scope::-webkit-scrollbar {
@@ -600,7 +600,7 @@ aside.sidebar-scope::-webkit-scrollbar-thumb:hover,
 [data-domain="Settings"] .sidebar-icon-wrap { color: #64748b !important; background: rgba(100, 116, 139, 0.1) !important; }
 
 /* =====================================================================
-   Zenve BI — Celestial Stars Revolving Circular Logo Loading Clip
+   Zenve ZIE — Celestial Stars Revolving Circular Logo Loading Clip
    Dynamic Thematic Adaptation per Dashboard & Page Domain
    Supports dynamic CSS custom properties:
      --zdl-primary, --zdl-secondary, --zdl-accent, --zdl-light, --zdl-dark

@@ -1,5 +1,5 @@
 /**
- * Zenve BI — Central Pages Registry
+ * Zenve ZIE — Central Pages Registry
  * Exports all category and subcategory dashboard components.
  */
 

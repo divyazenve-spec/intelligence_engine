@@ -1,5 +1,5 @@
 /* =====================================================================
-   Zenve BI — Departments Dashboard
+   Zenve ZIE — Departments Dashboard
    Sidebar Subcategory: Employees & HR > Departments
    ===================================================================== */
 (function () {

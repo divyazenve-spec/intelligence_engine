@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign In — Zenve BI Executive Control Center</title>
+  <title>Sign In — Zenve Executive Control Center</title>
   <link rel="icon" href="/favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --bg: #030e2b;
@@ -21,7 +24,11 @@
       --radius: 16px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       min-height: 100vh;
@@ -150,7 +157,9 @@
       padding: 4px 6px;
     }
 
-    .toggle-pw:hover { color: var(--text); }
+    .toggle-pw:hover {
+      color: var(--text);
+    }
 
     .row {
       display: flex;
@@ -181,7 +190,9 @@
       font-weight: 600;
     }
 
-    .link:hover { text-decoration: underline; }
+    .link:hover {
+      text-decoration: underline;
+    }
 
     .btn {
       width: 100%;
@@ -197,9 +208,19 @@
       transition: background 0.2s, transform 0.1s;
     }
 
-    .btn:hover { background: var(--primary-hover); color: #ffffff; }
-    .btn:active { transform: scale(0.99); }
-    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn:hover {
+      background: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
 
     .error {
       display: none;
@@ -213,7 +234,9 @@
       font-weight: 500;
     }
 
-    .error.show { display: block; }
+    .error.show {
+      display: block;
+    }
 
     .footer {
       margin-top: 24px;
@@ -223,18 +246,19 @@
     }
   </style>
 </head>
+
 <body>
   <main class="card">
     <div class="brand">
-      <div class="brand-icon">Z</div>
+      <img src="/assets/zenve-logo.jpg" alt="Zenve logo" style="width:48px;height:48px;border-radius:12px;object-fit:contain;background:#ffffff;padding:3px;box-shadow:0 8px 20px rgba(0,0,0,0.35);" />
       <div>
-        <div class="brand-title">Zenve BI</div>
+        <div class="brand-title">Zenve ZIE</div>
         <div class="brand-sub">Executive Control Center</div>
       </div>
     </div>
 
     <h1>Welcome back</h1>
-    <p class="subtitle">Sign in to access live analytics connected to <code>zenve_main_db</code>.</p>
+    <p class="subtitle">Sign in to access live analytics.</p>
 
     <div id="errorBox" class="error" role="alert"></div>
 
@@ -247,7 +271,8 @@
       <div class="field">
         <label for="password">Password</label>
         <div class="input-wrap">
-          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+          <input id="password" name="password" type="password" autocomplete="current-password"
+            placeholder="Enter your password" required />
           <button type="button" id="togglePw" class="toggle-pw" aria-label="Show password">Show</button>
         </div>
       </div>
@@ -257,7 +282,9 @@
           <input id="remember" type="checkbox" checked />
           <span>Remember me</span>
         </label>
-        <a class="link" href="#" onclick="alert('Contact your Zenve administrator to reset your password.'); return false;">Forgot password?</a>
+        <a class="link" href="#"
+          onclick="alert('Contact your Zenve administrator to reset your password.'); return false;">Forgot
+          password?</a>
       </div>
 
       <button type="submit" id="submitBtn" class="btn">Sign in</button>
@@ -272,7 +299,7 @@
       if (localStorage.getItem('zenve_token') || sessionStorage.getItem('zenve_token')) {
         window.location.replace('/');
       }
-    } catch (_) {}
+    } catch (_) { }
 
     const form = document.getElementById('loginForm');
     const emailInput = document.getElementById('email');
@@ -334,4 +361,5 @@
     });
   </script>
 </body>
+
 </html>
