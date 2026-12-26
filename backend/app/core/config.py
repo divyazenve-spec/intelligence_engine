@@ -14,22 +14,28 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # MySQL connection configuration (Zenve Main Destination)
+    # MySQL connection configuration (Zenve Main Destination — load from .env)
     mysql_host: str = "127.0.0.1"
-    mysql_port: int = 3307
-    mysql_user: str = "zenve_main_user"
-    mysql_password: str = "zenvemain-123"
-    mysql_db: str = "zenve_main"
+    mysql_port: int = 3308
+    mysql_user: str = ""
+    mysql_password: str = ""
+    mysql_db: str = "zenve_main_db"
 
-    # Zippy Main CRM Source Database (D:\New folder\new zippy crm\zippy-main-main-main)
+    # Zippy Main CRM Source Database (load from .env)
     zippy_host: str = "127.0.0.1"
-    zippy_port: int = 3307
-    zippy_user: str = "zippy_crm_app"
-    zippy_password: str = "zippy-123"
+    zippy_port: int = 3308
+    zippy_user: str = ""
+    zippy_password: str = ""
     zippy_db: str = "zippy_crm"
 
     # SQLite fallback path if needed
     db_path: str = str(_BACKEND_DIR / "zenvebi.db")
+
+    # Admin Auth & JWT (load from .env)
+    env: str = "development"
+    jwt_secret: str = ""
+    admin_email: str = ""
+    admin_password: str = ""
 
     # Gemini / AI (optional)
     gemini_api_key: str = ""

@@ -1,9 +1,45 @@
 """API v1 router — aggregates all endpoint routers."""
 from fastapi import APIRouter
 
-from app.api.v1.endpoints import chat, copilot, dashboard, domains, health, inventory, pipeline, predict, sales, zippy
+from app.api.v1.endpoints import auth, chat, clinics_analytics, copilot, customers_analytics, dashboard, domains, fashion_analytics, health, inventory, inventory_analytics, logistics_analytics, operations_analytics, pets_analytics, pharmacy_analytics, pipeline, predict, sales, sales_analytics, services_analytics, vendors_analytics, zippy
 
 router = APIRouter()
+
+# Admin Authentication
+router.include_router(auth.router, prefix="/auth", tags=["auth"])
+
+# Real-time Sales Analytics (all 10 modules connected to zenve_main_db)
+router.include_router(sales_analytics.router, prefix="/analytics", tags=["analytics"])
+
+# Real-time Orders & Operations Analytics (all 8 modules connected to zenve_main_db)
+router.include_router(operations_analytics.router, prefix="/operations", tags=["operations"])
+
+# Real-time Product & Inventory Analytics (all 11 modules connected to zenve_main_db)
+router.include_router(inventory_analytics.router, prefix="/inventory-analytics", tags=["inventory-analytics"])
+
+# Real-time Pharmacy Analytics (all 10 modules connected to zenve_main_db)
+router.include_router(pharmacy_analytics.router, prefix="/pharmacy-analytics", tags=["pharmacy-analytics"])
+
+# Real-time Services & Clinical Analytics (all 9 modules connected to zenve_main_db)
+router.include_router(services_analytics.router, prefix="/services-analytics", tags=["services-analytics"])
+
+# Real-time Clinics & Hospitals Analytics (all 10 modules connected to zenve_main_db)
+router.include_router(clinics_analytics.router, prefix="/clinics-analytics", tags=["clinics-analytics"])
+
+# Real-time Customer Analytics (all 11 modules connected to zenve_main_db)
+router.include_router(customers_analytics.router, prefix="/customers-analytics", tags=["customers-analytics"])
+
+# Real-time Pets & Pet Health Analytics (all 9 modules connected to zenve_main_db)
+router.include_router(pets_analytics.router, prefix="/pets-analytics", tags=["pets-analytics"])
+
+# Real-time Vendor & Procurement Analytics (all 10 modules connected to zenve_main_db)
+router.include_router(vendors_analytics.router, prefix="/vendors-analytics", tags=["vendors-analytics"])
+
+# Real-time Logistics & Delivery Analytics (all 9 modules connected to zenve_main_db)
+router.include_router(logistics_analytics.router, prefix="/logistics-analytics", tags=["logistics-analytics"])
+
+# Real-time Fashion Analytics (all 9 modules connected to zenve_main_db)
+router.include_router(fashion_analytics.router, prefix="/fashion-analytics", tags=["fashion-analytics"])
 
 # Autonomous Multi-Agent Executive Co-Pilot (Text-to-Action)
 router.include_router(copilot.router, prefix="/copilot", tags=["copilot"])
