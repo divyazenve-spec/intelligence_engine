@@ -3,7 +3,7 @@
 The schema is managed externally (database/init/01_schema.sql).
 SQLAlchemy reflects the table structure here without owning migrations.
 """
-from sqlalchemy import BigInteger, Boolean, Column, Numeric, String
+from sqlalchemy import BigInteger, Boolean, Column, Integer, Numeric, String
 
 from app.core.database import Base
 from app.core.formatting import num
@@ -12,7 +12,7 @@ from app.core.formatting import num
 class Sale(Base):
     __tablename__ = "sales"
     # Match schema in database/init/01_schema.sql exactly
-    seq = Column(BigInteger, primary_key=True, autoincrement=True)
+    seq = Column(BigInteger().with_variant(Integer, "sqlite"), primary_key=True, autoincrement=True)
     sale_id = Column(String(64), unique=True, nullable=False)
     transaction_ref = Column(String(64), nullable=False, default="")
     sold_at = Column(String(40), index=True, nullable=False, default="")  # ISO string, kept verbatim

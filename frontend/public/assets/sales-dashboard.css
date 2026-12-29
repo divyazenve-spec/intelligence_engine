@@ -204,5 +204,9 @@
 .zsd-ch-stat-val{font-size:13px;font-weight:700;font-family:"IBM Plex Mono",monospace;color:var(--foreground)}
 .zsd-ch-stat-lbl{font-size:9px;text-transform:uppercase;color:var(--muted-foreground);margin-top:2px}
 
+/* Tab Group Label & Sidebar Section Styles */
+.zsd-tab-group-label{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-foreground);padding:4px 8px;align-self:center;background:var(--secondary);border-radius:6px;white-space:nowrap;margin:0 4px}
+.zsd-sb-group-title{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-foreground);padding:6px 12px;display:flex;align-items:center;gap:6px}
+
 
 

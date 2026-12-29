@@ -7,6 +7,7 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     secret_key: str = "dev-only-change-me"
     debug: bool = False
+    database_url_override: str | None = None
     mysql_database: str = "zenve_bi"
     mysql_user: str = "zenve"
     mysql_password: str = "zenve_password"
@@ -19,8 +20,10 @@ class Settings(BaseSettings):
 
     @property
     def database_url(self) -> str:
+        if self.database_url_override:
+            return self.database_url_override
         return (
-            f"mysql://{self.mysql_user}:{self.mysql_password}"
+            f"mysql+pymysql://{self.mysql_user}:{self.mysql_password}"
             f"@{self.mysql_host}:{self.mysql_port}/{self.mysql_database}"
         )
 

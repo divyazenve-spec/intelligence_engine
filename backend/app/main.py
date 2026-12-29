@@ -11,8 +11,10 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 
+from contextlib import asynccontextmanager
 from app.api.v1.router import router as v1_router
 from app.core.config import settings
+from app.scripts.seed_db import init_database
 
 # ---------------------------------------------------------------------------
 # Logging
@@ -22,6 +24,13 @@ logging.basicConfig(
     level=logging.INFO,
 )
 log = logging.getLogger("zenve")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_database()
+    yield
+
 
 # ---------------------------------------------------------------------------
 # App
@@ -33,6 +42,7 @@ app = FastAPI(
     docs_url="/api/docs",
     redoc_url="/api/redoc",
     openapi_url="/api/openapi.json",
+    lifespan=lifespan,
 )
 
 # ---------------------------------------------------------------------------

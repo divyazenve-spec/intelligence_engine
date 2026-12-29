@@ -17,8 +17,11 @@ class DailyMetric(Base):
     ios_downloads = Column(Integer, nullable=False, default=0)
 
     def to_dict(self):
+        bdate = self.business_date
+        if hasattr(bdate, "isoformat"):
+            bdate = bdate.isoformat()
         return {
-            "business_date": self.business_date.isoformat(),
+            "business_date": str(bdate),
             "sales_total": num(self.sales_total),
             "android_downloads": self.android_downloads,
             "ios_downloads": self.ios_downloads,

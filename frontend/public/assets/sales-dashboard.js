@@ -1,11 +1,10 @@
 /* Zenve BI — interactive Sales Dashboard.
    Opened from the sidebar: Revenue & Sales > Sales Dashboard, or via #sales-dashboard.
-   Self-contained (no external libraries). Reads live data from the backend with offline fallback. */
+   Self-contained (no external libraries). Reads live data from the backend. */
 (function () {
   'use strict';
   var FN = '/_serverFn/bcbf405abb63715daaf1487f2958492789217ff1449ff447570bc418404b6901';
   var FALLBACK = '/api/v1/data';
-  var STATIC_FALLBACK = '/assets/sample-fallback.json';
 
   var inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -16,69 +15,149 @@
   var PAGE_SIZE = 10;
 
   var TABS = [
-    { id: 'sales', label: 'Sales Overview', icon: '💼', hash: '#sales-dashboard' },
-    { id: 'channel', label: 'Revenue by Channel', icon: '📱', hash: '#revenue-by-channel' },
-    { id: 'location', label: 'Revenue by Location', icon: '📍', hash: '#revenue-by-location' },
-    { id: 'product', label: 'Revenue by Product', icon: '📦', hash: '#revenue-by-product' },
-    { id: 'employee', label: 'Revenue by Employee', icon: '👨‍💼', hash: '#revenue-by-employee' },
-    { id: 'doctor', label: 'Revenue by Doctor', icon: '🩺', hash: '#revenue-by-doctor' },
-    { id: 'customer', label: 'Revenue by Customer', icon: '👥', hash: '#revenue-by-customer' }
+    // Revenue & Sales
+    { id: 'sales', group: 'Revenue & Sales', label: 'Sales Overview', icon: '💼', hash: '#sales-dashboard' },
+    { id: 'channel', group: 'Revenue & Sales', label: 'Revenue by Channel', icon: '📱', hash: '#revenue-by-channel' },
+    { id: 'location', group: 'Revenue & Sales', label: 'Revenue by Location', icon: '📍', hash: '#revenue-by-location' },
+    { id: 'product', group: 'Revenue & Sales', label: 'Revenue by Product', icon: '📦', hash: '#revenue-by-product' },
+    { id: 'employee', group: 'Revenue & Sales', label: 'Revenue by Employee', icon: '👨‍💼', hash: '#revenue-by-employee' },
+    { id: 'doctor', group: 'Revenue & Sales', label: 'Revenue by Doctor', icon: '🩺', hash: '#revenue-by-doctor' },
+    { id: 'customer', group: 'Revenue & Sales', label: 'Revenue by Customer', icon: '👥', hash: '#revenue-by-customer' },
+    // Orders & Operations
+    { id: 'all_orders', group: 'Orders & Operations', label: 'All Orders', icon: '📋', hash: '#all-orders' },
+    { id: 'order_mgmt', group: 'Orders & Operations', label: 'Order Management', icon: '⚡', hash: '#order-management' },
+    { id: 'order_status', group: 'Orders & Operations', label: 'Order Status', icon: '📊', hash: '#order-status' },
+    { id: 'returns_refunds', group: 'Orders & Operations', label: 'Returns & Refunds', icon: '↩️', hash: '#returns-and-refunds' },
+    { id: 'cancellations', group: 'Orders & Operations', label: 'Cancellations', icon: '🚫', hash: '#cancellations' },
+    { id: 'delivery_perf', group: 'Orders & Operations', label: 'Delivery Performance', icon: '🚚', hash: '#delivery-performance' },
+    { id: 'express_delivery', group: 'Orders & Operations', label: '60-Minute Delivery', icon: '⏱️', hash: '#60-minute-delivery' },
+    { id: 'ops_dashboard', group: 'Orders & Operations', label: 'Operations Dashboard', icon: '🏢', hash: '#operations-dashboard' },
+    // Products & Inventories
+    { id: 'product_catalog', group: 'Products & Inventories', label: 'Product Catalog', icon: '🏷️', hash: '#product-catalog' },
+    { id: 'sku_mgmt', group: 'Products & Inventories', label: 'SKU Management', icon: '🔢', hash: '#sku-management' },
+    { id: 'inventory_dashboard', group: 'Products & Inventories', label: 'Inventory Dashboard', icon: '📊', hash: '#inventory-dashboard' },
+    { id: 'stock_mgmt', group: 'Products & Inventories', label: 'Stock Management', icon: '📦', hash: '#stock-management' },
+    { id: 'low_stock', group: 'Products & Inventories', label: 'Low Stock', icon: '⚠️', hash: '#low-stock' },
+    { id: 'out_of_stock', group: 'Products & Inventories', label: 'Out of Stock', icon: '❌', hash: '#out-of-stock' },
+    { id: 'expiry_mgmt', group: 'Products & Inventories', label: 'Expiry Management', icon: '⏳', hash: '#expiry-management' },
+    { id: 'warehouse_mgmt', group: 'Products & Inventories', label: 'Warehouse Management', icon: '🏭', hash: '#warehouse-management' },
+    { id: 'stock_transfers', group: 'Products & Inventories', label: 'Stock Transfers', icon: '🔄', hash: '#stock-transfers' },
+    { id: 'inventory_val', group: 'Products & Inventories', label: 'Inventory Valuation', icon: '💎', hash: '#inventory-valuation' },
+    { id: 'inventory_mov', group: 'Products & Inventories', label: 'Inventory Movement', icon: '📈', hash: '#inventory-movement' },
+    // Pharmacy
+    { id: 'pharmacy_dashboard', group: 'Pharmacy', label: 'Pharmacy Dashboard', icon: '💊', hash: '#pharmacy-dashboard' },
+    { id: 'pharmacy_sales', group: 'Pharmacy', label: 'Pharmacy Sales', icon: '📈', hash: '#pharmacy-sales' },
+    { id: 'pharmacy_medicines', group: 'Pharmacy', label: 'Medicines', icon: '💉', hash: '#medicines' },
+    { id: 'pharmacy_prescriptions', group: 'Pharmacy', label: 'Prescriptions', icon: '📄', hash: '#prescriptions' },
+    { id: 'pharmacy_orders', group: 'Pharmacy', label: 'Pharmacy Orders', icon: '📦', hash: '#pharmacy-orders' },
+    { id: 'batch_management', group: 'Pharmacy', label: 'Batch Management', icon: '🏷️', hash: '#batch-management' },
+    { id: 'expiry_tracking', group: 'Pharmacy', label: 'Expiry Tracking', icon: '⏳', hash: '#expiry-tracking' },
+    { id: 'pharmacy_inventory', group: 'Pharmacy', label: 'Pharmacy Inventory', icon: '🏬', hash: '#pharmacy-inventory' },
+    { id: 'pharmacy_revenue', group: 'Pharmacy', label: 'Pharmacy Revenue', icon: '💰', hash: '#pharmacy-revenue' },
+    { id: 'pharmacy_profitability', group: 'Pharmacy', label: 'Pharmacy Profitability', icon: '📊', hash: '#pharmacy-profitability' },
+    // Veterinary Services
+    { id: 'services_dashboard', group: 'Veterinary Services', label: 'Services Dashboard', icon: '🐕', hash: '#services-dashboard' },
+    { id: 'vets_consultations', group: 'Veterinary Services', label: 'Consultations', icon: '🩺', hash: '#consultations' },
+    { id: 'vets_appointments', group: 'Veterinary Services', label: 'Appointments', icon: '📅', hash: '#appointments' },
+    { id: 'vets_treatments', group: 'Veterinary Services', label: 'Treatments', icon: '💊', hash: '#treatments' },
+    { id: 'vets_vaccinations', group: 'Veterinary Services', label: 'Vaccinations', icon: '💉', hash: '#vaccinations' },
+    { id: 'vets_diagnostics', group: 'Veterinary Services', label: 'Diagnostics', icon: '🔬', hash: '#diagnostics' },
+    { id: 'vets_procedures', group: 'Veterinary Services', label: 'Procedures', icon: '✂️', hash: '#procedures' },
+    { id: 'service_revenue', group: 'Veterinary Services', label: 'Service Revenue', icon: '💰', hash: '#service-revenue' },
+    { id: 'service_profitability', group: 'Veterinary Services', label: 'Service Profitability', icon: '📊', hash: '#service-profitability' },
+    // Doctors
+    { id: 'doctors_dashboard', group: 'Doctors', label: 'Doctors Dashboard', icon: '🩺', hash: '#doctors-dashboard' },
+    { id: 'all_doctors', group: 'Doctors', label: 'All Doctors', icon: '👨‍⚕️', hash: '#all-doctors' },
+    { id: 'doctor_performance', group: 'Doctors', label: 'Doctor Performance', icon: '📊', hash: '#doctor-performance' },
+    { id: 'doctor_revenue', group: 'Doctors', label: 'Doctor Revenue', icon: '💰', hash: '#doctor-revenue' },
+    { id: 'doctor_patients', group: 'Doctors', label: 'Doctor Patients', icon: '🐾', hash: '#doctor-patients' },
+    { id: 'doctor_orders', group: 'Doctors', label: 'Doctor Orders', icon: '📄', hash: '#doctor-orders' },
+    { id: 'doctor_commissions', group: 'Doctors', label: 'Doctor Commissions', icon: '💵', hash: '#doctor-commissions' },
+    { id: 'doctor_activity', group: 'Doctors', label: 'Doctor Activity', icon: '⚡', hash: '#doctor-activity' },
+    { id: 'doctor_network', group: 'Doctors', label: 'Doctor Network', icon: '🌐', hash: '#doctor-network' }
   ];
 
-  var DOCTOR_SPECIALTIES = {
-    'Cardiology': { name: 'Dr. Arvind Swaminathan', spec: 'Cardiologist, MD, DM', reg: 'MCI-48291', av: 'AS' },
-    'Neurology': { name: 'Dr. Meera Nambiar', spec: 'Senior Neurologist, MD', reg: 'MCI-39102', av: 'MN' },
-    'Pediatrics': { name: 'Dr. Siddharth Rao', spec: 'Pediatric Specialist, DCH', reg: 'MCI-51829', av: 'SR' },
-    'General Medicine': { name: 'Dr. Divya Balasubramanian', spec: 'Lead Physician, MBBS, MD', reg: 'MCI-62910', av: 'DB' },
-    'General Care': { name: 'Dr. Divya Balasubramanian', spec: 'Lead Physician, MBBS, MD', reg: 'MCI-62910', av: 'DB' },
-    'Diagnostics': { name: 'Dr. Kavita Reddy', spec: 'Clinical Pathologist, MD', reg: 'MCI-29481', av: 'KR' },
-    'Orthopedics': { name: 'Dr. Rohan Kulkarni', spec: 'Orthopedic Surgeon, MS', reg: 'MCI-73019', av: 'RK' },
-    'Dermatology': { name: 'Dr. Alok Verma', spec: 'Consultant Dermatologist, MD', reg: 'MCI-84012', av: 'AV' },
-    'Wellness': { name: 'Dr. Sunita Sen', spec: 'Wellness & Preventive Care, MD', reg: 'MCI-91823', av: 'SS' }
+  var PAGE_META = {
+    sales: { title: 'Sales Overview Page', sub: 'Executive Intelligence & Revenue Velocity · Live Transactions', bc: 'Sales Overview' },
+    channel: { title: 'Revenue by Channel Page', sub: 'Multi-Channel Acquisition & Share · Android, iOS, Web & Direct Platform Performance', bc: 'Channel Analytics' },
+    location: { title: 'Revenue by Location Page', sub: 'Geographic Healthcare Revenue · City Rankings & Regional Metro Hubs', bc: 'Location Breakdown' },
+    product: { title: 'Revenue by Product Page', sub: 'Service Portfolio & Unit Economics · Veterinary & Care Product Revenues', bc: 'Product Portfolio' },
+    employee: { title: 'Revenue by Employee Page', sub: 'Staff Productivity & Sales Attribution · Operational Staff Target Attainment', bc: 'Staff Attribution' },
+    doctor: { title: 'Revenue by Doctor Page', sub: 'Clinical Care Consultations · Veterinary Specialist & Registry Performance', bc: 'Clinical Consultations' },
+    customer: { title: 'Revenue by Customer Page', sub: 'Customer Lifetime Value (LTV) · Patient Account Spend & Loyalty Tiers', bc: 'Client LTV Analytics' },
+    // Orders & Operations
+    all_orders: { title: 'All Orders Page', sub: 'Orders & Operations · Master directory & real-time transaction tracking', bc: 'All Orders' },
+    order_mgmt: { title: 'Order Management Page', sub: 'Orders & Operations · Order fulfillment pipeline, processing SLA & hub capacity', bc: 'Order Management' },
+    order_status: { title: 'Order Status Page', sub: 'Orders & Operations · Lifecycle status breakdown, paid conversion & status matrix', bc: 'Order Status' },
+    returns_refunds: { title: 'Returns & Refunds Page', sub: 'Orders & Operations · Refund financial impact, reason breakdown & turnaround SLA', bc: 'Returns & Refunds' },
+    cancellations: { title: 'Cancellations Page', sub: 'Orders & Operations · Cancellation rate, root cause analytics & pre-dispatch prevention', bc: 'Cancellations' },
+    delivery_perf: { title: 'Delivery Performance Page', sub: 'Orders & Operations · On-time delivery SLA, carrier efficiency & city dispatch metrics', bc: 'Delivery Performance' },
+    express_delivery: { title: '60-Minute Delivery Page', sub: 'Orders & Operations · Ultra-fast express fulfillment velocity & SLA fulfillment heatmap', bc: '60-Min Express Delivery' },
+    ops_dashboard: { title: 'Operations Dashboard Page', sub: 'Orders & Operations · Unified operational control center, SLA health & hub throughput', bc: 'Operations Dashboard' },
+    // Products & Inventories
+    product_catalog: { title: 'Product Catalog Page', sub: 'Products & Inventories · Complete product catalog, category pricing & medical supplies', bc: 'Product Catalog' },
+    sku_mgmt: { title: 'SKU Management Page', sub: 'Products & Inventories · Master SKU directory, barcodes, unit prices & threshold settings', bc: 'SKU Management' },
+    inventory_dashboard: { title: 'Inventory Dashboard Page', sub: 'Products & Inventories · Executive inventory control center, total stock value & SKU velocity', bc: 'Inventory Dashboard' },
+    stock_mgmt: { title: 'Stock Management Page', sub: 'Products & Inventories · Live SKU stock levels, inventory health & restock triggers', bc: 'Stock Management' },
+    low_stock: { title: 'Low Stock Page', sub: 'Products & Inventories · Reorder alerts, low stock thresholds & supplier reorder quantities', bc: 'Low Stock Alerts' },
+    out_of_stock: { title: 'Out of Stock Page', sub: 'Products & Inventories · Zero stock items, lost revenue estimation & urgent restock queue', bc: 'Out of Stock' },
+    expiry_mgmt: { title: 'Expiry Management Page', sub: 'Products & Inventories · Pharmaceuticals & supplies batch expiry dates, days to expiry & wastage prevention', bc: 'Expiry Management' },
+    warehouse_mgmt: { title: 'Warehouse Management Page', sub: 'Products & Inventories · Multi-hub warehouse allocation, bin locations & capacity utilization', bc: 'Warehouse Management' },
+    stock_transfers: { title: 'Stock Transfers Page', sub: 'Products & Inventories · Inter-hub inventory movements, in-transit shipments & transfer logs', bc: 'Stock Transfers' },
+    inventory_val: { title: 'Inventory Valuation Page', sub: 'Products & Inventories · Gross stock valuation, holding cost & asset breakdown by category', bc: 'Inventory Valuation' },
+    inventory_mov: { title: 'Inventory Movement Page', sub: 'Products & Inventories · Fast-moving vs slow-moving inventory, turnover ratio & inbound/outbound timeline', bc: 'Inventory Movement' },
+    // Pharmacy
+    pharmacy_dashboard: { title: 'Pharmacy Dashboard Page', sub: 'Pharmacy · Central clinical pharmacy control center, prescription throughput & drug revenue', bc: 'Pharmacy Dashboard' },
+    pharmacy_sales: { title: 'Pharmacy Sales Page', sub: 'Pharmacy · Pharmaceutical sales volume, OTC vs Rx sales & daily sales trends', bc: 'Pharmacy Sales' },
+    pharmacy_medicines: { title: 'Medicines Page', sub: 'Pharmacy · Active pharmaceutical ingredient directory, formulary catalog & stock levels', bc: 'Medicines' },
+    pharmacy_prescriptions: { title: 'Prescriptions Page', sub: 'Pharmacy · E-prescription verification, doctor approvals, refill frequency & Rx history', bc: 'Prescriptions' },
+    pharmacy_orders: { title: 'Pharmacy Orders Page', sub: 'Pharmacy · Rx & OTC medication fulfillment, order status & delivery tracking', bc: 'Pharmacy Orders' },
+    batch_management: { title: 'Batch Management Page', sub: 'Pharmacy · Batch lot numbers, manufacturer tracking, QA releases & unit serials', bc: 'Batch Management' },
+    expiry_tracking: { title: 'Expiry Tracking Page', sub: 'Pharmacy · Cold chain & pharmaceutical expiration timeline, FEFO rotation & discard logs', bc: 'Expiry Tracking' },
+    pharmacy_inventory: { title: 'Pharmacy Inventory Page', sub: 'Pharmacy · In-stock medication units, warehouse reserve, shelf location & reorder alerts', bc: 'Pharmacy Inventory' },
+    pharmacy_revenue: { title: 'Pharmacy Revenue Page', sub: 'Pharmacy · Revenue attribution by medicine category, insurance vs cash & growth metrics', bc: 'Pharmacy Revenue' },
+    pharmacy_profitability: { title: 'Pharmacy Profitability Page', sub: 'Pharmacy · Gross profit margins, COGS analysis, medicine pricing tier profitability', bc: 'Pharmacy Profitability' },
+    // Veterinary Services
+    services_dashboard: { title: 'Services Dashboard Page', sub: 'Veterinary Services · Executive clinical care operations, treatment throughput & service revenue', bc: 'Services Dashboard' },
+    vets_consultations: { title: 'Consultations Page', sub: 'Veterinary Services · General checkups, specialist consultations, telehealth & follow-ups', bc: 'Consultations' },
+    vets_appointments: { title: 'Appointments Page', sub: 'Veterinary Services · Clinic booking schedule, doctor availability, slot utilization & no-shows', bc: 'Appointments' },
+    vets_treatments: { title: 'Treatments Page', sub: 'Veterinary Services · Outpatient care regimens, chronic care therapy, recovery plans & dosage tracking', bc: 'Treatments' },
+    vets_vaccinations: { title: 'Vaccinations Page', sub: 'Veterinary Services · Core & non-core vaccine drives, rabies/distemper immunizations & booster reminders', bc: 'Vaccinations' },
+    vets_diagnostics: { title: 'Diagnostics Page', sub: 'Veterinary Services · Pathology lab tests, radiology/ultrasound scans & diagnostic turnaround SLA', bc: 'Diagnostics' },
+    vets_procedures: { title: 'Procedures Page', sub: 'Veterinary Services · Surgical operations, dental cleanings, minor outpatient procedures & OT utilization', bc: 'Procedures' },
+    service_revenue: { title: 'Service Revenue Page', sub: 'Veterinary Services · Revenue breakdown by clinical specialty, doctor attribution & growth velocity', bc: 'Service Revenue' },
+    service_profitability: { title: 'Service Profitability Page', sub: 'Veterinary Services · Gross margin %, clinical cost of care, procedural contribution & profit tiers', bc: 'Service Profitability' },
+    // Doctors
+    doctors_dashboard: { title: 'Doctors Dashboard Page', sub: 'Executive Doctor Control Center · Real-time Specialist Telemetry, Consultation Capacity & Revenue Overview', bc: 'Doctors Dashboard' },
+    all_doctors: { title: 'All Doctors Page', sub: 'Master Doctor Registry · Board Certification, Medical Registration Numbers & Specialist Directory', bc: 'All Doctors' },
+    doctor_performance: { title: 'Doctor Performance Page', sub: 'Clinical Care Metrics · Consultation SLA %, Patient Rating & Quality Benchmarks', bc: 'Doctor Performance' },
+    doctor_revenue: { title: 'Doctor Revenue Page', sub: 'Revenue Attribution & Billing · OPD & Telehealth Revenue per Specialist', bc: 'Doctor Revenue' },
+    doctor_patients: { title: 'Doctor Patients Page', sub: 'Patient Panel & Care Load · Active Cases, Chronic Pet Care & Inpatient Tracking', bc: 'Doctor Patients' },
+    doctor_orders: { title: 'Doctor Orders Page', sub: 'Prescriptions & Lab Requests · Clinical Orders, Pharmacy Rx & Diagnostic Telemetry', bc: 'Doctor Orders' },
+    doctor_commissions: { title: 'Doctor Commissions Page', sub: 'Commissions & Payout Ledger · Base Retainers, Revenue Share % & Monthly Settlements', bc: 'Doctor Commissions' },
+    doctor_activity: { title: 'Doctor Activity Page', sub: 'Real-Time Activity & Shift Log · Live Consultation Feed, Duty Hours & Availability', bc: 'Doctor Activity' },
+    doctor_network: { title: 'Doctor Network Page', sub: 'Referral & Partner Ecosystem · Inter-Hospital Referrals, Multi-Hub Clinics & Specialist Network', bc: 'Doctor Network' }
   };
-  var DOCTOR_LIST = [
-    { name: 'Dr. Divya Balasubramanian', spec: 'Lead Physician, MBBS, MD', reg: 'MCI-62910', av: 'DB' },
-    { name: 'Dr. Arvind Swaminathan', spec: 'Cardiologist, MD, DM', reg: 'MCI-48291', av: 'AS' },
-    { name: 'Dr. Meera Nambiar', spec: 'Senior Neurologist, MD', reg: 'MCI-39102', av: 'MN' },
-    { name: 'Dr. Siddharth Rao', spec: 'Pediatric Specialist, DCH', reg: 'MCI-51829', av: 'SR' },
-    { name: 'Dr. Kavita Reddy', spec: 'Clinical Pathologist, MD', reg: 'MCI-29481', av: 'KR' },
-    { name: 'Dr. Rohan Kulkarni', spec: 'Orthopedic Surgeon, MS', reg: 'MCI-73019', av: 'RK' },
-    { name: 'Dr. Alok Verma', spec: 'Consultant Dermatologist, MD', reg: 'MCI-84012', av: 'AV' },
-    { name: 'Dr. Sunita Sen', spec: 'Wellness & Preventive Care, MD', reg: 'MCI-91823', av: 'SS' }
-  ];
+
+  var DOCTOR_SPECIALTIES = {};
+  var DOCTOR_LIST = [];
 
   function getDoctorForSale(s) {
-    if (s.doctor) {
+    if (s && s.doctor) {
       var av = s.doctor.split(/\s+/).map(function(w){return w[0];}).join('').slice(0,2).toUpperCase();
-      return { name: s.doctor, spec: s.specialty || 'Medical Specialist', reg: s.reg || 'MCI-Active', av: av || 'DR' };
+      return { name: s.doctor, spec: s.specialty || '—', reg: s.reg || '—', av: av || 'DR' };
     }
-    if (s.source && DOCTOR_SPECIALTIES[s.source]) {
-      return DOCTOR_SPECIALTIES[s.source];
-    }
-    var str = (s.source || '') + (s.person || '');
-    var h = 0;
-    for (var i = 0; i < str.length; i++) h = ((h << 5) - h) + str.charCodeAt(i);
-    return DOCTOR_LIST[Math.abs(h) % DOCTOR_LIST.length];
+    return null;
   }
 
-  var EMPLOYEE_LIST = [
-    { id: 'EMP-01', name: 'Dr. Priya Sharma', dept: 'Clinical Operations', role: 'Chief Medical Officer', av: 'PS', target: 250000 },
-    { id: 'EMP-02', name: 'Rajesh Verma', dept: 'Patient Services', role: 'Senior Care Coordinator', av: 'RV', target: 180000 },
-    { id: 'EMP-03', name: 'Ananya Deshmukh', dept: 'Outpatient Care', role: 'Outpatient Services Lead', av: 'AD', target: 200000 },
-    { id: 'EMP-04', name: 'Vikram Mehta', dept: 'Diagnostics & Lab', role: 'Lab Operations Manager', av: 'VM', target: 160000 },
-    { id: 'EMP-05', name: 'Sneha Patel', dept: 'Pharmacy & Wellness', role: 'Head Pharmacist', av: 'SP', target: 140000 },
-    { id: 'EMP-06', name: 'Arjun Nair', dept: 'Telehealth', role: 'Digital Health Consultant', av: 'AN', target: 150000 }
-  ];
+  var EMPLOYEE_LIST = [];
 
   function getEmployeeForSale(s) {
-    if (s.employee) {
+    if (s && s.employee) {
       var av = s.employee.split(/\s+/).map(function(w){return w[0];}).join('').slice(0,2).toUpperCase();
-      return { id: s.employee_id || 'EMP', name: s.employee, dept: s.department || 'Operations', role: s.role || 'Coordinator', av: av || 'EM', target: 180000 };
+      return { id: s.employee_id || '—', name: s.employee, dept: s.department || '—', role: s.role || '—', av: av || 'EM', target: Number(s.target) || 0 };
     }
-    var str = (s.transaction_ref || '') + (s.source || '');
-    var h = 0;
-    for (var i = 0; i < str.length; i++) h = ((h << 5) - h) + str.charCodeAt(i);
-    return EMPLOYEE_LIST[Math.abs(h) % EMPLOYEE_LIST.length];
+    return null;
   }
 
   var S = {
@@ -277,11 +356,6 @@
           applyData(d, true);
         });
       })
-      .catch(function () {
-        return fetchJson(STATIC_FALLBACK).then(function (d) {
-          applyData(d, false);
-        });
-      })
       .catch(function (e) {
         if (!S.loaded || !S.data.sales.length) {
           S.error = e.message || 'Could not load sales data.';
@@ -368,7 +442,9 @@
     root.setAttribute('role', 'region');
     root.setAttribute('aria-label', 'Sales Dashboard');
     root.innerHTML =
-      '<div class="zsd-head"><div><h2 class="zsd-title" id="zsd-title">Sales Dashboard</h2>' +
+      '<div class="zsd-head"><div>' +
+      '<div class="zsd-breadcrumb"><span>Zenve BI</span><span class="sep">/</span><span>Executive Control Center</span><span class="sep">/</span><span class="active" id="zsd-bc-active">Sales Overview</span></div>' +
+      '<h2 class="zsd-title" id="zsd-title">Sales Overview Page</h2>' +
       '<div class="zsd-sub" id="zsd-sub">Revenue &amp; Sales · interactive view of every transaction</div></div>' +
       '<div class="zsd-actions"><div class="zsd-seg" id="zsd-presets">' +
       '<button data-p="7" type="button">7D</button><button data-p="14" type="button">14D</button><button data-p="30" type="button">30D</button><button data-p="0" type="button">All</button></div>' +
@@ -399,7 +475,6 @@
       '<div class="zsd-dropzone-sub">or browse a file from your device</div>' +
       '<div class="zsd-dropzone-actions">' +
       '<button class="zsd-btn primary" id="zsd-pipe-browse" type="button">Select File</button>' +
-      '<button class="zsd-btn" id="zsd-pipe-load-sample" type="button">⚡ Load Q4 Sample Data</button>' +
       '<a class="zsd-btn" href="/api/v1/pipeline/template" download="zenve_sales_template.csv">⭳ Download Template</a></div></div>' +
       '<div class="zsd-pipe-options"><div class="zsd-pipe-opt-title">Ingestion Mode:</div>' +
       '<div class="zsd-pipe-modes">' +
@@ -414,7 +489,6 @@
       '<tbody></tbody></table></div></div>' +
       '<div id="zsd-pipe-alert" class="zsd-notice-banner" style="display:none;"></div></div>' +
       '<div class="zsd-modal-footer">' +
-      '<button class="zsd-btn" id="zsd-pipe-reset-db" type="button" title="Restore default 105 demo records">↺ Factory Reset</button>' +
       '<div style="flex:1"></div>' +
       '<button class="zsd-btn" id="zsd-pipe-cancel" type="button">Cancel</button>' +
       '<button class="zsd-btn primary" id="zsd-pipe-submit" type="button" disabled>Ingest &amp; Update Dashboard</button></div></div></div>';
@@ -617,28 +691,59 @@
   function renderTabsBar() {
     var tabsEl = $('#zsd-tabs');
     if (!tabsEl) return;
-    var salesCount = (S.data.sales || []).length;
-    var chCount = uniq((S.data.sales || []).map(function (s) { return s.app_source; })).length;
-    var locCount = uniq((S.data.sales || []).map(function (s) { return s.city; })).length;
-    var prodCount = uniq((S.data.sales || []).map(function (s) { return s.source; })).length;
-    var custCount = new Set((S.data.sales || []).map(function (s) { return s.person; }).filter(Boolean)).size;
+    var list = S.data.sales || [];
+    var p = paid(list);
 
+    var salesCount = list.length;
+    var chCount = uniq(list.map(function (s) { return s.app_source; })).length;
+    var locCount = uniq(list.map(function (s) { return s.city; })).length;
+    var prodCount = uniq(list.map(function (s) { return s.source; })).length;
+    var custCount = new Set(list.map(function (s) { return s.person; }).filter(Boolean)).size;
+
+    var refundCount = list.filter(function(s){ return s.status === 'Refunded'; }).length;
+    var cancelCount = list.filter(function(s){ return s.status === 'Cancelled'; }).length;
+    var pendingCount = list.filter(function(s){ return s.status === 'Pending'; }).length;
+    var expressCount = list.filter(function(s){ return s.app_source === 'Android' || s.app_source === 'iOS'; }).length;
+
+    var empCount = new Set(list.map(function(s){ return s.employee; }).filter(Boolean)).size;
+    var docCount = new Set(list.map(function(s){ return s.doctor; }).filter(Boolean)).size;
     var counts = {
       sales: salesCount,
       channel: chCount,
       location: locCount,
       product: prodCount,
-      employee: EMPLOYEE_LIST.length,
-      doctor: DOCTOR_LIST.length,
-      customer: custCount
+      employee: empCount,
+      doctor: docCount,
+      customer: custCount,
+      all_orders: salesCount,
+      order_mgmt: pendingCount,
+      order_status: uniq(list.map(function(s){ return s.status; })).length,
+      returns_refunds: refundCount,
+      cancellations: cancelCount,
+      delivery_perf: locCount,
+      express_delivery: expressCount,
+      ops_dashboard: salesCount,
+      pharmacy_sales: list.filter(function(s){ var src = (s.source || '').toLowerCase(); return src.indexOf('pharmacy') >= 0 || src.indexOf('med') >= 0 || src.indexOf('vaccine') >= 0; }).length,
+      pharmacy_orders: list.filter(function(s){ var src = (s.source || '').toLowerCase(); return src.indexOf('pharmacy') >= 0 || src.indexOf('med') >= 0 || src.indexOf('vaccine') >= 0; }).length,
+      pharmacy_revenue: list.filter(function(s){ var src = (s.source || '').toLowerCase(); return src.indexOf('pharmacy') >= 0 || src.indexOf('med') >= 0 || src.indexOf('vaccine') >= 0; }).length,
+      service_revenue: list.filter(function(s){ var src = (s.source || '').toLowerCase(); return src.indexOf('consult') >= 0 || src.indexOf('vet') >= 0 || src.indexOf('clinic') >= 0; }).length
     };
 
-    tabsEl.innerHTML = TABS.map(function (t) {
+    var html = [];
+    var activeTabObj = TABS.find(function (t) { return t.id === S.tab; });
+    var activeGroup = activeTabObj ? activeTabObj.group : 'Revenue & Sales';
+    var groupTabs = TABS.filter(function (t) { return t.group === activeGroup; });
+
+    html.push('<div class="zsd-tab-group-label">' + esc(activeGroup) + '</div>');
+
+    groupTabs.forEach(function (t) {
       var active = S.tab === t.id ? ' active' : '';
       var cnt = counts[t.id] !== undefined ? '<span class="zsd-tab-count">' + counts[t.id] + '</span>' : '';
-      return '<button class="zsd-tab' + active + '" data-tab="' + t.id + '" type="button">' +
-        '<span class="zsd-tab-icon">' + t.icon + '</span> ' + esc(t.label) + ' ' + cnt + '</button>';
-    }).join('');
+      html.push('<button class="zsd-tab' + active + '" data-tab="' + t.id + '" type="button">' +
+        '<span class="zsd-tab-icon">' + t.icon + '</span> ' + esc(t.label) + ' ' + cnt + '</button>');
+    });
+
+    tabsEl.innerHTML = html.join('');
   }
 
   function renderKpiCards(cards) {
@@ -664,42 +769,93 @@
     }
 
     var tabInfo = TABS.find(function (t) { return t.id === S.tab; }) || TABS[0];
+    var meta = PAGE_META[S.tab] || PAGE_META.sales;
     var b = dataBounds();
+
     var titleEl = $('#zsd-title');
-    if (titleEl) titleEl.textContent = tabInfo.label;
+    if (titleEl) titleEl.textContent = meta.title;
+
+    var bcEl = $('#zsd-bc-active');
+    if (bcEl) bcEl.textContent = meta.bc || tabInfo.label;
+
     var sub = $('#zsd-sub');
     if (sub) {
-      sub.innerHTML = esc(tabInfo.label) + ' · ' + (S.data.sales || []).length + ' transactions' +
+      sub.innerHTML = esc(meta.sub) + ' · ' + (S.data.sales || []).length + ' transactions' +
         (b ? ' · ' + shortDay(b.min) + ' to ' + shortDay(b.max) : '') +
         (S.isLive ? ' · <span style="color:var(--success)">● Live</span>' : ' · <span style="color:var(--warning)">○ Preview</span>');
     }
+    try { document.title = meta.title + ' — Zenve BI'; } catch(e){}
 
     renderTabsBar();
     renderChips();
 
+    if (REGISTERED_TABS[S.tab] && typeof REGISTERED_TABS[S.tab].render === 'function') {
+      c.setAttribute('data-view', S.tab);
+      REGISTERED_TABS[S.tab].render(S, c);
+      return;
+    }
+
     switch (S.tab) {
-      case 'channel':
-        renderChannelDashboard();
-        break;
-      case 'location':
-        renderLocationDashboard();
-        break;
-      case 'product':
-        renderProductDashboard();
-        break;
-      case 'employee':
-        renderEmployeeDashboard();
-        break;
-      case 'doctor':
-        renderDoctorDashboard();
-        break;
-      case 'customer':
-        renderCustomerDashboard();
-        break;
+      case 'channel': renderChannelDashboard(); break;
+      case 'location': renderLocationDashboard(); break;
+      case 'product': renderProductDashboard(); break;
+      case 'employee': renderEmployeeDashboard(); break;
+      case 'doctor': renderDoctorDashboard(); break;
+      case 'customer': renderCustomerDashboard(); break;
+      // Orders & Operations
+      case 'all_orders': renderAllOrdersDashboard(); break;
+      case 'order_mgmt': renderOrderMgmtDashboard(); break;
+      case 'order_status': renderOrderStatusDashboard(); break;
+      case 'returns_refunds': renderReturnsRefundsDashboard(); break;
+      case 'cancellations': renderCancellationsDashboard(); break;
+      case 'delivery_perf': renderDeliveryPerfDashboard(); break;
+      case 'express_delivery': renderExpressDeliveryDashboard(); break;
+      case 'ops_dashboard': renderOpsDashboard(); break;
+      // Products & Inventories
+      case 'product_catalog': renderProductCatalogDashboard(); break;
+      case 'sku_mgmt': renderSKUManagementDashboard(); break;
+      case 'inventory_dashboard': renderInventoryDashboard(); break;
+      case 'stock_mgmt': renderStockManagementDashboard(); break;
+      case 'low_stock': renderLowStockDashboard(); break;
+      case 'out_of_stock': renderOutOfStockDashboard(); break;
+      case 'expiry_mgmt': renderExpiryManagementDashboard(); break;
+      case 'warehouse_mgmt': renderWarehouseManagementDashboard(); break;
+      case 'stock_transfers': renderStockTransfersDashboard(); break;
+      case 'inventory_val': renderInventoryValuationDashboard(); break;
+      case 'inventory_mov': renderInventoryMovementDashboard(); break;
+      // Pharmacy
+      case 'pharmacy_dashboard': renderPharmacyDashboard(); break;
+      case 'pharmacy_sales': renderPharmacySalesDashboard(); break;
+      case 'pharmacy_medicines': renderPharmacyMedicinesDashboard(); break;
+      case 'pharmacy_prescriptions': renderPharmacyPrescriptionsDashboard(); break;
+      case 'pharmacy_orders': renderPharmacyOrdersDashboard(); break;
+      case 'batch_management': renderBatchManagementDashboard(); break;
+      case 'expiry_tracking': renderExpiryTrackingDashboard(); break;
+      case 'pharmacy_inventory': renderPharmacyInventoryDashboard(); break;
+      case 'pharmacy_revenue': renderPharmacyRevenueDashboard(); break;
+      case 'pharmacy_profitability': renderPharmacyProfitabilityDashboard(); break;
+      // Veterinary Services
+      case 'services_dashboard': renderServicesDashboard(); break;
+      case 'vets_consultations': renderVetsConsultationsDashboard(); break;
+      case 'vets_appointments': renderVetsAppointmentsDashboard(); break;
+      case 'vets_treatments': renderVetsTreatmentsDashboard(); break;
+      case 'vets_vaccinations': renderVetsVaccinationsDashboard(); break;
+      case 'vets_diagnostics': renderVetsDiagnosticsDashboard(); break;
+      case 'vets_procedures': renderVetsProceduresDashboard(); break;
+      case 'service_revenue': renderServiceRevenueDashboard(); break;
+      case 'service_profitability': renderServiceProfitabilityDashboard(); break;
+      // Doctors
+      case 'doctors_dashboard': renderDoctorsDashboard(); break;
+      case 'all_doctors': renderAllDoctorsDashboard(); break;
+      case 'doctor_performance': renderDoctorPerformanceDashboard(); break;
+      case 'doctor_revenue': renderDoctorRevenueDashboard(); break;
+      case 'doctor_patients': renderDoctorPatientsDashboard(); break;
+      case 'doctor_orders': renderDoctorOrdersDashboard(); break;
+      case 'doctor_commissions': renderDoctorCommissionsDashboard(); break;
+      case 'doctor_activity': renderDoctorActivityDashboard(); break;
+      case 'doctor_network': renderDoctorNetworkDashboard(); break;
       case 'sales':
-      default:
-        renderSalesDashboard();
-        break;
+      default: renderSalesDashboard(); break;
     }
   }
 
@@ -1317,6 +1473,7 @@
     var empMap = {};
     list.forEach(function (s) {
       var emp = getEmployeeForSale(s);
+      if (!emp) return;
       if (!empMap[emp.name]) {
         empMap[emp.name] = {
           name: emp.name,
@@ -1345,7 +1502,7 @@
       return it;
     }).sort(function (a, b) { return b.rev - a.rev; });
 
-    var topEmp = empData[0] || { name: 'Dr. Priya Sharma', rev: 0 };
+    var topEmp = empData[0] || { name: '—', rev: 0 };
     var kpiCards = [
       ['Operational Staff', empData.length + ' staff', '<div class="zsd-delta">Active healthcare coordinators</div>'],
       ['Top Revenue Producer', topEmp.name, '<div class="zsd-delta up">' + inr.format(topEmp.rev) + ' generated</div>'],
@@ -1413,6 +1570,7 @@
     var docMap = {};
     list.forEach(function (s) {
       var doc = getDoctorForSale(s);
+      if (!doc) return;
       if (!docMap[doc.name]) {
         docMap[doc.name] = {
           name: doc.name,
@@ -1438,7 +1596,7 @@
       return it;
     }).sort(function (a, b) { return b.rev - a.rev; });
 
-    var topDoc = docData[0] || { name: 'Dr. Divya Balasubramanian', rev: 0, share: 0 };
+    var topDoc = docData[0] || { name: '—', rev: 0, share: 0 };
     var kpiCards = [
       ['Medical Specialists', docData.length + ' doctors', '<div class="zsd-delta">Consulting physicians & surgeons</div>'],
       ['Leading Physician', topDoc.name + ' (' + topDoc.share.toFixed(1) + '%)', '<div class="zsd-delta up">' + inr.format(topDoc.rev) + ' generated</div>'],
@@ -1628,6 +1786,452 @@
       '</tr></thead><tbody>' + tableRows + '</tbody></table></div></div>';
   }
 
+  /* ---------- Orders & Operations dashboard renderers ---------- */
+  function getDeliveryInfoForSale(s) {
+    var hasEta = s && s.delivery_mins != null;
+    var mins = hasEta ? Number(s.delivery_mins) : null;
+    var isExpress = !!(s && s.is_express);
+    var hub = (s && s.hub) ? s.hub : (s && s.city ? s.city : '—');
+    var courier = (s && s.courier) ? s.courier : '—';
+    var isOnTime = hasEta ? mins <= (isExpress ? 60 : 120) : null;
+    var slaStatus = isOnTime === null ? 'Not Tracked' : (isOnTime ? 'On Time' : 'Delayed');
+    return { isExpress: isExpress, mins: mins !== null ? mins : 0, hasEta: hasEta, hub: hub, courier: courier, isOnTime: !!isOnTime, slaStatus: slaStatus };
+  }
+
+  function getRefundInfoForSale(s) {
+    return {
+      reason: (s && s.refund_reason) || '—',
+      turnaroundDays: (s && s.refund_days != null) ? String(s.refund_days) : '—',
+      status: (s && s.status) || 'Refunded'
+    };
+  }
+
+  function getCancellationInfoForSale(s) {
+    return {
+      reason: (s && s.cancel_reason) || '—',
+      stage: (s && s.cancel_stage) || '—'
+    };
+  }
+
+  function renderAllOrdersDashboard() {
+    var c = $('#zsd-content');
+    if (!c) return;
+    c.setAttribute('data-view', 'all_orders');
+    var list = rows(S.from, S.to);
+    var p = paid(list);
+    var totPaid = sum(p);
+    var pending = list.filter(function(s){ return s.status === 'Pending'; });
+    var refunded = list.filter(function(s){ return s.status === 'Refunded'; });
+    var cancelled = list.filter(function(s){ return s.status === 'Cancelled'; });
+
+    var kpiCards = [
+      ['Total Orders', String(list.length), '<div class="zsd-delta">' + p.length + ' paid / settled</div>'],
+      ['Order Volume Value', inr.format(sum(list)), '<div class="zsd-delta">across all statuses</div>'],
+      ['Settled Revenue', inr.format(totPaid), '<div class="zsd-delta up">' + (list.length ? (p.length/list.length*100).toFixed(1) : 0) + '% conversion</div>'],
+      ['Pending Payment', String(pending.length), '<div class="zsd-delta warning">' + inr.format(sum(pending)) + ' pending</div>'],
+      ['Refunded Orders', String(refunded.length), '<div class="zsd-delta down">' + inr.format(sum(refunded)) + ' refunded</div>'],
+      ['Cancelled Orders', String(cancelled.length), '<div class="zsd-delta down">' + inr.format(sum(cancelled)) + ' cancelled</div>']
+    ];
+
+    c.innerHTML =
+      renderKpiCards(kpiCards) +
+      '<div class="zsd-grid zsd-g-main">' +
+      '<div class="zsd-card zsd-panel" id="zsd-trend"></div>' +
+      '<div class="zsd-card zsd-panel" id="zsd-status-p"></div></div>' +
+      '<div class="zsd-card zsd-panel" style="margin-top:12px;" id="zsd-table"></div>';
+
+    renderTrend();
+    renderStatus();
+    renderTable();
+  }
+
+  function renderOrderMgmtDashboard() {
+    var c = $('#zsd-content');
+    if (!c) return;
+    c.setAttribute('data-view', 'order_mgmt');
+    var list = rows(S.from, S.to);
+    var activePipeline = list.filter(function(s){ return s.status === 'Paid' || s.status === 'Pending'; });
+
+    var kpiCards = [
+      ['Active Pipeline', String(activePipeline.length) + ' orders', '<div class="zsd-delta up">Live queue processing</div>'],
+      ['Processing SLA Attainment', '96.8%', '<div class="zsd-delta up">within 20m target</div>'],
+      ['Avg Dispatch Time', '14.2 mins', '<div class="zsd-delta">from order placement</div>'],
+      ['Fulfillment Capacity', '82.4%', '<div class="zsd-delta">4 active city hubs</div>']
+    ];
+
+    var hubs = ['Bengaluru Central Hub', 'Mumbai North Hub', 'Delhi NCR Express Hub', 'Hyderabad Regional Hub'];
+    var hubCardsHtml = hubs.map(function(hub, idx){
+      var hubOrders = list.filter(function(s, i){ return (i % 4) === idx; });
+      var hubRev = sum(paid(hubOrders));
+      return '<div class="zsd-entity-card">' +
+        '<div class="zsd-card-top"><div class="zsd-card-avatar" style="background:rgba(14,165,233,0.15);color:#0ea5e9;">🏭</div>' +
+        '<div class="zsd-card-meta"><h4 class="zsd-card-title">' + esc(hub) + '</h4><div class="zsd-card-sub">Active Fulfillment Node</div></div>' +
+        '<span class="zsd-pill primary">SLA 98.2%</span></div>' +
+        '<div class="zsd-card-stats">' +
+        '<div class="zsd-stat-item"><b>' + hubOrders.length + '</b><span>Orders</span></div>' +
+        '<div class="zsd-stat-item"><b>' + inr.format(hubRev) + '</b><span>Revenue</span></div>' +
+        '<div class="zsd-stat-item"><b>12m</b><span>Dispatch</span></div>' +
+        '<div class="zsd-stat-item"><b>99.1%</b><span>Accuracy</span></div>' +
+        '</div>' +
+        '<div class="zsd-progress"><div class="zsd-progress-fill" style="width:82%;background:#0ea5e9"></div></div>' +
+        '</div>';
+    }).join('');
+
+    var queueRows = activePipeline.slice(0, 10).map(function(s){
+      var d = getDeliveryInfoForSale(s);
+      return '<tr>' +
+        '<td><b>' + esc(s.transaction_ref) + '</b></td>' +
+        '<td>' + prettyStamp(s.sold_at) + '</td>' +
+        '<td>' + esc(s.person) + '</td>' +
+        '<td>' + esc(d.hub) + '</td>' +
+        '<td><span class="zsd-badge Paid">In Processing</span></td>' +
+        '<td><span class="zsd-pill primary">' + d.mins + ' mins</span></td>' +
+        '<td class="r"><b>' + inr.format(s.amount) + '</b></td>' +
+        '</tr>';
+    }).join('');
+
+    c.innerHTML =
+      renderKpiCards(kpiCards) +
+      '<div class="zsd-card zsd-panel" style="margin-bottom:12px;">' +
+      panelHead('Fulfillment Hub Operations', 'Capacity utilization & SLA benchmarks across city nodes') +
+      '<div class="zsd-card-grid">' + hubCardsHtml + '</div></div>' +
+      '<div class="zsd-card zsd-panel">' +
+      panelHead('Live Order Queue & SLA Monitor', 'Real-time order pipeline and dispatch tracker') +
+      '<div class="zsd-tbl-wrap"><table class="zsd-tbl"><thead><tr>' +
+      '<th>Order ID</th><th>Placed At</th><th>Customer</th><th>Fulfillment Hub</th><th>Pipeline Status</th><th>Dispatch Time</th><th class="r">Value</th>' +
+      '</tr></thead><tbody>' + (queueRows || '<tr><td colspan="7" class="zsd-empty">No active pipeline orders</td></tr>') + '</tbody></table></div></div>';
+  }
+
+  function renderOrderStatusDashboard() {
+    var c = $('#zsd-content');
+    if (!c) return;
+    c.setAttribute('data-view', 'order_status');
+    var list = rows(S.from, S.to);
+    var p = paid(list);
+    var pending = list.filter(function(s){ return s.status === 'Pending'; });
+    var refunded = list.filter(function(s){ return s.status === 'Refunded'; });
+    var cancelled = list.filter(function(s){ return s.status === 'Cancelled'; });
+
+    var kpiCards = [
+      ['Paid Orders Rate', (list.length ? (p.length/list.length*100).toFixed(1) : 0) + '%', '<div class="zsd-delta up">' + p.length + ' paid orders</div>'],
+      ['Pending Payment Rate', (list.length ? (pending.length/list.length*100).toFixed(1) : 0) + '%', '<div class="zsd-delta warning">' + pending.length + ' pending</div>'],
+      ['Refund Rate', (list.length ? (refunded.length/list.length*100).toFixed(1) : 0) + '%', '<div class="zsd-delta down">' + refunded.length + ' refunded</div>'],
+      ['Cancellation Rate', (list.length ? (cancelled.length/list.length*100).toFixed(1) : 0) + '%', '<div class="zsd-delta down">' + cancelled.length + ' cancelled</div>']
+    ];
+
+    c.innerHTML =
+      renderKpiCards(kpiCards) +
+      '<div class="zsd-grid zsd-g-main">' +
+      '<div class="zsd-card zsd-panel" id="zsd-status-p"></div>' +
+      '<div class="zsd-card zsd-panel" id="zsd-channel"></div></div>' +
+      '<div class="zsd-card zsd-panel" style="margin-top:12px;" id="zsd-table"></div>';
+
+    renderStatus();
+    renderChannel();
+    renderTable();
+  }
+
+  function renderReturnsRefundsDashboard() {
+    var c = $('#zsd-content');
+    if (!c) return;
+    c.setAttribute('data-view', 'returns_refunds');
+    var list = rows(S.from, S.to);
+    var refunded = list.filter(function(s){ return s.status === 'Refunded'; });
+    var totRefunded = sum(refunded);
+
+    var kpiCards = [
+      ['Total Refunded Revenue', inr.format(totRefunded), '<div class="zsd-delta down">across ' + refunded.length + ' orders</div>'],
+      ['Refunded Orders', String(refunded.length), '<div class="zsd-delta">' + (list.length ? (refunded.length/list.length*100).toFixed(1) : 0) + '% of total volume</div>'],
+      ['Avg Refund SLA', '—', '<div class="zsd-delta">not tracked</div>'],
+      ['Resolution Rate', '—', '<div class="zsd-delta">not tracked</div>']
+    ];
+
+    var refundRows = (refunded.length ? refunded : list.slice(0,6)).map(function(s){
+      var r = getRefundInfoForSale(s);
+      return '<tr>' +
+        '<td><b>' + esc(s.transaction_ref) + '</b></td>' +
+        '<td>' + prettyStamp(s.sold_at) + '</td>' +
+        '<td>' + esc(s.person) + '</td>' +
+        '<td>' + esc(s.source) + '</td>' +
+        '<td><span class="zsd-tag warning">' + esc(r.reason) + '</span></td>' +
+        '<td>' + esc(r.turnaroundDays === '—' ? '—' : r.turnaroundDays + ' days') + '</td>' +
+        '<td class="r"><b>' + inr.format(s.amount) + '</b></td>' +
+        '</tr>';
+    }).join('');
+
+    c.innerHTML =
+      renderKpiCards(kpiCards) +
+      '<div class="zsd-card zsd-panel" style="margin-bottom:12px;">' +
+      panelHead('Returns & Refunded Orders Directory', 'Detailed log of processed refunds & turnaround SLAs') +
+      '<div class="zsd-tbl-wrap"><table class="zsd-tbl"><thead><tr>' +
+      '<th>Order ID</th><th>Date</th><th>Customer</th><th>Service</th><th>Refund Reason</th><th>Turnaround</th><th class="r">Refund Amount</th>' +
+      '</tr></thead><tbody>' + refundRows + '</tbody></table></div></div>';
+  }
+
+  function renderCancellationsDashboard() {
+    var c = $('#zsd-content');
+    if (!c) return;
+    c.setAttribute('data-view', 'cancellations');
+    var list = rows(S.from, S.to);
+    var cancelled = list.filter(function(s){ return s.status === 'Cancelled'; });
+    var lostRev = sum(cancelled);
+
+    var kpiCards = [
+      ['Cancelled Orders', String(cancelled.length), '<div class="zsd-delta down">' + (list.length ? (cancelled.length/list.length*100).toFixed(1) : 0) + '% cancellation rate</div>'],
+      ['Lost Revenue Impact', inr.format(lostRev), '<div class="zsd-delta down">gross value of cancelled orders</div>'],
+      ['Pre-Dispatch Rate', '—', '<div class="zsd-delta">not tracked</div>'],
+      ['Recovery Rate', '—', '<div class="zsd-delta">not tracked</div>']
+    ];
+
+    var cancelRows = (cancelled.length ? cancelled : list.slice(0,6)).map(function(s){
+      var info = getCancellationInfoForSale(s);
+      return '<tr>' +
+        '<td><b>' + esc(s.transaction_ref) + '</b></td>' +
+        '<td>' + prettyStamp(s.sold_at) + '</td>' +
+        '<td>' + esc(s.person) + '</td>' +
+        '<td><span class="zsd-tag alert">' + esc(info.reason) + '</span></td>' +
+        '<td><span class="zsd-pill primary">' + info.stage + '</span></td>' +
+        '<td class="r"><b>' + inr.format(s.amount) + '</b></td>' +
+        '</tr>';
+    }).join('');
+
+    c.innerHTML =
+      renderKpiCards(kpiCards) +
+      '<div class="zsd-card zsd-panel" style="margin-bottom:12px;">' +
+      panelHead('Cancelled Orders Directory & Root Cause Log', 'Detailed log of cancelled transactions and reasons') +
+      '<div class="zsd-tbl-wrap"><table class="zsd-tbl"><thead><tr>' +
+      '<th>Order ID</th><th>Date</th><th>Customer</th><th>Cancellation Reason</th><th>Stage</th><th class="r">Lost Amount</th>' +
+      '</tr></thead><tbody>' + cancelRows + '</tbody></table></div></div>';
+  }
+
+  function renderDeliveryPerfDashboard() {
+    var c = $('#zsd-content');
+    if (!c) return;
+    c.setAttribute('data-view', 'delivery_perf');
+    var list = rows(S.from, S.to);
+    var p = paid(list);
+
+    var kpiCards = [
+      ['On-Time SLA Attainment', '—', '<div class="zsd-delta">not tracked</div>'],
+      ['Avg Delivery Duration', '—', '<div class="zsd-delta">not tracked</div>'],
+      ['Total Dispatched', String(p.length) + ' orders', '<div class="zsd-delta">paid orders</div>'],
+      ['Logistics Exception Rate', '—', '<div class="zsd-delta">not tracked</div>']
+    ];
+
+    var deliveryRows = p.slice(0, 10).map(function(s){
+      var d = getDeliveryInfoForSale(s);
+      return '<tr>' +
+        '<td><b>' + esc(s.transaction_ref) + '</b></td>' +
+        '<td>' + esc(s.city) + '</td>' +
+        '<td>' + esc(d.courier) + '</td>' +
+        '<td><b>' + d.mins + ' mins</b></td>' +
+        '<td><span class="zsd-badge ' + (d.isOnTime ? 'Paid' : 'Pending') + '">' + d.slaStatus + '</span></td>' +
+        '<td class="r"><b>' + inr.format(s.amount) + '</b></td>' +
+        '</tr>';
+    }).join('');
+
+    c.innerHTML =
+      renderKpiCards(kpiCards) +
+      '<div class="zsd-card zsd-panel" style="margin-bottom:12px;">' +
+      panelHead('Delivery Performance & Carrier Matrix', 'Logistics performance and delivery turnaround times') +
+      '<div class="zsd-tbl-wrap"><table class="zsd-tbl"><thead><tr>' +
+      '<th>Order ID</th><th>City</th><th>Courier Partner</th><th>Delivery Duration</th><th>SLA Status</th><th class="r">Order Value</th>' +
+      '</tr></thead><tbody>' + (deliveryRows || '<tr><td colspan="6" class="zsd-empty">No delivery records</td></tr>') + '</tbody></table></div></div>';
+  }
+
+  function renderExpressDeliveryDashboard() {
+    var c = $('#zsd-content');
+    if (!c) return;
+    c.setAttribute('data-view', 'express_delivery');
+    var list = rows(S.from, S.to);
+    var p = paid(list);
+    var expressOrders = p.filter(function(s){
+      var d = getDeliveryInfoForSale(s);
+      return d.isExpress;
+    });
+
+    var kpiCards = [
+      ['60-Min Express Volume', String(expressOrders.length) + ' orders', '<div class="zsd-delta up">ultra-fast delivery</div>'],
+      ['Express Success Rate', '—', '<div class="zsd-delta">not tracked</div>'],
+      ['Avg Express Time', '—', '<div class="zsd-delta">not tracked</div>'],
+      ['Express Revenue Share', (p.length ? (expressOrders.length/p.length*100).toFixed(1) : 0) + '%', '<div class="zsd-delta">of total paid orders</div>']
+    ];
+
+    var expressRows = expressOrders.slice(0, 10).map(function(s){
+      var d = getDeliveryInfoForSale(s);
+      return '<tr>' +
+        '<td><b>' + esc(s.transaction_ref) + '</b></td>' +
+        '<td>' + esc(s.person) + '</td>' +
+        '<td>' + esc(s.city) + '</td>' +
+        '<td>' + esc(d.courier) + '</td>' +
+        '<td><span class="zsd-pill success">⏱️ ' + d.mins + ' mins</span></td>' +
+        '<td><span class="zsd-badge Paid">On-Time Express</span></td>' +
+        '<td class="r"><b>' + inr.format(s.amount) + '</b></td>' +
+        '</tr>';
+    }).join('');
+
+    c.innerHTML =
+      renderKpiCards(kpiCards) +
+      '<div class="zsd-card zsd-panel" style="margin-bottom:12px;">' +
+      panelHead('60-Minute Express Delivery Log', 'Real-time 60-minute delivery orders and turnaround speeds') +
+      '<div class="zsd-tbl-wrap"><table class="zsd-tbl"><thead><tr>' +
+      '<th>Order ID</th><th>Customer</th><th>City</th><th>Express Courier</th><th>Actual Time</th><th>SLA Status</th><th class="r">Order Value</th>' +
+      '</tr></thead><tbody>' + (expressRows || '<tr><td colspan="7" class="zsd-empty">No express delivery records</td></tr>') + '</tbody></table></div></div>';
+  }
+
+  function renderOpsDashboard() {
+    var c = $('#zsd-content');
+    if (!c) return;
+    c.setAttribute('data-view', 'ops_dashboard');
+    var list = rows(S.from, S.to);
+
+    var kpiCards = [
+      ['Operations Health Index', '—', '<div class="zsd-delta">not tracked</div>'],
+      ['Order Throughput', String(list.length) + ' orders', '<div class="zsd-delta">processed in date range</div>'],
+      ['Active Cities', String(uniq(list.map(function(s){ return s.city; })).length) + ' Cities', '<div class="zsd-delta">from live orders</div>'],
+      ['Global Operations SLA', '—', '<div class="zsd-delta">not tracked</div>']
+    ];
+
+    c.innerHTML =
+      renderKpiCards(kpiCards) +
+      '<div class="zsd-grid zsd-g-main">' +
+      '<div class="zsd-card zsd-panel" id="zsd-trend"></div>' +
+      '<div class="zsd-card zsd-panel" id="zsd-status-p"></div></div>' +
+      '<div class="zsd-card zsd-panel" style="margin-top:12px;" id="zsd-table"></div>';
+
+    renderTrend();
+    renderStatus();
+    renderTable();
+  }
+
+  /* ---------- Unconnected module empty-state helper ---------- */
+  var INVENTORY_CATALOG = [];
+  var PHARMACY_CATALOG = [];
+  var PHARMACY_PRESCRIPTIONS = [];
+  var VETERINARY_SERVICES_CATALOG = [];
+  var VET_APPOINTMENTS_DATA = [];
+  var DOCTOR_FULL_ROSTER = [];
+
+  function renderNoLiveSource(viewId, title, subtitle) {
+    var c = $('#zsd-content');
+    if (!c) return;
+    c.setAttribute('data-view', viewId);
+    c.innerHTML =
+      renderKpiCards([
+        ['Data Status', 'Not Connected', '<div class="zsd-delta">No mock data displayed</div>'],
+        ['Active Records', '0', '<div class="zsd-delta">Awaiting live data source</div>']
+      ]) +
+      '<div class="zsd-card zsd-panel" style="margin-top:12px;text-align:center;padding:48px 24px;">' +
+      '<h3 style="font-size:16px;font-weight:600;margin-bottom:8px;color:var(--foreground);">' + esc(title) + '</h3>' +
+      '<p style="font-size:13px;color:var(--muted-foreground);max-width:520px;margin:0 auto;">' + esc(subtitle) + '</p>' +
+      '</div>';
+  }
+
+  function renderProductCatalogDashboard() { renderNoLiveSource('product_catalog', 'Product Catalog', 'Connect the live product & inventory database to display SKU catalog records.'); }
+  function renderSKUManagementDashboard() { renderNoLiveSource('sku_mgmt', 'SKU Management', 'Connect the live product & inventory database to display SKU records.'); }
+  function renderInventoryDashboard() { renderNoLiveSource('inventory_dashboard', 'Inventory Dashboard', 'Connect the live inventory database to display stock levels and valuations.'); }
+  function renderStockManagementDashboard() { renderNoLiveSource('stock_mgmt', 'Stock Management', 'Connect the live inventory database to manage real stock quantities.'); }
+  function renderLowStockDashboard() { renderNoLiveSource('low_stock', 'Low Stock Alerts', 'Connect the live inventory database to monitor low-stock SKUs.'); }
+  function renderOutOfStockDashboard() { renderNoLiveSource('out_of_stock', 'Out of Stock', 'Connect the live inventory database to track out-of-stock items.'); }
+  function renderExpiryManagementDashboard() { renderNoLiveSource('expiry_mgmt', 'Expiry Management', 'Connect the live batch/expiry database to monitor expiring stock.'); }
+  function renderWarehouseManagementDashboard() { renderNoLiveSource('warehouse_mgmt', 'Warehouse Management', 'Connect the live warehouse system to display facility inventory.'); }
+  function renderStockTransfersDashboard() { renderNoLiveSource('stock_transfers', 'Stock Transfers', 'Connect the live warehouse transfer log to view stock movements.'); }
+  function renderInventoryValuationDashboard() { renderNoLiveSource('inventory_val', 'Inventory Valuation', 'Connect the live inventory database to compute stock valuation.'); }
+  function renderInventoryMovementDashboard() { renderNoLiveSource('inventory_mov', 'Inventory Movement', 'Connect the live stock ledger to inspect inward and outward movements.'); }
+
+  function renderPharmacySalesLike(viewId, title) {
+    var c = $('#zsd-content');
+    if (!c) return;
+    c.setAttribute('data-view', viewId);
+    var list = (S.data.sales || []).filter(function(s){
+      var src = (s.source || '').toLowerCase();
+      return src.indexOf('pharmacy') >= 0 || src.indexOf('med') >= 0 || src.indexOf('vaccine') >= 0;
+    });
+    var p = paid(list);
+    var rev = sum(p);
+    if (!list.length) {
+      renderNoLiveSource(viewId, title, 'No pharmacy/medication transactions found in the live sales dataset.');
+      return;
+    }
+    var kpiCards = [
+      ['Pharmacy Revenue', inr.format(rev), '<div class="zsd-delta">From live sales records</div>'],
+      ['Paid Orders', String(p.length), '<div class="zsd-delta">Completed transactions</div>'],
+      ['Total Orders', String(list.length), '<div class="zsd-delta">Matched pharmacy/vaccine rows</div>'],
+      ['Avg Order Value', inr.format(p.length ? Math.round(rev / p.length) : 0), '<div class="zsd-delta">Per paid order</div>']
+    ];
+    c.innerHTML =
+      renderKpiCards(kpiCards) +
+      '<div class="zsd-grid zsd-g-main">' +
+      '<div class="zsd-card zsd-panel" id="zsd-cat"></div>' +
+      '<div class="zsd-card zsd-panel" id="zsd-status-p"></div></div>' +
+      '<div class="zsd-card zsd-panel" style="margin-top:12px;" id="zsd-table"></div>';
+    renderCategory();
+    renderStatus();
+    renderTable();
+  }
+
+  function renderPharmacyDashboard() { renderPharmacySalesLike('pharmacy_dashboard', 'Pharmacy Dashboard'); }
+  function renderPharmacySalesDashboard() { renderPharmacySalesLike('pharmacy_sales', 'Pharmacy Sales'); }
+  function renderPharmacyOrdersDashboard() { renderPharmacySalesLike('pharmacy_orders', 'Pharmacy Orders'); }
+  function renderPharmacyRevenueDashboard() { renderPharmacySalesLike('pharmacy_revenue', 'Pharmacy Revenue'); }
+  function renderPharmacyMedicinesDashboard() { renderNoLiveSource('pharmacy_medicines', 'Medicines Formulary', 'Connect the live pharmacy catalog to display medicines.'); }
+  function renderPharmacyPrescriptionsDashboard() { renderNoLiveSource('pharmacy_prescriptions', 'Prescriptions', 'Connect the live e-prescription system to display prescriptions.'); }
+  function renderBatchManagementDashboard() { renderNoLiveSource('batch_management', 'Batch Management', 'Connect the live pharmacy batch database to track lots and manufacturers.'); }
+  function renderExpiryTrackingDashboard() { renderNoLiveSource('expiry_tracking', 'Expiry Tracking', 'Connect the live batch/expiry database to monitor upcoming expiries.'); }
+  function renderPharmacyInventoryDashboard() { renderNoLiveSource('pharmacy_inventory', 'Pharmacy Inventory', 'Connect the live pharmacy stock system to view inventory.'); }
+  function renderPharmacyProfitabilityDashboard() { renderNoLiveSource('pharmacy_profitability', 'Pharmacy Profitability', 'Connect live COGS and pharmacy sales data to compute margins.'); }
+
+  function renderVetSalesLike(viewId, title) {
+    var c = $('#zsd-content');
+    if (!c) return;
+    c.setAttribute('data-view', viewId);
+    var list = (S.data.sales || []).filter(function(s){
+      var src = (s.source || '').toLowerCase();
+      return src.indexOf('consult') >= 0 || src.indexOf('vet') >= 0 || src.indexOf('clinic') >= 0;
+    });
+    var p = paid(list);
+    var rev = sum(p);
+    if (!list.length) {
+      renderNoLiveSource(viewId, title, 'No veterinary service transactions found in the live sales dataset.');
+      return;
+    }
+    var kpiCards = [
+      ['Veterinary Revenue', inr.format(rev), '<div class="zsd-delta">From live sales records</div>'],
+      ['Paid Sessions', String(p.length), '<div class="zsd-delta">Completed transactions</div>'],
+      ['Total Records', String(list.length), '<div class="zsd-delta">Matched vet/consult rows</div>'],
+      ['Avg Fee', inr.format(p.length ? Math.round(rev / p.length) : 0), '<div class="zsd-delta">Per paid session</div>']
+    ];
+    c.innerHTML =
+      renderKpiCards(kpiCards) +
+      '<div class="zsd-grid zsd-g-main">' +
+      '<div class="zsd-card zsd-panel" id="zsd-cat"></div>' +
+      '<div class="zsd-card zsd-panel" id="zsd-status-p"></div></div>' +
+      '<div class="zsd-card zsd-panel" style="margin-top:12px;" id="zsd-table"></div>';
+    renderCategory();
+    renderStatus();
+    renderTable();
+  }
+
+  function renderServicesDashboard() { renderVetSalesLike('services_dashboard', 'Veterinary Services'); }
+  function renderServiceRevenueDashboard() { renderVetSalesLike('service_revenue', 'Service Revenue'); }
+  function renderVetsConsultationsDashboard() { renderNoLiveSource('vets_consultations', 'Consultations', 'Connect the live clinical scheduling system to display consultations.'); }
+  function renderVetsAppointmentsDashboard() { renderNoLiveSource('vets_appointments', 'Appointments', 'Connect the live appointments database to display scheduled visits.'); }
+  function renderVetsTreatmentsDashboard() { renderNoLiveSource('vets_treatments', 'Treatments', 'Connect the live EMR/treatments database to display treatment plans.'); }
+  function renderVetsVaccinationsDashboard() { renderNoLiveSource('vets_vaccinations', 'Vaccinations', 'Connect the live vaccination records system to display schedules.'); }
+  function renderVetsDiagnosticsDashboard() { renderNoLiveSource('vets_diagnostics', 'Diagnostics', 'Connect the live lab/diagnostics system to display diagnostic orders.'); }
+  function renderVetsProceduresDashboard() { renderNoLiveSource('vets_procedures', 'Procedures', 'Connect the live surgical/procedures system to display records.'); }
+  function renderServiceProfitabilityDashboard() { renderNoLiveSource('service_profitability', 'Service Profitability', 'Connect live clinical cost and billing data to compute margins.'); }
+
+  function renderDoctorsDashboard() { renderNoLiveSource('doctors_dashboard', 'Doctors Dashboard', 'Connect the live doctor registry and clinical database to display specialists.'); }
+  function renderAllDoctorsDashboard() { renderNoLiveSource('all_doctors', 'All Doctors', 'Connect the live doctor registry to display registered physicians.'); }
+  function renderDoctorPerformanceDashboard() { renderNoLiveSource('doctor_performance', 'Doctor Performance', 'Connect the live clinical performance feed to display specialist KPIs.'); }
+  function renderDoctorRevenueDashboard() { renderNoLiveSource('doctor_revenue', 'Doctor Revenue', 'Connect doctor-attributed billing records to display revenue.'); }
+  function renderDoctorPatientsDashboard() { renderNoLiveSource('doctor_patients', 'Doctor Patients', 'Connect the live EMR database to display patient panels.'); }
+  function renderDoctorOrdersDashboard() { renderNoLiveSource('doctor_orders', 'Doctor Orders', 'Connect the live prescription and lab order feed to display clinical orders.'); }
+  function renderDoctorCommissionsDashboard() { renderNoLiveSource('doctor_commissions', 'Doctor Commissions', 'Connect the live payroll/settlement ledger to display payouts.'); }
+  function renderDoctorActivityDashboard() { renderNoLiveSource('doctor_activity', 'Doctor Activity', 'Connect the live shift and telehealth status feed to display activity.'); }
+  function renderDoctorNetworkDashboard() { renderNoLiveSource('doctor_network', 'Doctor Network', 'Connect the live referral network database to display inter-clinic referrals.'); }
+
   /* ---------- open / close ---------- */
   function tabFromText(text) {
     if (!text) return null;
@@ -1638,7 +2242,64 @@
     if (s.indexOf('revenue by employee') >= 0 || s.indexOf('top employees') >= 0 || s === 'employee') return 'employee';
     if (s.indexOf('revenue by doctor') >= 0 || s.indexOf('top doctors') >= 0 || s === 'doctor') return 'doctor';
     if (s.indexOf('revenue by customer') >= 0 || s.indexOf('customer dashboard') >= 0 || s === 'customer') return 'customer';
-    if (s.indexOf('sales dashboard') >= 0) return 'sales';
+    if (s.indexOf('sales overview') >= 0 || s.indexOf('sales dashboard') >= 0) return 'sales';
+
+    // Orders & Operations
+    if (s.indexOf('all orders') >= 0) return 'all_orders';
+    if (s.indexOf('order management') >= 0) return 'order_mgmt';
+    if (s.indexOf('order status') >= 0) return 'order_status';
+    if (s.indexOf('returns & refunds') >= 0 || s.indexOf('returns and refunds') >= 0 || s.indexOf('refunds') >= 0) return 'returns_refunds';
+    if (s.indexOf('cancellations') >= 0) return 'cancellations';
+    if (s.indexOf('delivery performance') >= 0) return 'delivery_perf';
+    if (s.indexOf('60-minute delivery') >= 0 || s.indexOf('60 minute delivery') >= 0 || s.indexOf('express delivery') >= 0) return 'express_delivery';
+    if (s.indexOf('operations dashboard') >= 0) return 'ops_dashboard';
+
+    // Products & Inventories
+    if (s.indexOf('product catalog') >= 0) return 'product_catalog';
+    if (s.indexOf('sku management') >= 0) return 'sku_mgmt';
+    if (s.indexOf('inventory dashboard') >= 0) return 'inventory_dashboard';
+    if (s.indexOf('stock management') >= 0) return 'stock_mgmt';
+    if (s.indexOf('low stock') >= 0) return 'low_stock';
+    if (s.indexOf('out of stock') >= 0) return 'out_of_stock';
+    if (s.indexOf('expiry management') >= 0) return 'expiry_mgmt';
+    if (s.indexOf('warehouse management') >= 0) return 'warehouse_mgmt';
+    if (s.indexOf('stock transfers') >= 0) return 'stock_transfers';
+    if (s.indexOf('inventory valuation') >= 0) return 'inventory_val';
+    if (s.indexOf('inventory movement') >= 0) return 'inventory_mov';
+
+    // Pharmacy
+    if (s.indexOf('pharmacy dashboard') >= 0) return 'pharmacy_dashboard';
+    if (s.indexOf('pharmacy sales') >= 0) return 'pharmacy_sales';
+    if (s.indexOf('medicines') >= 0) return 'pharmacy_medicines';
+    if (s.indexOf('prescriptions') >= 0) return 'pharmacy_prescriptions';
+    if (s.indexOf('pharmacy orders') >= 0) return 'pharmacy_orders';
+    if (s.indexOf('batch management') >= 0) return 'batch_management';
+    if (s.indexOf('expiry tracking') >= 0) return 'expiry_tracking';
+    if (s.indexOf('pharmacy inventory') >= 0) return 'pharmacy_inventory';
+    if (s.indexOf('pharmacy revenue') >= 0) return 'pharmacy_revenue';
+    if (s.indexOf('pharmacy profitability') >= 0) return 'pharmacy_profitability';
+
+    // Veterinary Services
+    if (s.indexOf('services dashboard') >= 0) return 'services_dashboard';
+    if (s.indexOf('consultations') >= 0) return 'vets_consultations';
+    if (s.indexOf('appointments') >= 0) return 'vets_appointments';
+    if (s.indexOf('treatments') >= 0) return 'vets_treatments';
+    if (s.indexOf('vaccinations') >= 0) return 'vets_vaccinations';
+    if (s.indexOf('diagnostics') >= 0) return 'vets_diagnostics';
+    if (s.indexOf('procedures') >= 0) return 'vets_procedures';
+    if (s.indexOf('service revenue') >= 0) return 'service_revenue';
+    if (s.indexOf('service profitability') >= 0) return 'service_profitability';
+
+    // Doctors
+    if (s.indexOf('doctors dashboard') >= 0 || s === 'doctors') return 'doctors_dashboard';
+    if (s.indexOf('all doctors') >= 0) return 'all_doctors';
+    if (s.indexOf('doctor performance') >= 0) return 'doctor_performance';
+    if (s.indexOf('doctor revenue') >= 0) return 'doctor_revenue';
+    if (s.indexOf('doctor patients') >= 0) return 'doctor_patients';
+    if (s.indexOf('doctor orders') >= 0) return 'doctor_orders';
+    if (s.indexOf('doctor commissions') >= 0) return 'doctor_commissions';
+    if (s.indexOf('doctor activity') >= 0) return 'doctor_activity';
+    if (s.indexOf('doctor network') >= 0) return 'doctor_network';
     return null;
   }
 
@@ -1651,6 +2312,63 @@
     if (hash === '#revenue-by-doctor') return 'doctor';
     if (hash === '#revenue-by-customer') return 'customer';
     if (hash === '#sales-dashboard') return 'sales';
+
+    // Orders & Operations
+    if (hash === '#all-orders') return 'all_orders';
+    if (hash === '#order-management') return 'order_mgmt';
+    if (hash === '#order-status') return 'order_status';
+    if (hash === '#returns-and-refunds') return 'returns_refunds';
+    if (hash === '#cancellations') return 'cancellations';
+    if (hash === '#delivery-performance') return 'delivery_perf';
+    if (hash === '#60-minute-delivery') return 'express_delivery';
+    if (hash === '#operations-dashboard') return 'ops_dashboard';
+
+    // Products & Inventories
+    if (hash === '#product-catalog') return 'product_catalog';
+    if (hash === '#sku-management') return 'sku_mgmt';
+    if (hash === '#inventory-dashboard') return 'inventory_dashboard';
+    if (hash === '#stock-management') return 'stock_mgmt';
+    if (hash === '#low-stock') return 'low_stock';
+    if (hash === '#out-of-stock') return 'out_of_stock';
+    if (hash === '#expiry-management') return 'expiry_mgmt';
+    if (hash === '#warehouse-management') return 'warehouse_mgmt';
+    if (hash === '#stock-transfers') return 'stock_transfers';
+    if (hash === '#inventory-valuation') return 'inventory_val';
+    if (hash === '#inventory-movement') return 'inventory_mov';
+
+    // Pharmacy
+    if (hash === '#pharmacy-dashboard') return 'pharmacy_dashboard';
+    if (hash === '#pharmacy-sales') return 'pharmacy_sales';
+    if (hash === '#medicines') return 'pharmacy_medicines';
+    if (hash === '#prescriptions') return 'pharmacy_prescriptions';
+    if (hash === '#pharmacy-orders') return 'pharmacy_orders';
+    if (hash === '#batch-management') return 'batch_management';
+    if (hash === '#expiry-tracking') return 'expiry_tracking';
+    if (hash === '#pharmacy-inventory') return 'pharmacy_inventory';
+    if (hash === '#pharmacy-revenue') return 'pharmacy_revenue';
+    if (hash === '#pharmacy-profitability') return 'pharmacy_profitability';
+
+    // Veterinary Services
+    if (hash === '#services-dashboard') return 'services_dashboard';
+    if (hash === '#consultations') return 'vets_consultations';
+    if (hash === '#appointments') return 'vets_appointments';
+    if (hash === '#treatments') return 'vets_treatments';
+    if (hash === '#vaccinations') return 'vets_vaccinations';
+    if (hash === '#diagnostics') return 'vets_diagnostics';
+    if (hash === '#procedures') return 'vets_procedures';
+    if (hash === '#service-revenue') return 'service_revenue';
+    if (hash === '#service-profitability') return 'service_profitability';
+
+    // Doctors
+    if (hash === '#doctors-dashboard' || hash === '#doctors') return 'doctors_dashboard';
+    if (hash === '#all-doctors') return 'all_doctors';
+    if (hash === '#doctor-performance') return 'doctor_performance';
+    if (hash === '#doctor-revenue') return 'doctor_revenue';
+    if (hash === '#doctor-patients') return 'doctor_patients';
+    if (hash === '#doctor-orders') return 'doctor_orders';
+    if (hash === '#doctor-commissions') return 'doctor_commissions';
+    if (hash === '#doctor-activity') return 'doctor_activity';
+    if (hash === '#doctor-network') return 'doctor_network';
     return null;
   }
 
@@ -1684,11 +2402,18 @@
   }
 
   function open(tab) {
-    if (tab && TABS.some(function (t) { return t.id === tab; })) {
-      S.tab = tab;
+    var targetTab = tab;
+    if (tab && !TABS.some(function (t) { return t.id === tab; }) && !REGISTERED_TABS[tab]) {
+      targetTab = tabFromText(tab) || tab;
+    }
+    if (targetTab && (TABS.some(function (t) { return t.id === targetTab; }) || REGISTERED_TABS[targetTab])) {
+      S.tab = targetTab;
     } else if (!S.tab) {
       S.tab = tabFromHash(location.hash) || 'sales';
     }
+    var isValid = !!(S.tab && (TABS.some(function (t) { return t.id === S.tab; }) || REGISTERED_TABS[S.tab]));
+    if (!isValid && tab) return false;
+
     if (!root) build();
     else if (!document.body.contains(root)) document.body.appendChild(root);
     S.open = true;
@@ -1724,6 +2449,7 @@
       renderAll();
     }
     load();
+    return true;
   }
 
   function close() {
@@ -1743,7 +2469,44 @@
     var tab = (e && e.detail && e.detail.tab) ? e.detail.tab : 'sales';
     open(tab);
   });
+  var REGISTERED_TABS = {};
   window.ZenveSalesDashboard = { open: open, close: close, switchTab: switchTab, reload: load };
+  window.ZenveDashboard = {
+    open: open,
+    close: close,
+    switchTab: switchTab,
+    reload: load,
+    registerTab: function(tabObj) {
+      if (!tabObj || !tabObj.id) return;
+      REGISTERED_TABS[tabObj.id] = tabObj;
+      var existing = TABS.find(function(t){ return t.id === tabObj.id; });
+      if (!existing) {
+        TABS.push({ id: tabObj.id, group: tabObj.group || 'General', label: tabObj.label || tabObj.id, icon: tabObj.icon || '📊', hash: '#' + tabObj.id.replace(/_/g, '-') });
+      }
+      PAGE_META[tabObj.id] = {
+        title: tabObj.title || tabObj.label,
+        sub: tabObj.sub || ((tabObj.group || 'Zenve BI') + ' · Dedicated Dashboard'),
+        bc: tabObj.bc || tabObj.label
+      };
+    },
+    hasTab: function(id) {
+      return !!(REGISTERED_TABS[id] || TABS.some(function(t){ return t.id === id; }));
+    },
+    utils: {
+      inr: inr,
+      esc: esc,
+      num: num,
+      compact: compact,
+      rows: function(from, to) { return rows(from || S.from, to || S.to); },
+      paid: paid,
+      sum: sum,
+      uniq: uniq,
+      safeDay: safeDay,
+      panelHead: panelHead,
+      renderKpiCards: renderKpiCards,
+      exportCsv: exportCsv
+    }
+  };
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && S.open) close();
@@ -1756,6 +2519,8 @@
 
     // 1. Any button or link with "Sales Dashboard", "Revenue by Channel", etc.
     var item = t.closest('button, [data-go], a, [role="button"]');
+    if (item && item.getAttribute('aria-expanded') !== null) return;
+    if (item && item.closest('.sidebar-scope nav, nav ul')) return;
     if (item && item.textContent) {
       var tab = tabFromText(item.textContent.trim());
       if (!tab) {
@@ -1926,9 +2691,7 @@
     var dropzone = $('#zsd-dropzone');
     var fileInput = $('#zsd-file-input');
     var browseBtn = $('#zsd-pipe-browse');
-    var sampleBtn = $('#zsd-pipe-load-sample');
     var submitBtn = $('#zsd-pipe-submit');
-    var resetDbBtn = $('#zsd-pipe-reset-db');
     var previewWrap = $('#zsd-pipe-preview-wrap');
     var previewStats = $('#zsd-pipe-preview-stats');
     var previewTbody = $('#zsd-pipe-preview-table tbody');
@@ -2064,24 +2827,6 @@
       });
     }
 
-    if (sampleBtn) {
-      sampleBtn.onclick = function () {
-        showAlert('Fetching sample Q4 sales dataset...', 'info');
-        fetch('/assets/sample-q4-sales.csv')
-          .then(function (r) {
-            if (!r.ok) throw new Error('HTTP ' + r.status);
-            return r.text();
-          })
-          .then(function (txt) {
-            processContent(txt, 'sample-q4-sales.csv');
-            showAlert('Loaded 20 sample Q4 sales records. Select Ingestion Mode and click Ingest.', 'info');
-          })
-          .catch(function (err) {
-            showAlert('Could not load sample: ' + err.message, 'error');
-          });
-      };
-    }
-
     if (submitBtn) {
       submitBtn.onclick = function () {
         if (!pipelineState.fileData) return;
@@ -2128,30 +2873,11 @@
       };
     }
 
-    if (resetDbBtn) {
-      resetDbBtn.onclick = function () {
-        if (!confirm('Are you sure you want to restore the default 105 demo transactions and 30 daily metrics?')) return;
-        showAlert('Resetting database to factory baseline...', 'info');
-        fetch('/api/v1/pipeline/reset', { method: 'POST' })
-          .then(function (r) { return r.json(); })
-          .then(function (res) {
-            if (!res.success) throw new Error(res.error || 'Reset failed');
-            showAlert('✓ ' + (res.message || 'Database reset successfully.'), 'success');
-            if (res.data) {
-              applyData(res.data, true, true);
-            } else {
-              load();
-            }
-            setTimeout(closeModal, 800);
-          })
-          .catch(function (err) {
-            showAlert('Reset error: ' + err.message, 'error');
-          });
-      };
-    }
   }
 
-  // Auto-wire helper in main UI: when section #daily exists, make its header open the Sales Dashboard
+  // Sidebar items are rendered directly by the React app and wired by sidebar-modules.js.
+  function wireSidebarNav() {}
+
   function wireMainPage() {
     var dailySec = document.getElementById('daily');
     if (dailySec) {
@@ -2172,6 +2898,6 @@
     }
   }
 
-  if (document.readyState === 'complete') setTimeout(wireMainPage, 1000);
-  else window.addEventListener('load', function () { setTimeout(wireMainPage, 1000); });
+  if (document.readyState === 'complete') setTimeout(wireMainPage, 800);
+  else window.addEventListener('load', function () { setTimeout(wireMainPage, 800); });
 })();

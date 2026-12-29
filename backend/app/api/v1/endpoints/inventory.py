@@ -11,15 +11,8 @@ from pydantic import BaseModel
 
 router = APIRouter()
 
-# In-process store (same as the original Django version)
-INVENTORY_ITEMS: list[dict] = [
-    {"id": 1, "sku": "ZV-CAN-01", "name": "Royal Canin Puppy Food", "category": "Pet Products", "quantity": 24, "reorder_level": 30, "unit_price": 2850.0},
-    {"id": 2, "sku": "ZV-BRA-02", "name": "Bravecto Flea & Tick 20-40kg", "category": "Pharmacy", "quantity": 48, "reorder_level": 20, "unit_price": 1950.0},
-    {"id": 3, "sku": "ZV-PED-03", "name": "Pedigree Adult Dry Food 10kg", "category": "Pet Products", "quantity": 85, "reorder_level": 25, "unit_price": 1400.0},
-    {"id": 4, "sku": "ZV-VAC-04", "name": "Zoetis Vanguard 7 Vaccine", "category": "Medicines", "quantity": 62, "reorder_level": 15, "unit_price": 850.0},
-    {"id": 5, "sku": "ZV-CON-05", "name": "Veterinary Clinical Tele-Kit", "category": "Veterinary Services", "quantity": 110, "reorder_level": 30, "unit_price": 650.0},
-    {"id": 6, "sku": "ZV-MED-06", "name": "Pet Pharmacy Multi-Vitamins", "category": "Pharmacy", "quantity": 9, "reorder_level": 20, "unit_price": 420.0},
-]
+# In-process store (starts empty; populate via /api/v1/inventory/save)
+INVENTORY_ITEMS: list[dict] = []
 
 
 class InventoryItemIn(BaseModel):
