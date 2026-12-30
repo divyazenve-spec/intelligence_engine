@@ -151,6 +151,6 @@ async def serve_frontend(full_path: str, request: Request):
         return JSONResponse({"error": "Not Found"}, status_code=404)
 
     response = FileResponse(str(f))
-    if f.name in ("index.html",) or f.name.startswith("sales-dashboard."):
+    if f.name in ("index.html", "fashion-dashboards.js", "sidebar-modules.js") or f.name.startswith("sales-dashboard."):
         response.headers["Cache-Control"] = "no-cache"
     return response

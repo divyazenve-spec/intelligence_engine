@@ -166,6 +166,15 @@
   "Online Fashion Sales": "online_fashion_sales",
   "Fashion Revenue": "fashion_revenue",
   "Fashion Profitability": "fashion_profitability",
+  "Designers & KYC": "fashion_designers",
+  "Credits & Plans": "fashion_credits",
+  "Fashion Returns": "fashion_returns",
+  "Fashion Shipments": "fashion_shipments",
+  "Fashion Payments": "fashion_payments",
+  "Cart & Wishlist Intent": "fashion_intent",
+  "Media & Email Ops": "fashion_ops",
+  "Fashion Staff": "fashion_employees",
+  "Fashion DB Status": "fashion_status",
   "B2B Dashboard": "b2b_dashboard",
   "Enterprise Customers": "enterprise_customers",
   "Corporate Accounts": "corporate_accounts",
@@ -2057,8 +2066,8 @@
       "Revenue",
       "Status"
     ],
-    "source": "Zenve Fashion commerce system",
-    "mode": "schema"
+    "source": "Zenve Fashion DB (orders_order, product, designer, settlements, showrooms)",
+    "mode": "fashion"
   },
   {
     "id": "fashion_products",
@@ -2067,16 +2076,18 @@
     "icon": "👗",
     "builtin": false,
     "cols": [
-      "SKU / Order",
+      "SKU",
       "Product",
+      "Designer",
+      "Category",
       "Collection",
-      "Channel",
-      "Units",
+      "Price",
+      "Units Sold",
       "Revenue",
       "Status"
     ],
-    "source": "Zenve Fashion commerce system",
-    "mode": "schema"
+    "source": "Zenve Fashion DB (product, collections, orders_orderitem, media)",
+    "mode": "fashion"
   },
   {
     "id": "fashion_orders",
@@ -2085,16 +2096,17 @@
     "icon": "👗",
     "builtin": false,
     "cols": [
-      "SKU / Order",
-      "Product",
-      "Collection",
-      "Channel",
+      "Order #",
+      "Date",
+      "Customer",
+      "City",
       "Units",
-      "Revenue",
-      "Status"
+      "Total",
+      "Pay Status",
+      "Order Status"
     ],
-    "source": "Zenve Fashion commerce system",
-    "mode": "schema"
+    "source": "Zenve Fashion DB (orders_order, payments_payment, orders_shipment, orders_returnrequest*)",
+    "mode": "fashion"
   },
   {
     "id": "fashion_customers",
@@ -2103,16 +2115,15 @@
     "icon": "👗",
     "builtin": false,
     "cols": [
-      "SKU / Order",
-      "Product",
-      "Collection",
-      "Channel",
-      "Units",
-      "Revenue",
-      "Status"
+      "Customer",
+      "City",
+      "Orders",
+      "Paid Orders",
+      "Total Spend",
+      "Last Order"
     ],
-    "source": "Zenve Fashion commerce system",
-    "mode": "schema"
+    "source": "Zenve Fashion DB (accounts_customer*, orders_order, cart_*, wishlist_*)",
+    "mode": "fashion"
   },
   {
     "id": "fashion_inventory",
@@ -2121,16 +2132,16 @@
     "icon": "👗",
     "builtin": false,
     "cols": [
-      "SKU / Order",
+      "SKU",
       "Product",
-      "Collection",
-      "Channel",
-      "Units",
-      "Revenue",
-      "Status"
+      "Location",
+      "Online Qty",
+      "Offline Qty",
+      "Total Qty",
+      "Health"
     ],
-    "source": "Zenve Fashion commerce system",
-    "mode": "schema"
+    "source": "Zenve Fashion DB (product, product_size_stock)",
+    "mode": "fashion"
   },
   {
     "id": "fashion_showrooms",
@@ -2139,16 +2150,15 @@
     "icon": "👗",
     "builtin": false,
     "cols": [
-      "SKU / Order",
-      "Product",
-      "Collection",
-      "Channel",
-      "Units",
-      "Revenue",
+      "Date",
+      "Visitor",
+      "Guests",
+      "Pet",
+      "Service Interest",
       "Status"
     ],
-    "source": "Zenve Fashion commerce system",
-    "mode": "schema"
+    "source": "Zenve Fashion DB (showroom_appointments, offline_plan_request, offline_fashion_credit)",
+    "mode": "fashion"
   },
   {
     "id": "online_fashion_sales",
@@ -2157,16 +2167,14 @@
     "icon": "👗",
     "builtin": false,
     "cols": [
-      "SKU / Order",
+      "Date",
+      "Category",
+      "SKU",
       "Product",
-      "Collection",
-      "Channel",
-      "Units",
-      "Revenue",
-      "Status"
+      "Selling Price"
     ],
-    "source": "Zenve Fashion commerce system",
-    "mode": "schema"
+    "source": "Zenve Fashion DB (orders_order, payments_payment, online_fashion_credit, daily_featured_selection)",
+    "mode": "fashion"
   },
   {
     "id": "fashion_revenue",
@@ -2175,16 +2183,12 @@
     "icon": "👗",
     "builtin": false,
     "cols": [
-      "SKU / Order",
-      "Product",
-      "Collection",
-      "Channel",
-      "Units",
+      "Designer",
       "Revenue",
-      "Status"
+      "Share %"
     ],
-    "source": "Zenve Fashion commerce system",
-    "mode": "schema"
+    "source": "Zenve Fashion DB (orders_order, orders_orderitem, product, designer)",
+    "mode": "fashion"
   },
   {
     "id": "fashion_profitability",
@@ -2193,16 +2197,105 @@
     "icon": "👗",
     "builtin": false,
     "cols": [
-      "SKU / Order",
-      "Product",
-      "Collection",
-      "Channel",
-      "Units",
-      "Revenue",
-      "Status"
+      "Designer",
+      "GMV",
+      "Commission",
+      "PG Fee",
+      "Payout",
+      "Margin %"
     ],
-    "source": "Zenve Fashion commerce system",
-    "mode": "schema"
+    "source": "Zenve Fashion DB (orders_settlement, designer, designer_credit_statement)",
+    "mode": "fashion"
+  },
+  {
+    "id": "fashion_designers",
+    "group": "Zenve Fashion",
+    "label": "Designers & KYC",
+    "icon": "🧵",
+    "builtin": false,
+    "cols": ["Code", "Brand", "City", "Stage", "KYC", "Bank", "Lifetime GMV"],
+    "source": "Zenve Fashion DB (designer, designer_account_details, designer_credit_wallet)",
+    "mode": "fashion"
+  },
+  {
+    "id": "fashion_credits",
+    "group": "Zenve Fashion",
+    "label": "Credits & Plans",
+    "icon": "💳",
+    "builtin": false,
+    "cols": ["Designer", "Online Plan", "Online Cr.", "Offline Plan", "Offline Cr.", "Used"],
+    "source": "Zenve Fashion DB (designer_credit_*, online_fashion_credit, offline_*)",
+    "mode": "fashion"
+  },
+  {
+    "id": "fashion_returns",
+    "group": "Zenve Fashion",
+    "label": "Fashion Returns",
+    "icon": "↩️",
+    "builtin": false,
+    "cols": ["Req ID", "Order #", "Customer", "Reason", "Status", "Qty", "Refund"],
+    "source": "Zenve Fashion DB (orders_returnrequest, orders_returnrequestitem, orders_returnrequestimage)",
+    "mode": "fashion"
+  },
+  {
+    "id": "fashion_shipments",
+    "group": "Zenve Fashion",
+    "label": "Fashion Shipments",
+    "icon": "📦",
+    "builtin": false,
+    "cols": ["Tracking #", "Order #", "Customer", "Courier", "Status", "Destination"],
+    "source": "Zenve Fashion DB (orders_shipment)",
+    "mode": "fashion"
+  },
+  {
+    "id": "fashion_payments",
+    "group": "Zenve Fashion",
+    "label": "Fashion Payments",
+    "icon": "💰",
+    "builtin": false,
+    "cols": ["Payment ID", "Order #", "Gateway", "Amount", "Status", "Date"],
+    "source": "Zenve Fashion DB (payments_payment — signature excluded)",
+    "mode": "fashion"
+  },
+  {
+    "id": "fashion_intent",
+    "group": "Zenve Fashion",
+    "label": "Cart & Wishlist Intent",
+    "icon": "🛍️",
+    "builtin": false,
+    "cols": ["SKU", "Product", "Units", "Shoppers", "Cart Value"],
+    "source": "Zenve Fashion DB (cart_*, wishlist_*, daily_featured_selection)",
+    "mode": "fashion"
+  },
+  {
+    "id": "fashion_ops",
+    "group": "Zenve Fashion",
+    "label": "Media & Email Ops",
+    "icon": "📡",
+    "builtin": false,
+    "cols": ["Pipeline", "Status", "Attempts", "Last Error"],
+    "source": "Zenve Fashion DB (products_media*, designers_designeremail*, accounts_notificationread)",
+    "mode": "fashion"
+  },
+  {
+    "id": "fashion_employees",
+    "group": "Zenve Fashion",
+    "label": "Fashion Staff",
+    "icon": "👥",
+    "builtin": false,
+    "cols": ["Employee ID", "Designation", "City", "Joining Date", "Status"],
+    "source": "Zenve Fashion DB (accounts_employee)",
+    "mode": "fashion"
+  },
+  {
+    "id": "fashion_status",
+    "group": "Zenve Fashion",
+    "label": "Fashion DB Status",
+    "icon": "🗄️",
+    "builtin": false,
+    "cols": ["Table Name", "Status", "Columns Detected", "Row Count"],
+    "source": "Zenve Fashion DB (all 33 schema tables)",
+    "mode": "fashion"
   },
   {
     "id": "b2b_dashboard",
@@ -4238,7 +4331,8 @@
         bc: sp.label,
         icon: sp.icon,
         render: function(state, container) {
-          if (sp.mode === 'sales') renderSalesBacked(sp, state, container);
+          if (sp.mode === 'fashion' && window.ZenveFashion) window.ZenveFashion.render(sp, state, container);
+          else if (sp.mode === 'sales') renderSalesBacked(sp, state, container);
           else if (sp.mode === 'metrics') renderMetricsBacked(sp, state, container);
           else if (sp.mode === 'inventory') renderInventoryBacked(sp, state, container);
           else if (sp.mode === 'ai') renderAiBacked(sp, state, container);
